@@ -1,0 +1,3 @@
+__pycache__/
+analise/dados/brutos/
+*.joblib

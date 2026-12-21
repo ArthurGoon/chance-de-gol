@@ -1,0 +1,788 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/competitions.json",
+    "local": "dados/brutos/competitions.json.gz",
+    "sha256_uncompressed": "e6cd42f5d8956d6aa30fb917ce8d4c3b3df1879a93f02f8feba820930a6971fa",
+    "bytes_uncompressed": 34887
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857254.json",
+    "local": "dados/brutos/events_3857254.json.gz",
+    "sha256_uncompressed": "05b8584eea49fb178102bc067ccb5dad82c1c1988ec971a875a9229e27badb5a",
+    "bytes_uncompressed": 3128208
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857255.json",
+    "local": "dados/brutos/events_3857255.json.gz",
+    "sha256_uncompressed": "dec08979312350b0c3910b5ed15c7e4f7c10f438b733be0231d47a487b74e7a0",
+    "bytes_uncompressed": 3753326
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857256.json",
+    "local": "dados/brutos/events_3857256.json.gz",
+    "sha256_uncompressed": "e1c5c6d486cac99e336669951946b5d31983b28285089470943f42d16ced7337",
+    "bytes_uncompressed": 2758185
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857257.json",
+    "local": "dados/brutos/events_3857257.json.gz",
+    "sha256_uncompressed": "a9cc7eef2a5f15d49f2fe5bc2b0040732862c500b1363b3c0f6694cf41498cbf",
+    "bytes_uncompressed": 3072401
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857258.json",
+    "local": "dados/brutos/events_3857258.json.gz",
+    "sha256_uncompressed": "0b47aafb78f7a131cf536753291ec3be96a54509407ec7e400c143730ae4db74",
+    "bytes_uncompressed": 3135863
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857259.json",
+    "local": "dados/brutos/events_3857259.json.gz",
+    "sha256_uncompressed": "54006e5292f8a12a121d39c68a796d8fbe94c0f93304558a40bb80d81972f264",
+    "bytes_uncompressed": 2823701
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857260.json",
+    "local": "dados/brutos/events_3857260.json.gz",
+    "sha256_uncompressed": "7d619884b464cb63bb5ae13085cc3e6f2390cb2c6ef42107e2f85abb751579e7",
+    "bytes_uncompressed": 2609391
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857261.json",
+    "local": "dados/brutos/events_3857261.json.gz",
+    "sha256_uncompressed": "ec4f9d3ebb2fe5dd32664a60fec79c4e5b4536748315f35fca050fd7f8bb23c2",
+    "bytes_uncompressed": 2805087
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857262.json",
+    "local": "dados/brutos/events_3857262.json.gz",
+    "sha256_uncompressed": "f67026e3be8362a24da7df778ca96cdfc631bef071b07b4edb6cef1cb1eafacf",
+    "bytes_uncompressed": 2918457
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857263.json",
+    "local": "dados/brutos/events_3857263.json.gz",
+    "sha256_uncompressed": "16617ba95154db870ba833156348acfafa037730391ec0f8fe3f2635eba135ad",
+    "bytes_uncompressed": 3027325
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857264.json",
+    "local": "dados/brutos/events_3857264.json.gz",
+    "sha256_uncompressed": "b5e2357a818badd8b294b854b2b327ea7a07cdf7a627973f20a81ebf98e494ce",
+    "bytes_uncompressed": 3472343
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857265.json",
+    "local": "dados/brutos/events_3857265.json.gz",
+    "sha256_uncompressed": "ed76f94790148cc865622a26fd3d29df3d5253bd04bf053c0207dc0d15e6c0a6",
+    "bytes_uncompressed": 2702580
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857266.json",
+    "local": "dados/brutos/events_3857266.json.gz",
+    "sha256_uncompressed": "f375137a64c13b2c22e456fae9394bc810ca2bb98a439d94da18fea1365a98a8",
+    "bytes_uncompressed": 3295503
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857267.json",
+    "local": "dados/brutos/events_3857267.json.gz",
+    "sha256_uncompressed": "7c05c6fa755649d4d882f98817944d6f90613ca424af061d0cfbc080585ac95d",
+    "bytes_uncompressed": 2444264
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857268.json",
+    "local": "dados/brutos/events_3857268.json.gz",
+    "sha256_uncompressed": "1e9c9f2cf8b229388e826a32bb04224ab9aadb91e5aa4614ecf66cc07c6caa48",
+    "bytes_uncompressed": 2990522
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857269.json",
+    "local": "dados/brutos/events_3857269.json.gz",
+    "sha256_uncompressed": "20c7d2dd0ca6ff6dbfb5ccebfd8dfb4483783de6afded86060aa0043943e258e",
+    "bytes_uncompressed": 3217478
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857270.json",
+    "local": "dados/brutos/events_3857270.json.gz",
+    "sha256_uncompressed": "29d7a2c5f589c6fe7ffbc97ca0738d0959e900d1f0f3f488d3ff7f91f94c30fb",
+    "bytes_uncompressed": 2987918
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857271.json",
+    "local": "dados/brutos/events_3857271.json.gz",
+    "sha256_uncompressed": "3195e45476b96c3257e15043ac4fe17bbb640c548a4edb74d2c3b3eb8b3519e3",
+    "bytes_uncompressed": 3063347
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857272.json",
+    "local": "dados/brutos/events_3857272.json.gz",
+    "sha256_uncompressed": "9d560f65771f71885fb97643240f0c858d7ddd66410d7fbc6e2783533eb6919b",
+    "bytes_uncompressed": 2962761
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857273.json",
+    "local": "dados/brutos/events_3857273.json.gz",
+    "sha256_uncompressed": "7bee8a23bbf5bf6db47d7668289e80cf8eb4f49cab46b449073f5839b15f450b",
+    "bytes_uncompressed": 2675338
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857274.json",
+    "local": "dados/brutos/events_3857274.json.gz",
+    "sha256_uncompressed": "40f8b9d5fe6e8e2cb9ea823a99485d142a67eba46b228d237774a687ab3a9d66",
+    "bytes_uncompressed": 3054360
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857275.json",
+    "local": "dados/brutos/events_3857275.json.gz",
+    "sha256_uncompressed": "8531cc2ce4bfab163e2660f8e5dea4f88d97794423ef3d894f789602b1fab610",
+    "bytes_uncompressed": 2980291
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857276.json",
+    "local": "dados/brutos/events_3857276.json.gz",
+    "sha256_uncompressed": "8320cf567b912bac1ff9f5a49deb1263ba5aa2610cf6f3dcf6db60f065bf1e99",
+    "bytes_uncompressed": 2811450
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857277.json",
+    "local": "dados/brutos/events_3857277.json.gz",
+    "sha256_uncompressed": "0bb3e4c8ad11587af05ca6734d50e6f7ea883db9ff73d79540c434bc50715a0f",
+    "bytes_uncompressed": 3090039
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857278.json",
+    "local": "dados/brutos/events_3857278.json.gz",
+    "sha256_uncompressed": "63962cc1cc2b6b0c7e9e12e3e9e9ee855ce7036b8f0aa123e3bdd297a99ec095",
+    "bytes_uncompressed": 3036508
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857279.json",
+    "local": "dados/brutos/events_3857279.json.gz",
+    "sha256_uncompressed": "6e35ec73c164565b99684ab534efed808f23f6cb2c75842c8f2b413501ec96fb",
+    "bytes_uncompressed": 3354655
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857280.json",
+    "local": "dados/brutos/events_3857280.json.gz",
+    "sha256_uncompressed": "78ea79b4145e6d694180fe8eef748531ea96b0d75d18c1f9ccebd0228c7bf017",
+    "bytes_uncompressed": 2849907
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857281.json",
+    "local": "dados/brutos/events_3857281.json.gz",
+    "sha256_uncompressed": "f99ed7e0cb4f7a9c28b05ecae768bd10812f52987060f0edb324fb77ac610375",
+    "bytes_uncompressed": 3139104
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857282.json",
+    "local": "dados/brutos/events_3857282.json.gz",
+    "sha256_uncompressed": "2a6d3d04b6257bfc35a2e0c5a35f05a8997a089191ce27d0c2a5f02108f3b9db",
+    "bytes_uncompressed": 3081742
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857283.json",
+    "local": "dados/brutos/events_3857283.json.gz",
+    "sha256_uncompressed": "9dd25252fdcfa200588ad3b8d66b618fa6a01633d34b0327776a006ffd6ba5a3",
+    "bytes_uncompressed": 3043250
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857284.json",
+    "local": "dados/brutos/events_3857284.json.gz",
+    "sha256_uncompressed": "669bc6550cbe4dfb70305b04b2b8eacb0de676e576c69e4be209826bb425f0c6",
+    "bytes_uncompressed": 3184800
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857285.json",
+    "local": "dados/brutos/events_3857285.json.gz",
+    "sha256_uncompressed": "b97e53a23b76d1fd7b4895cf68820539e24300e7e0032e4cfe429fca7a95b0fa",
+    "bytes_uncompressed": 2689430
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857286.json",
+    "local": "dados/brutos/events_3857286.json.gz",
+    "sha256_uncompressed": "27c12e2f24a7679d7bf60690c0832e61e04e56bdf1d62323c33b93829c673ea9",
+    "bytes_uncompressed": 2799478
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857287.json",
+    "local": "dados/brutos/events_3857287.json.gz",
+    "sha256_uncompressed": "5cf5213afda5d31a431fb1dc26d8f5403aea0d7f9dec82a04fe4787ef0152f2c",
+    "bytes_uncompressed": 2959038
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857288.json",
+    "local": "dados/brutos/events_3857288.json.gz",
+    "sha256_uncompressed": "850f40e36dfadd46ae4660e15558308b5855406821c32d477648272e3fd6be11",
+    "bytes_uncompressed": 2862790
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857289.json",
+    "local": "dados/brutos/events_3857289.json.gz",
+    "sha256_uncompressed": "8c0d993f9e80602812ec0e73959a4a88a617d14414a2decd3ecfbfebdfab2e08",
+    "bytes_uncompressed": 2873412
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857290.json",
+    "local": "dados/brutos/events_3857290.json.gz",
+    "sha256_uncompressed": "eb446ea4a6227a31b589a2c9e4b3c557a15a763723326611e1c03ec90640e97c",
+    "bytes_uncompressed": 3045504
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857291.json",
+    "local": "dados/brutos/events_3857291.json.gz",
+    "sha256_uncompressed": "85918fc69760bc1b208f5cfb49ef4f44337673558b5d1e00909844e91810a570",
+    "bytes_uncompressed": 3651273
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857292.json",
+    "local": "dados/brutos/events_3857292.json.gz",
+    "sha256_uncompressed": "1836a8dbdd33472eb3f1e57a898abfd9a944870e45dce8a83984445281ac2fb0",
+    "bytes_uncompressed": 3339556
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857293.json",
+    "local": "dados/brutos/events_3857293.json.gz",
+    "sha256_uncompressed": "a995a7ced8343eb536cbfd8cd16a42f8613312672b3485baed1d573fc2c341f7",
+    "bytes_uncompressed": 2975135
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857294.json",
+    "local": "dados/brutos/events_3857294.json.gz",
+    "sha256_uncompressed": "a5f13d9cb976c9e695ccd4ef449ff63ae1c5a1f7da2ecfb00603f23d6dc65a56",
+    "bytes_uncompressed": 3657424
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857295.json",
+    "local": "dados/brutos/events_3857295.json.gz",
+    "sha256_uncompressed": "a59119793b57b85db364f1c9148f2c8ba1243555c7a25972e947b4d0aa36bb37",
+    "bytes_uncompressed": 3226260
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857296.json",
+    "local": "dados/brutos/events_3857296.json.gz",
+    "sha256_uncompressed": "e86579ac60aa4fec884716d3cc438610cc1a61c8453cd339c9223098be665a7c",
+    "bytes_uncompressed": 3493039
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857297.json",
+    "local": "dados/brutos/events_3857297.json.gz",
+    "sha256_uncompressed": "ba51d6820d4b5e19e3dc858d4e111b9214696c5d5ccd78eae6eb97306d26a49d",
+    "bytes_uncompressed": 2749959
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857298.json",
+    "local": "dados/brutos/events_3857298.json.gz",
+    "sha256_uncompressed": "1d83208ea85fbadbacf2a8886a62a14bb5202bd57b494606b0ccdbe10709ab51",
+    "bytes_uncompressed": 3193812
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857299.json",
+    "local": "dados/brutos/events_3857299.json.gz",
+    "sha256_uncompressed": "b5e3534f6838cba64bcc46dfbef5bc14b768f35ad5aea2038e2990fe19c989c0",
+    "bytes_uncompressed": 2852604
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857300.json",
+    "local": "dados/brutos/events_3857300.json.gz",
+    "sha256_uncompressed": "76fa92d3cc2d235a47eed0a7a722332a7c3ec5d3386a8785102eeec69db80ee8",
+    "bytes_uncompressed": 2865394
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3857301.json",
+    "local": "dados/brutos/events_3857301.json.gz",
+    "sha256_uncompressed": "6a211a48871d386e146b6cd416d47d1e94244c5798feedce121e6d169286f0a3",
+    "bytes_uncompressed": 3014792
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3869117.json",
+    "local": "dados/brutos/events_3869117.json.gz",
+    "sha256_uncompressed": "1b0e02160e25013b840c716b304ba1bc7b9254cb044e2ca216d582f0ede3eaf0",
+    "bytes_uncompressed": 3091255
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3869118.json",
+    "local": "dados/brutos/events_3869118.json.gz",
+    "sha256_uncompressed": "b9a98ce90b475f5308bca34d6dde87f332091e61fe78d45badbf3fed53dffc9f",
+    "bytes_uncompressed": 2941665
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3869151.json",
+    "local": "dados/brutos/events_3869151.json.gz",
+    "sha256_uncompressed": "0157c399b6ff7ec46b265024b5a98ee878d73a8a1a0d5966de3a3d1cfb56a414",
+    "bytes_uncompressed": 3516112
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3869152.json",
+    "local": "dados/brutos/events_3869152.json.gz",
+    "sha256_uncompressed": "750ec4a0672adb8c85e89c7bc9e150b911d21a4d2172652273094c8aa7d4c095",
+    "bytes_uncompressed": 3074345
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3869219.json",
+    "local": "dados/brutos/events_3869219.json.gz",
+    "sha256_uncompressed": "717f0a1e9923bc43528546c29267c5195e071fdc3f6d63563c0d58e58fb3ec40",
+    "bytes_uncompressed": 3859204
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3869220.json",
+    "local": "dados/brutos/events_3869220.json.gz",
+    "sha256_uncompressed": "ca1d27f3a1b2454bf9d0b0b5e44aedecf01f39dde8ee1f3b6198acad3f24f966",
+    "bytes_uncompressed": 3975140
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3869253.json",
+    "local": "dados/brutos/events_3869253.json.gz",
+    "sha256_uncompressed": "c6081e65da563f21c7f902bcf2f70d4fe26f4ac7d34a867388c1d5e6f21091d5",
+    "bytes_uncompressed": 3443303
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3869254.json",
+    "local": "dados/brutos/events_3869254.json.gz",
+    "sha256_uncompressed": "8317fefc7c2c0e4e072064b844077849856860ef81ef29c97916fd1c19ba7d44",
+    "bytes_uncompressed": 2970822
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3869321.json",
+    "local": "dados/brutos/events_3869321.json.gz",
+    "sha256_uncompressed": "dd0472e758207eea4dc1726c778f506e91c1f630b3020b101cf111267c2621ed",
+    "bytes_uncompressed": 4007550
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3869354.json",
+    "local": "dados/brutos/events_3869354.json.gz",
+    "sha256_uncompressed": "50c32503dc49d25430e9cbf254160bce7e1c7ee0975be826dbf4da413f4c280e",
+    "bytes_uncompressed": 2744507
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3869420.json",
+    "local": "dados/brutos/events_3869420.json.gz",
+    "sha256_uncompressed": "0936838f0a1a27df11352a4b96c6265b3ef89b164ff96817e46ae6619f0ab164",
+    "bytes_uncompressed": 4348491
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3869486.json",
+    "local": "dados/brutos/events_3869486.json.gz",
+    "sha256_uncompressed": "455127b456021593874476ee8b5dad01b0166b8da814c095300b6ed608a08993",
+    "bytes_uncompressed": 2901963
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3869519.json",
+    "local": "dados/brutos/events_3869519.json.gz",
+    "sha256_uncompressed": "4ee7a0a1484045f49d42e74b7ca1881446ca7245087c6b6d47e536d47d58da6d",
+    "bytes_uncompressed": 3225242
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3869552.json",
+    "local": "dados/brutos/events_3869552.json.gz",
+    "sha256_uncompressed": "a8d0c4c65503004d6e12403815b21f65c101b394b7b42bd6c84fc26357d3868e",
+    "bytes_uncompressed": 3001771
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3869684.json",
+    "local": "dados/brutos/events_3869684.json.gz",
+    "sha256_uncompressed": "2206de792571a821d762a34c63d189db62f7a9bdacab80ef497545f4191fdd28",
+    "bytes_uncompressed": 3002148
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3869685.json",
+    "local": "dados/brutos/events_3869685.json.gz",
+    "sha256_uncompressed": "a0b0036d50c10a4c8879d1ee9f24a7502ec2cfb264a61951c8d500dfc897ec35",
+    "bytes_uncompressed": 3757121
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7525.json",
+    "local": "dados/brutos/events_7525.json.gz",
+    "sha256_uncompressed": "bc04e7442328cc43d52e3e2e549d926b366f40ec0a443fa99e4d58210e8484e5",
+    "bytes_uncompressed": 2817851
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7529.json",
+    "local": "dados/brutos/events_7529.json.gz",
+    "sha256_uncompressed": "20e43592bb389db6689447595d5f0dd82abf7c11189e70b68c3a3587d74bc214",
+    "bytes_uncompressed": 2790231
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7530.json",
+    "local": "dados/brutos/events_7530.json.gz",
+    "sha256_uncompressed": "0e4a1f824d3539b210ba58de4bc4d6cb9f34466b4a7059df0d2b5bfe0a7a3370",
+    "bytes_uncompressed": 2885464
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7531.json",
+    "local": "dados/brutos/events_7531.json.gz",
+    "sha256_uncompressed": "4fb8cc5585b17b8cdadad272697eb66029554b230fcc743aec9276a23093857a",
+    "bytes_uncompressed": 3127866
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7532.json",
+    "local": "dados/brutos/events_7532.json.gz",
+    "sha256_uncompressed": "963b9082b9e84915f4414e201db60293ea321dff575c5d3a6cf91f7487fca9bb",
+    "bytes_uncompressed": 2641426
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7533.json",
+    "local": "dados/brutos/events_7533.json.gz",
+    "sha256_uncompressed": "c3f4468ddeb33d0d6322a55eb0dbbf570782afb8cc044eab12c03fc004ee2832",
+    "bytes_uncompressed": 3385418
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7534.json",
+    "local": "dados/brutos/events_7534.json.gz",
+    "sha256_uncompressed": "1b6b98fd6627e42174cc09416a131ef5d2f04951e43c9dcb6125b8c24b2b9eb2",
+    "bytes_uncompressed": 3156035
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7535.json",
+    "local": "dados/brutos/events_7535.json.gz",
+    "sha256_uncompressed": "87e35700fdbb24b63577fa2ca6090ea672b49be0531bfe030c67d77c420371b7",
+    "bytes_uncompressed": 2680183
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7536.json",
+    "local": "dados/brutos/events_7536.json.gz",
+    "sha256_uncompressed": "656ad5f1b82b6b879d070eae5e65f7a0835a8c90959f1c05b51d9ebc8a669558",
+    "bytes_uncompressed": 3088580
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7537.json",
+    "local": "dados/brutos/events_7537.json.gz",
+    "sha256_uncompressed": "5e5b1f702eb190bd3120ebc26c8ce98c554bb755cd593ff04443fc46eb33acbf",
+    "bytes_uncompressed": 2968940
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7538.json",
+    "local": "dados/brutos/events_7538.json.gz",
+    "sha256_uncompressed": "ac684143ef2c246c1745a078d03e0c7ab31b96a7ea3863e42ea539b7c6d3383e",
+    "bytes_uncompressed": 2616373
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7539.json",
+    "local": "dados/brutos/events_7539.json.gz",
+    "sha256_uncompressed": "ee7b02c0f464cbe4b525c974aadb086f3d3ceebbb96093e958c62613938b8d53",
+    "bytes_uncompressed": 2875197
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7540.json",
+    "local": "dados/brutos/events_7540.json.gz",
+    "sha256_uncompressed": "f2bbcf6157a2f537c09f0423aa40940ec0ffcfa9f036c4b22ebd1eced8f0a1ab",
+    "bytes_uncompressed": 2839682
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7541.json",
+    "local": "dados/brutos/events_7541.json.gz",
+    "sha256_uncompressed": "ed25888e92193f0394e121a9101c4d3a7607a225b4c7416c9b13a647b54b9584",
+    "bytes_uncompressed": 3241663
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7542.json",
+    "local": "dados/brutos/events_7542.json.gz",
+    "sha256_uncompressed": "bf413501a7245ad9f69dbfc51b038b92457345a47f363d594887d6987ccf5e90",
+    "bytes_uncompressed": 2785870
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7543.json",
+    "local": "dados/brutos/events_7543.json.gz",
+    "sha256_uncompressed": "a71116f175234e1696cf28cc5e5123eceae8f224ae837226c01b785d552059e0",
+    "bytes_uncompressed": 3233434
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7544.json",
+    "local": "dados/brutos/events_7544.json.gz",
+    "sha256_uncompressed": "c4309dfb9ad2a13b93f296fd98758fd0e1afae531b5580097fe21bbe9279cfb8",
+    "bytes_uncompressed": 3357813
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7545.json",
+    "local": "dados/brutos/events_7545.json.gz",
+    "sha256_uncompressed": "f4512ba549a1c4704cf650e509d922284754b1ef51879eb91da24c6ba294d868",
+    "bytes_uncompressed": 2929044
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7546.json",
+    "local": "dados/brutos/events_7546.json.gz",
+    "sha256_uncompressed": "5fd54c82f9f84d9b2b1d3f198d5b1f82c6752574ea6533acc22f93f53c286879",
+    "bytes_uncompressed": 3152155
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7547.json",
+    "local": "dados/brutos/events_7547.json.gz",
+    "sha256_uncompressed": "c1cdb35444c8a353bc9e2663ea578821ef6499d593e1764f4bb34823e7a751b8",
+    "bytes_uncompressed": 2996484
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7548.json",
+    "local": "dados/brutos/events_7548.json.gz",
+    "sha256_uncompressed": "60f334286e04a6575ca8db14c7177abcc5bd2505d10070c1e36138f32def14a1",
+    "bytes_uncompressed": 3155332
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7549.json",
+    "local": "dados/brutos/events_7549.json.gz",
+    "sha256_uncompressed": "92c978cd230d5ef10df7f843b3526f6ad6f4350b113d84d252b3e347df6ae253",
+    "bytes_uncompressed": 2751166
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7550.json",
+    "local": "dados/brutos/events_7550.json.gz",
+    "sha256_uncompressed": "b15a39d3338316a7ef07902ae43261259e6865ae59b4f26d2f6516e58ff90226",
+    "bytes_uncompressed": 2957831
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7551.json",
+    "local": "dados/brutos/events_7551.json.gz",
+    "sha256_uncompressed": "504191e8c993c96e4e1b69141a74e46b71266b9252f550a8aaf737048af4798f",
+    "bytes_uncompressed": 2880084
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7552.json",
+    "local": "dados/brutos/events_7552.json.gz",
+    "sha256_uncompressed": "31cb3931c4ceb69bc6df24c68f4572229b57f751e813494f1fe109359e4b5439",
+    "bytes_uncompressed": 2933640
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7553.json",
+    "local": "dados/brutos/events_7553.json.gz",
+    "sha256_uncompressed": "20520d4bb5b6820dfe2c8ebb6fc651217721747638fe86647a9c4c8e772167ac",
+    "bytes_uncompressed": 2806919
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7554.json",
+    "local": "dados/brutos/events_7554.json.gz",
+    "sha256_uncompressed": "ea3aea09aa464da831487d412548fe033625fd913bbb918c76469d0c2b355acd",
+    "bytes_uncompressed": 2998052
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7555.json",
+    "local": "dados/brutos/events_7555.json.gz",
+    "sha256_uncompressed": "2eb87c884c49202ff395d0614444f2592efc84f6e3ae10a5634c18bc12fc2089",
+    "bytes_uncompressed": 3140318
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7556.json",
+    "local": "dados/brutos/events_7556.json.gz",
+    "sha256_uncompressed": "f2caf0325cf34afd47af2c8d0740a42bb3246b9f28069ed137b66da6fe781c8f",
+    "bytes_uncompressed": 2552791
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7557.json",
+    "local": "dados/brutos/events_7557.json.gz",
+    "sha256_uncompressed": "993a23a8652d8e78581831cfa5c291e55e60fda9058b3b7944441d5a8506439b",
+    "bytes_uncompressed": 2709000
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7558.json",
+    "local": "dados/brutos/events_7558.json.gz",
+    "sha256_uncompressed": "b863dad8dd9d75f136afccfd5b71160e3d73f0536962481b6a195c04cd7a2038",
+    "bytes_uncompressed": 2742464
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7559.json",
+    "local": "dados/brutos/events_7559.json.gz",
+    "sha256_uncompressed": "1833d363a3d7839c38a87035d8be17574f79f2fcd4d7b1368716fdbe21c5d560",
+    "bytes_uncompressed": 3281126
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7560.json",
+    "local": "dados/brutos/events_7560.json.gz",
+    "sha256_uncompressed": "20b6ca18e502f55801e9d0de5a5e476886e53ccec71a7c5026bb901d931ad7e1",
+    "bytes_uncompressed": 3041229
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7561.json",
+    "local": "dados/brutos/events_7561.json.gz",
+    "sha256_uncompressed": "f95f4a023ca825311e94cefef5fdb00ccfc8cdd70672e9bd21aecbd5cb143761",
+    "bytes_uncompressed": 2812708
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7562.json",
+    "local": "dados/brutos/events_7562.json.gz",
+    "sha256_uncompressed": "85b6e7448441d4843805091198cf0a07ac8c441e28058f4f7a91ae68409e6d0a",
+    "bytes_uncompressed": 3050134
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7563.json",
+    "local": "dados/brutos/events_7563.json.gz",
+    "sha256_uncompressed": "098b337d5fe5e0ab65acf3eb622f6b5b8c800ac8e2e89cc4ffd5614b1777c003",
+    "bytes_uncompressed": 3006839
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7564.json",
+    "local": "dados/brutos/events_7564.json.gz",
+    "sha256_uncompressed": "24a91a7964cd9b75effb9181fb4287878d9d1749b99bdf0f3a749ab305a1a5a7",
+    "bytes_uncompressed": 2946888
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7565.json",
+    "local": "dados/brutos/events_7565.json.gz",
+    "sha256_uncompressed": "e5b6946b810598b946b8263230e7a5464207fae423c351cf8f9244ea7882f16f",
+    "bytes_uncompressed": 3399979
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7566.json",
+    "local": "dados/brutos/events_7566.json.gz",
+    "sha256_uncompressed": "2139ee5a437a66b53a23b5ad7522962dab41eb807fe6ac5926a9506fb14e6d0b",
+    "bytes_uncompressed": 2481154
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7567.json",
+    "local": "dados/brutos/events_7567.json.gz",
+    "sha256_uncompressed": "30ea0f1dff7bf66c4b2c58b2fd73ba4bf11eec66061c849333c3eaf780e0b553",
+    "bytes_uncompressed": 3142785
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7568.json",
+    "local": "dados/brutos/events_7568.json.gz",
+    "sha256_uncompressed": "df6e2bc09e75526f8afa13f01c435aff16a21b5ce79e2e3480dcd7f076d8e23d",
+    "bytes_uncompressed": 2847351
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7569.json",
+    "local": "dados/brutos/events_7569.json.gz",
+    "sha256_uncompressed": "22a4bc3f31e7a1d79bd8975ab9e6c2b4ae0798e64c8d6a194b6c9455747d0825",
+    "bytes_uncompressed": 2877462
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7570.json",
+    "local": "dados/brutos/events_7570.json.gz",
+    "sha256_uncompressed": "b9e70d1891617c960d2212a63d7703d5a9418c275cc35634197249579548b5e8",
+    "bytes_uncompressed": 3338104
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7571.json",
+    "local": "dados/brutos/events_7571.json.gz",
+    "sha256_uncompressed": "dea2396406e4fd1e72fbf7ad8eb1e3da666faf2555253a0e589ea1997e3eac84",
+    "bytes_uncompressed": 2342239
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7572.json",
+    "local": "dados/brutos/events_7572.json.gz",
+    "sha256_uncompressed": "5e019e3e70721bb14b501dc75c05f8de47361084b8f3750708a3073d47d4852f",
+    "bytes_uncompressed": 3079764
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7576.json",
+    "local": "dados/brutos/events_7576.json.gz",
+    "sha256_uncompressed": "f1b386d53625b1c118cca037ef8dd39b100ce6eb3c6d4c839506cedfc401db79",
+    "bytes_uncompressed": 3515009
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7577.json",
+    "local": "dados/brutos/events_7577.json.gz",
+    "sha256_uncompressed": "12f628a05b12a15d0ed4721e9ef1ea0775db74fe8ad40ffeac0119644ee9ebf1",
+    "bytes_uncompressed": 2424898
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7578.json",
+    "local": "dados/brutos/events_7578.json.gz",
+    "sha256_uncompressed": "e2a7f8738cbfb20c83b7e49badaf45cdac565df2047fd77f95cf6a17d9caccef",
+    "bytes_uncompressed": 3194996
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7579.json",
+    "local": "dados/brutos/events_7579.json.gz",
+    "sha256_uncompressed": "3c296f9f6588f85788b939c1f4503042c4986a25bec2648799c8dd4de06cc7a1",
+    "bytes_uncompressed": 2782022
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7580.json",
+    "local": "dados/brutos/events_7580.json.gz",
+    "sha256_uncompressed": "382dac9abfa4c3bb540e9599ad5f7fde5ec9675aab636452d3b1418a924d4321",
+    "bytes_uncompressed": 2951426
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7581.json",
+    "local": "dados/brutos/events_7581.json.gz",
+    "sha256_uncompressed": "ac7cf56be3d394d49c9e864d427e2ea2e8927244544794ef4917e74d988a5104",
+    "bytes_uncompressed": 3646449
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7582.json",
+    "local": "dados/brutos/events_7582.json.gz",
+    "sha256_uncompressed": "57de09afe0fc3f570129210e1fe76b333cd312b70ce5af5fb81a2e537191c28f",
+    "bytes_uncompressed": 4283466
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7583.json",
+    "local": "dados/brutos/events_7583.json.gz",
+    "sha256_uncompressed": "8c3293ec7bb9bd7754eccacfb1c2a6fe10e4d5983f11808fc5c4887d30a059fb",
+    "bytes_uncompressed": 2903087
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7584.json",
+    "local": "dados/brutos/events_7584.json.gz",
+    "sha256_uncompressed": "42b2a15f88146e6f549d4339f671a3847c5d55f2005c2cc43c2e8547b6308ad2",
+    "bytes_uncompressed": 3154010
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7585.json",
+    "local": "dados/brutos/events_7585.json.gz",
+    "sha256_uncompressed": "6a0c480fc22762a147f3b3996c21a7953c2a813a9ec9dc06bd516568bf874646",
+    "bytes_uncompressed": 3417067
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/7586.json",
+    "local": "dados/brutos/events_7586.json.gz",
+    "sha256_uncompressed": "8e959c90c20170e7fd50494dd66ebf70f402a9cef194b46ea6f7b22f60a0c91d",
+    "bytes_uncompressed": 2818544
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/8649.json",
+    "local": "dados/brutos/events_8649.json.gz",
+    "sha256_uncompressed": "4b0c3bfd013a2ae10c3d4132dd597e5808439e97dfa8d01e3c7584b3776c5524",
+    "bytes_uncompressed": 2874209
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/8650.json",
+    "local": "dados/brutos/events_8650.json.gz",
+    "sha256_uncompressed": "1e45557a50b3f7333e0d962cc4d4678c9b3edf2f52ee06b77f29fc3837020af3",
+    "bytes_uncompressed": 3018417
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/8651.json",
+    "local": "dados/brutos/events_8651.json.gz",
+    "sha256_uncompressed": "903fe28488c56cbd041375f94571824aff6a64361c72645e2c97a0bec6773384",
+    "bytes_uncompressed": 2758344
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/8652.json",
+    "local": "dados/brutos/events_8652.json.gz",
+    "sha256_uncompressed": "0c17c5424fef71cd74c10a67eca55007c2da5594d85af159cd384b3d974c56cd",
+    "bytes_uncompressed": 3402697
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/8655.json",
+    "local": "dados/brutos/events_8655.json.gz",
+    "sha256_uncompressed": "531f7db538d1026ddef77178b939ee28c38ae7a15a91d07826e97d352d26464a",
+    "bytes_uncompressed": 2807073
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/8656.json",
+    "local": "dados/brutos/events_8656.json.gz",
+    "sha256_uncompressed": "3f6b7f638235421f6b2ca1b4b38f3cfedb89572a847a6a4e06d8ee4f4c137c13",
+    "bytes_uncompressed": 3495455
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/8657.json",
+    "local": "dados/brutos/events_8657.json.gz",
+    "sha256_uncompressed": "6cc79ec754303d65ca3f2cbc4bd29384a8d6e6492e168991159a07a0ba7c626e",
+    "bytes_uncompressed": 3655176
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/8658.json",
+    "local": "dados/brutos/events_8658.json.gz",
+    "sha256_uncompressed": "a9aa72c042153fa351c3591ee11e7fba95b0c8841c4489da4aa6809de1edbdf5",
+    "bytes_uncompressed": 2490969
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/matches/43/106.json",
+    "local": "dados/brutos/matches_43_106.json.gz",
+    "sha256_uncompressed": "b9d7516dc9919a825f04c204ca85487958c8a2431e84140a48e944934661efc7",
+    "bytes_uncompressed": 119132
+  },
+  {
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/matches/43/3.json",
+    "local": "dados/brutos/matches_43_3.json.gz",
+    "sha256_uncompressed": "f89dbd4aedcaf9c9e4ec9d8e745d5d54596500ec357d7489c914a2f126805adf",
+    "bytes_uncompressed": 114527
+  }
+]
