@@ -1,4 +1,4 @@
-# O que faz uma chance virar gol?
+# Chance de gol nas Copas do Mundo: o que faz um chute virar gol?
 
 Modelo de gols esperados (xG) com os 3.068 chutes das Copas do Mundo de 2018 e 2022, sem contar pênaltis. Treinado em uma Copa e testado na outra.
 
