@@ -1,0 +1,83 @@
+{
+  "chutes_grupos": 1052,
+  "gols_grupos": 109,
+  "esperados_grupos": 88.98276710289915,
+  "partidas_mata_mata": 16,
+  "intercepto_ajustado": 0.25344689167983864,
+  "intercepto_inclinacao": [
+    0.7344617729396582,
+    1.2288157279969636
+  ],
+  "metricas": [
+    {
+      "modelo": "logistica_original",
+      "n": 378,
+      "gols": 43,
+      "esperados": 30.47023719635472,
+      "brier": 0.08983826713156347,
+      "log_loss": 0.3063980186950403,
+      "auc": 0.7831308573412009
+    },
+    {
+      "modelo": "logistica_intercepto_grupos",
+      "n": 378,
+      "gols": 43,
+      "esperados": 37.587000609073314,
+      "brier": 0.08784249643441852,
+      "log_loss": 0.3003115309432379,
+      "auc": 0.7831308573412009
+    },
+    {
+      "modelo": "logistica_intercepto_inclinacao_grupos",
+      "n": 378,
+      "gols": 43,
+      "esperados": 37.23352129058617,
+      "brier": 0.08705212332710748,
+      "log_loss": 0.29889616585353246,
+      "auc": 0.7831308573412009
+    },
+    {
+      "modelo": "statsbomb",
+      "n": 378,
+      "gols": 43,
+      "esperados": 35.098944022400005,
+      "brier": 0.07916787674335432,
+      "log_loss": 0.27861816368458536,
+      "auc": 0.8085387018396389
+    }
+  ],
+  "deltas": {
+    "logistica_intercepto_grupos": {
+      "dif": -0.0019957706971449256,
+      "ic95": [
+        -0.0036478525036802937,
+        -0.0005876518770412012
+      ]
+    },
+    "logistica_intercepto_inclinacao_grupos": {
+      "dif": -0.00278614380445597,
+      "ic95": [
+        -0.005981682320717225,
+        -6.642524052180155e-05
+      ]
+    },
+    "statsbomb": {
+      "dif": -0.010670390388209125,
+      "ic95": [
+        -0.01774872577126341,
+        -0.004867402857154066
+      ]
+    }
+  },
+  "ic95_dois_estagios": {
+    "logistica_intercepto_grupos": [
+      -0.004339637817555934,
+      -5.392945107989447e-05
+    ],
+    "logistica_intercepto_inclinacao_grupos": [
+      -0.0062341124510953095,
+      0.000225376098383251
+    ]
+  },
+  "nota": "deltas.ic95: recalibração fixa (só incerteza do mata-mata); ic95_dois_estagios: também reajusta a recalibração em reamostras da fase de grupos (preferível)."
+}

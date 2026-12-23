@@ -1,0 +1,42 @@
+{
+  "modelo_do_projeto": {
+    "jogadores": 723,
+    "acima_da_faixa": 8,
+    "acima_por_acaso": 4.9,
+    "maior_saldo": 5.1,
+    "maior_saldo_por_acaso": [
+      2.4,
+      3.2,
+      4.9
+    ],
+    "prob_maior_saldo_por_acaso": 0.041,
+    "duas_copas": {
+      "jogadores": 114,
+      "correlacao": -0.01,
+      "ic95": [
+        -0.19,
+        0.17
+      ]
+    }
+  },
+  "xg_da_statsbomb": {
+    "jogadores": 723,
+    "acima_da_faixa": 9,
+    "acima_por_acaso": 4.7,
+    "maior_saldo": 5.6,
+    "maior_saldo_por_acaso": [
+      2.3,
+      3.2,
+      4.7
+    ],
+    "prob_maior_saldo_por_acaso": 0.016,
+    "duas_copas": {
+      "jogadores": 114,
+      "correlacao": 0.05,
+      "ic95": [
+        -0.14,
+        0.23
+      ]
+    }
+  }
+}
