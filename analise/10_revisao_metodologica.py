@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
-"""Análise revisada. Executar sem importar scripts históricos com efeitos colaterais.
-Unidades SB 120x80 (não metros); imputação exclusivamente dentro de cada treino;
-parte do corpo observada, sem pé dominante inferido com eventos futuros.
+"""Modelos de chance de gol, previsão entre Copas e regressão principal.
+
+Desenhos: A treina em 2018 e testa em 2022, B faz o contrário e C é validação cruzada por partida
+com as duas Copas. Imputação, escala e busca de hiperparâmetros usam só o treino. Todas as divisões
+e todos os intervalos respeitam a partida, porque chutes do mesmo jogo não são independentes.
+Distâncias em unidades do campo da StatsBomb (120 x 80), não em metros.
 """
 import os
 for v in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS'): os.environ[v]='1'
@@ -21,29 +24,20 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.model_selection import GroupKFold,GridSearchCV
 from sklearn.metrics import brier_score_loss,log_loss,roc_auc_score
 from patsy import build_design_matrices
-import matplotlib
-matplotlib.use('Agg')
-import matplotlib.pyplot as plt
 ROOT=Path(__file__).resolve().parent
-OUT=ROOT/'resultados'/'revisao';OUT.mkdir(exist_ok=True)
-SCALE=.9144 # desfaz a convenção histórica; NÃO converte SB em metros
+OUT=ROOT/'resultados'/'revisao';OUT.mkdir(parents=True,exist_ok=True)
 GEOM=['distancia_sb','angulo_graus']
 DEF=['def_no_cone','def_ate_2sb','def_dist_min_sb','gk_dist_gol_sb','gk_fora_linha_sb']
 FLAGS=['sob_pressao','primeira','falta_direta']
 CAT=['corpo_obs','assistencia']
-# Fórmula da regressão principal (inferência). def_dist_min_sb entrou na revisão de 20/11/2026:
-# com ela o ajuste melhora (AIC 1590,6 -> 1584,3); def_ate_2sb fica de fora por repetir a mesma informação (Spearman -0,84).
+# Regressão principal. def_ate_2sb fica de fora por repetir a informação de def_dist_min_sb.
 RHS=("dist5 + ang10 + C(corpo_obs, Treatment('pe')) + sob_pressao + primeira + def_no_cone + def_dist_min_sb"
      " + gk_dist_gol_sb + gk_fora_linha_sb + falta_direta + ano2022")
 
 def carregar_revisado():
+    """Chutes de jogo, com prorrogação. Ficam fora pênaltis e disputa de pênaltis. Gol contra não é chute."""
     d=pd.read_csv(ROOT/'dados/chutes_features.csv')
     d=d[(d.period<=4)&(d.tipo_chute!='Penalty')].copy().reset_index(drop=True)
-    for new,old in [('distancia_sb','distancia_m'),('def_dist_min_sb','def_dist_min'),('gk_dist_gol_sb','gk_dist_gol'),('gk_fora_linha_sb','gk_fora_linha_chute')]: d[new]=d[old]/SCALE
-    # a contagem histórica <=2m usava 2/.9144 SB; recalcular com as posições observadas
-    import gzip
-    seq=json.loads(gzip.decompress((ROOT/'dados/sequencias.json.gz').read_bytes()))
-    d['def_ate_2sb']=[sum(not p['teammate'] and p.get('position',{}).get('name')!='Goalkeeper' and np.linalg.norm(np.array(p['location'])-np.array([r.x,r.y]))<=2 for p in seq[r.event_id]['freeze_frame']) for r in d.itertuples()]
     d['corpo_obs']=d.parte_corpo.map({'Head':'cabeca','Left Foot':'pe','Right Foot':'pe'}).fillna('outro')
     d['falta_direta']=(d.tipo_chute=='Free Kick').astype(int)
     d['ano2022']=(d.year==2022).astype(int)
@@ -76,36 +70,31 @@ def boot_delta(d,a,b,B=1500):
     v=[loss[np.concatenate([idx[m] for m in rng.choice(ms,len(ms))])].mean() for _ in range(B)]
     return dict(diferenca=float(loss.mean()),ic95=np.quantile(v,[.025,.975]).tolist())
 
+def boot_statsbomb(d,p,B=1500):
+    """IC de 95% por reamostragem de partidas: AUC dos dois modelos, diferença de AUC e gols menos esperados."""
+    rng=np.random.default_rng(26);ms=d.match_id.unique();idx={m:np.flatnonzero(d.match_id.values==m) for m in ms}
+    y=d.goal.values;q=d.statsbomb_xg.values
+    def conta(i):
+        a,b=roc_auc_score(y[i],p[i]),roc_auc_score(y[i],q[i])
+        return a,b,a-b,(y[i]-p[i]).sum(),(y[i]-q[i]).sum()
+    v=np.array([conta(np.concatenate([idx[m] for m in rng.choice(ms,len(ms))])) for _ in range(B)])
+    nomes=['auc_logistica','auc_statsbomb','auc_diferenca','gols_menos_esperados_logistica','gols_menos_esperados_statsbomb']
+    return {n:dict(valor=float(x),ic95=np.quantile(v[:,k],[.025,.975]).tolist()) for k,(n,x) in enumerate(zip(nomes,conta(np.arange(len(d)))))}
+
 def main():
     d=carregar_revisado();kinds=['geometria','logistica','splines','boosting'];result={};rows=[]
     for name,tr,te in [('A_2018_2022',d[d.year==2018],d[d.year==2022]),('B_2022_2018',d[d.year==2022],d[d.year==2018])]:
-        preds={};models={}
+        preds={}
         for k in kinds:
-            est=ajustar(k,tr);p=est.predict_proba(te)[:,1];preds[k]=p;models[k]=est
+            est=ajustar(k,tr);p=est.predict_proba(te)[:,1];preds[k]=p
             rows.append(dict(desenho=name,modelo=k,**metrics(te.goal,p)));print(name,k,rows[-1]['brier'],flush=True)
         preds['statsbomb']=te.statsbomb_xg.values
         rows.append(dict(desenho=name,modelo='statsbomb',**metrics(te.goal,preds['statsbomb'])))
         result[name]={k:boot_delta(te,p,preds['logistica']) for k,p in preds.items()}
+        result[name]['comparacao_statsbomb']=boot_statsbomb(te,preds['logistica'])
         out=te[['event_id','match_id','goal','statsbomb_xg']].copy()
         for k,p in preds.items():out[k]=p
         out.to_csv(OUT/f'predicoes_{name}.csv',index=False)
-        if name.startswith('A'):
-            # Mesmo ajuste e a mesma previsão usados na demo, sem reajustar hiperparâmetros lá.
-            import joblib
-            joblib.dump(models,OUT/'modelos_2018.joblib')
-            X=models['logistica'].named_steps['p'].transform(tr)
-            baseline=X.mean(axis=0);names=models['logistica'].named_steps['p'].get_feature_names_out()
-            m=models['logistica'].named_steps['m']; explanations={}
-            cols=GEOM+DEF+FLAGS+CAT
-            for r in te.itertuples():
-                one=te[te.event_id==r.event_id];xi=models['logistica'].named_steps['p'].transform(one)[0]
-                c=(xi-baseline)*m.coef_[0];groups={}
-                for n,v in zip(names,c):
-                    raw=n.split('__',1)[1];col=next((q for q in cols if raw==q or raw.startswith(q+'_')),raw)
-                    groups[col]=groups.get(col,0)+float(v)
-                explanations[r.event_id]=dict(probabilidade=float(models['logistica'].predict_proba(one)[0,1]),base_logit=float(m.intercept_[0]+baseline@m.coef_[0]),contribuicoes=groups)
-                assert np.isclose(expit(explanations[r.event_id]['base_logit']+sum(groups.values())),explanations[r.event_id]['probabilidade'])
-            (OUT/'explicacoes_2022.json').write_text(json.dumps(explanations,ensure_ascii=False,indent=1))
     # CV externa por partida: cada chute avaliado uma vez, busca interna também por partida.
     cv=GroupKFold(5,shuffle=True,random_state=26);preds={k:np.zeros(len(d)) for k in kinds}
     splits=list(cv.split(d,d.goal,d.match_id))
@@ -113,15 +102,17 @@ def main():
         assert not set(d.iloc[ti].match_id)&set(d.iloc[vi].match_id)
         for k in kinds:preds[k][vi]=ajustar(k,d.iloc[ti]).predict_proba(d.iloc[vi])[:,1]
         print('CV',fi+1,flush=True)
+    d[['event_id','match_id','goal','statsbomb_xg']].assign(**preds).to_csv(OUT/'predicoes_C_cv_partida.csv',index=False)
     preds['statsbomb']=d.statsbomb_xg.values
     for k,p in preds.items():rows.append(dict(desenho='C_cv_partida',modelo=k,**metrics(d.goal,p)))
     result['C_cv_partida']={k:boot_delta(d,p,preds['logistica']) for k,p in preds.items()}
+    result['C_cv_partida']['comparacao_statsbomb']=boot_statsbomb(d,preds['logistica'])
     pd.DataFrame(rows).to_csv(OUT/'metricas.csv',index=False)
     inferencia(d,result)
 
 
 def inferencia(d,result):
-    """Regressão principal (casos completos), interações com a Copa, não linearidade e contrastes. Atualiza auditoria.json."""
+    """Regressão principal (casos completos), interações com a Copa, não linearidade, contrastes e sensibilidade. Atualiza auditoria.json."""
     # casos completos: 1 exclusão por goleiro ausente
     di=d.dropna(subset=DEF).copy();di['dist5']=di.distancia_sb/5;di['ang10']=di.angulo_graus/10
     rhs=RHS
@@ -150,12 +141,15 @@ def inferencia(d,result):
         a=di.copy();a.corpo_obs='pe';b=di.copy();b.corpo_obs=c
         if c!='pe':contrasts['cabeca_vs_pe']=contrast(a,b)
     a=di.copy();b=di.copy();b.def_no_cone+=1;contrasts['mais_um_defensor']=contrast(a,b)
-    # Não interpretar como intervenção causal nem derivada válida para 5m em todos os pontos.
-    result['inferencia']=dict(n=len(di),excluidos=len(d)-len(di),parametros=len(m.params),partidas=int(di.match_id.nunique()),interacoes=dict(wald=float(w.statistic),gl=len(ns),p=float(w.pvalue)),nao_linearidade=dict(wald=float(wn.statistic),gl=len(extra),p=float(wn.pvalue)),contrastes=contrasts)
+    # Os três efeitos citados no README resistem a outra especificação?
+    cab="C(corpo_obs, Treatment('pe'))[T.cabeca]"
+    def resumo(mod):
+        c=mod.conf_int();return {n:np.exp([mod.params[k],*c.loc[k]]).tolist() for n,k in [('defensor','def_no_cone'),('abertura_10','ang10'),('cabeca',cab)] if k in mod.params}
+    curva=rhs.replace('dist5 + ang10','bs(distancia_sb,df=4) + bs(angulo_graus,df=4)')
+    contrasts_or=dict(principal=resumo(m),distancia_e_abertura_em_curva=resumo(fit('goal ~ '+curva)),com_tipo_de_passe=resumo(fit('goal ~ '+rhs+' + C(assistencia)')))
+    # Associações: não interpretar como efeito causal.
+    result['inferencia']=dict(n=len(di),excluidos=len(d)-len(di),parametros=len(m.params),partidas=int(di.match_id.nunique()),interacoes=dict(wald=float(w.statistic),gl=len(ns),p=float(w.pvalue)),nao_linearidade=dict(wald=float(wn.statistic),gl=len(extra),p=float(wn.pvalue)),contrastes=contrasts,sensibilidade_or=contrasts_or)
     (OUT/'auditoria.json').write_text(json.dumps(result,indent=2,ensure_ascii=False))
-    # Figura para leitura (OR de termos selecionados; em unidades SB).
-    labs={'dist5':'Distância (+5 unidades SB)','ang10':'Abertura do gol (+10°)','def_no_cone':'Defensor no cone (+1)',"C(corpo_obs, Treatment('pe'))[T.cabeca]":'Cabeça vs pé','sob_pressao':'Sob pressão','primeira':'De primeira','ano2022':'2022 vs 2018'}
-    t=tab.loc[list(labs)].iloc[::-1];fig,ax=plt.subplots(figsize=(8,4.6));ax.errorbar(t.OR,range(len(t)),xerr=[t.OR-t.IC_inf,t.IC_sup-t.OR],fmt='o',capsize=3,color='#167c80');ax.axvline(1,ls='--',color='gray');ax.set_xscale('log');ax.set_yticks(range(len(t)),[labs[x] for x in t.index]);ax.set_xlabel('Odds ratio e IC 95% robusto por partida');fig.tight_layout();fig.savefig(OUT/'associacoes_revisadas.png',dpi=180);plt.close(fig)
     print(json.dumps(result['inferencia'],ensure_ascii=False,indent=2),flush=True)
 
 

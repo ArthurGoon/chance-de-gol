@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A calibração se corrige com dados do próprio torneio, sem vazamento?
+"""A calibração se corrige com dados do próprio torneio, usando só o que veio antes?
 
 Usa as previsões já salvas da logística treinada em 2018 (sem retreinar). Ajusta
 só o intercepto (e, como sensibilidade, intercepto + inclinação) nos chutes da
@@ -7,7 +7,7 @@ FASE DE GRUPOS de 2022 e avalia no MATA-MATA de 2022, que vem depois no tempo.
 IC das diferenças por bootstrap de partidas do mata-mata, com recalibração fixa.
 """
 from pathlib import Path
-import gzip, json
+import json
 import numpy as np, pandas as pd
 import statsmodels.api as sm
 from scipy.special import expit, logit
@@ -16,18 +16,8 @@ from sklearn.metrics import brier_score_loss, log_loss, roc_auc_score
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / 'resultados/revisao/recalibracao'; OUT.mkdir(parents=True, exist_ok=True)
 pred = pd.read_csv(ROOT / 'resultados/revisao/predicoes_A_2018_2022.csv')
-def partidas_2022():
-    """Lê do cache; se faltar, baixa da revisão fixada e confere o SHA256 do manifesto."""
-    import hashlib, urllib.request
-    f = ROOT / 'dados/brutos/matches_43_106.json.gz'
-    m = next(x for x in json.loads((ROOT / 'dados/manifesto.json').read_text()) if x['local'].endswith('matches_43_106.json.gz'))
-    if f.exists():
-        b = gzip.decompress(f.read_bytes())
-    else:
-        b = urllib.request.urlopen(m['url'], timeout=60).read(); f.parent.mkdir(parents=True, exist_ok=True); f.write_bytes(gzip.compress(b))
-    assert hashlib.sha256(b).hexdigest() == m['sha256_uncompressed'], 'hash diferente'
-    return json.loads(b)
-fase = {m['match_id']: m['competition_stage']['name'] for m in partidas_2022()}
+chutes = pd.read_csv(ROOT / 'dados/chutes_features.csv')
+fase = chutes.drop_duplicates('match_id').set_index('match_id').fase
 pred['grupos'] = pred.match_id.map(fase).eq('Group Stage')
 g, k = pred[pred.grupos], pred[~pred.grupos]
 z = lambda p: logit(np.clip(p, 1e-6, 1 - 1e-6))
