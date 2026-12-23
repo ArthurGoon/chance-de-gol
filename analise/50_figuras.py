@@ -38,15 +38,15 @@ def razoes_de_chance():
         cor = LEVE if r.IC_inf < 1 < r.IC_sup else ACIMA if r.OR > 1 else ABAIXO
         ax.plot([r.IC_inf, r.IC_sup], [k, k], color=cor, lw=3, solid_capstyle="round")
         ax.plot(r.OR, k, "o", color=cor, ms=9, mec="white")
-        ax.text(9.5, k, virgula(r.OR), va="center", ha="right", weight="bold")
+        ax.text(13.5, k, virgula(r.OR), va="center", ha="right", weight="bold")
     ax.axvline(1, color="#9aa39c", lw=1)
     ax.set_xscale("log")
-    ax.set_xlim(0.06, 9.8)
+    ax.set_xlim(0.06, 14)
     ax.set_xticks([0.1, 0.25, 0.5, 1, 2, 4], ["0,1", "0,25", "0,5", "1", "2", "4"])
     ax.minorticks_off()
     ax.set_yticks(range(len(t)), [ROTULOS[n] for n in t.index])
     ax.tick_params(axis="y", length=0)
-    ax.set_xlabel("Razão de chances. Abaixo de 1 dificulta o gol, acima facilita. Cinza: pode não haver diferença.")
+    fig.supxlabel("Razão de chances com o resto do lance igual. Abaixo de 1, menos gols. Acima de 1, mais gols.\nCinza: a margem de erro inclui 1, então pode não haver diferença.", fontsize=12, color=LEVE)
     fig.tight_layout()
     fig.savefig(DOCS / "or.png", dpi=160)
 
