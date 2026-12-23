@@ -58,17 +58,18 @@ def modelos():
              "floresta": "Random Forest", "boosting": "Gradient boosting", "geometria": "Só distância e abertura"}
     t = m.loc[list(nomes)].iloc[::-1]
     fig, eixos = plt.subplots(1, 2, figsize=(11, 3.9), sharey=True)
-    for ax, col, titulo, (a, b) in zip(eixos, ["auc", "brier"], ["AUC: maior é melhor", "Brier: menor é melhor"], [(0.74, 0.83), (0.074, 0.089)]):
+    for ax, col, titulo, (a, b) in zip(eixos, ["auc", "brier"], ["AUC: maior é melhor", "Brier: menor é melhor"], [(0.74, 0.83), (0.074, 0.090)]):
         for k, (nome, v) in enumerate(t[col].items()):
             cor = ACIMA if nome == "logistica" else ABAIXO if nome == "statsbomb" else LEVE
             ax.plot(v, k, "o", color=cor, ms=11)
-            ax.annotate(virgula(v, 3), (v, k), xytext=(11, 0), textcoords="offset points", va="center", weight="bold" if nome == "logistica" else "normal")
+            ax.annotate(virgula(v, 3), (v, k), xytext=(11, 0), textcoords="offset points", va="center", weight="bold" if nome == "logistica" else "normal",
+                        bbox={"fc": "white", "ec": "none", "pad": 2})
         ax.set_xlim(a, b)
         ax.set_title(titulo, loc="left", fontsize=13)
         ax.grid(axis="y", color="#e6e9e4")
         ax.set_axisbelow(True)
         ax.tick_params(axis="y", length=0)
-        ax.xaxis.set_major_locator(plt.MaxNLocator(4))
+        ax.set_xticks([0.76, 0.78, 0.80, 0.82] if col == "auc" else [0.076, 0.080, 0.084, 0.088])
         ax.xaxis.set_major_formatter(lambda v, _, casas=2 if col == "auc" else 3: virgula(v, casas))
     eixos[0].set_yticks(range(len(t)), [nomes[n] for n in t.index])
     fig.tight_layout(w_pad=3)
