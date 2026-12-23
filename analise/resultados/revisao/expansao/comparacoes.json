@@ -1,0 +1,89 @@
+{
+  "parametros": {
+    "A_2018_2022": {
+      "m__max_features": 0.7,
+      "m__min_samples_leaf": 40
+    },
+    "B_2022_2018": {
+      "m__max_features": 0.7,
+      "m__min_samples_leaf": 40
+    },
+    "C_cv_partida": [
+      {
+        "m__max_features": 0.7,
+        "m__min_samples_leaf": 40
+      },
+      {
+        "m__max_features": 0.7,
+        "m__min_samples_leaf": 40
+      },
+      {
+        "m__max_features": 1.0,
+        "m__min_samples_leaf": 40
+      },
+      {
+        "m__max_features": 0.7,
+        "m__min_samples_leaf": 40
+      },
+      {
+        "m__max_features": 0.7,
+        "m__min_samples_leaf": 40
+      }
+    ]
+  },
+  "comparacoes": {
+    "A_2018_2022_floresta_menos_logistica": {
+      "diferenca": 0.001208601073499256,
+      "ic95": [
+        -0.0009039433808106995,
+        0.003356528950618973
+      ]
+    },
+    "A_2018_2022_prevalencia_menos_logistica": {
+      "diferenca": 0.013416277383000663,
+      "ic95": [
+        0.008691946269155081,
+        0.018458806586431425
+      ]
+    },
+    "B_2022_2018_floresta_menos_logistica": {
+      "diferenca": 0.0013282197098752168,
+      "ic95": [
+        -0.0010346791297587013,
+        0.003640859948144111
+      ]
+    },
+    "B_2022_2018_prevalencia_menos_logistica": {
+      "diferenca": 0.010085730980253836,
+      "ic95": [
+        0.005239486253918748,
+        0.015028077476277595
+      ]
+    },
+    "C_cv_partida_floresta_menos_logistica": {
+      "diferenca": 0.0016534918882679713,
+      "ic95": [
+        -0.00018622889607743744,
+        0.00345225755425918
+      ]
+    },
+    "C_cv_partida_prevalencia_menos_logistica": {
+      "diferenca": 0.012607680641367415,
+      "ic95": [
+        0.009123350223284869,
+        0.016197647546703654
+      ]
+    }
+  },
+  "grade": {
+    "m__min_samples_leaf": [
+      15,
+      40
+    ],
+    "m__max_features": [
+      0.7,
+      1.0
+    ]
+  },
+  "n_arvores": 150
+}

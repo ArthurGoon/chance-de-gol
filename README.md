@@ -18,7 +18,7 @@ O placar mistura as três coisas. Gols esperados (xG) ajudam a separar: cada chu
 
 ![Razão de chances de cada característica do chute, com intervalo de 95%](docs/or.png)
 
-**3. Um modelo simples ordena os chutes quase como o comercial.** Treinada só com 2018, a regressão logística teve AUC de 0,80 em 2022, contra 0,81 da StatsBomb. A AUC mede se o modelo ordena bem, de 0,5 a 1. A diferença cabe na margem de erro (de −0,03 a 0,01).
+**3. Um modelo simples ordena os chutes quase como o comercial.** Treinada só com 2018, a regressão logística teve AUC de 0,80 em 2022, contra 0,81 da StatsBomb. A AUC mede se o modelo ordena bem, de 0,5 a 1. A diferença cabe na margem de erro (de −0,03 a 0,01). No sentido inverso, com treino em 2022 e teste em 2018, foi 0,76 contra 0,78.
 
 ![AUC e Brier de cada modelo em 2022](docs/modelos.png)
 
@@ -34,7 +34,7 @@ O placar mistura as três coisas. Gols esperados (xG) ajudam a separar: cada chu
 - **Dados.** Posição do chute, dos defensores e do goleiro no instante da finalização. Nada do que acontece depois entra no modelo.
 - **Teste.** Uma Copa treina e a outra testa. No mapa, que usa as duas, cada chute é previsto por um modelo que não viu aquela partida.
 - **Margens.** Intervalos de 95% que reamostram partidas inteiras, porque chutes do mesmo jogo não são independentes.
-- **Modelos.** Regressão logística, com e sem curvas, gradient boosting e Random Forest. Os mais complexos não superaram o simples.
+- **Modelos.** Regressão logística, com e sem curvas, gradient boosting e Random Forest. Nenhum dos mais complexos reduziu o erro do simples além da margem.
 
 ## Rodar
 
