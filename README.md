@@ -2,59 +2,68 @@
 
 [![CI](https://github.com/ArthurGoon/chance-de-gol/actions/workflows/ci.yml/badge.svg)](https://github.com/ArthurGoon/chance-de-gol/actions/workflows/ci.yml)
 
-Modelo de gols esperados (xG) com os 3.068 chutes das Copas do Mundo de 2018 e 2022, sem contar pênaltis. Treinado em uma Copa e testado na outra.
+**Quem faz muitos gols finaliza melhor, recebe chances melhores ou teve sorte?**
 
-**[Abrir o mapa interativo](https://arthurgoon.github.io/chance-de-gol/)**: filtre os chutes por Copa, seleção e jogador e veja quem fez mais gols do que o esperado.
+O placar mistura as três coisas. Gols esperados (xG) ajudam a separar: cada chute recebe a chance de virar gol, e a soma é o que um finalizador médio faria. Clubes usam essa conta para avaliar jogadores sem se enganar com poucos jogos. Este projeto calcula a chance dos 3.068 chutes das Copas de 2018 e 2022, sem pênaltis.
 
-[![Mapa interativo dos chutes e gols esperados por jogador](docs/painel.png)](https://arthurgoon.github.io/chance-de-gol/)
+**[Abrir o mapa interativo](https://arthurgoon.github.io/chance-de-gol/)**: filtre por Copa, seleção e jogador e compare os gols com o que era esperado.
 
-**Resultado principal.** Treinada só com 2018, a regressão logística separa bem os chutes de 2022: AUC de 0,80, contra 0,81 do modelo comercial da StatsBomb. Boosting e Random Forest não superaram o modelo simples.
+[![Mapa dos chutes, gols esperados por jogador e faixa da sorte](docs/painel.png)](https://arthurgoon.github.io/chance-de-gol/)
 
-**O que pesa na chance de gol**
-- Cada defensor a mais no caminho da bola reduz a chance (em odds) em 32%.
-- Cada 10 graus a mais de abertura para o gol aumentam em 36%.
-- Até 10 unidades de distância, 24% dos chutes viram gol. Acima de 20, só 3%.
+## O que os dados mostram
 
-**Limite.** O modelo de 2018 previu 119 gols para 2022 e saíram 152. Ele ordena bem os chutes, mas subestima o total. O modelo da StatsBomb também subestimou (138) e teve erro menor (Brier de 0,076 contra 0,082).
+**1. Quase todo saldo de gols cabe na sorte.** Mbappé fez 10 gols em chutes que renderiam 4,9. É o único saldo maior do que a sorte costuma dar ao primeiro da lista. Entre os 723 jogadores, 8 passaram da faixa esperada, e uns 5 passariam por acaso. O saldo de 2018 também não antecipa o de 2022 (correlação de −0,01 em 114 jogadores). São poucos chutes para dizer quem finaliza melhor.
 
-Projeto da disciplina de Laboratório de Estatística Aplicada, UFSCar, 2026.
-
-## Todos os chutes
-
-![Todos os chutes das duas Copas; em verde, os 287 gols](docs/mapa.png)
-
-## O que muda a chance
+**2. Posição e defesa pesam muito.** Até 10 unidades do gol (uns 9 metros), 24% dos chutes entram. Acima de 20, só 3%. Entre chutes parecidos, um defensor a mais no caminho vem com uma chance (em odds, gols para cada erro) 32% menor. Cada 10 graus a mais de abertura para o gol vêm com 36% a mais.
 
 ![Razão de chances de cada característica do chute, com intervalo de 95%](docs/or.png)
 
-Regressão logística com erros robustos por partida. São associações, não efeitos causais.
+**3. Um modelo simples ordena os chutes quase como o comercial.** Treinada só com 2018, a regressão logística teve AUC de 0,80 em 2022, contra 0,81 da StatsBomb. A AUC mede se o modelo ordena bem, de 0,5 a 1. A diferença cabe na margem de erro (de −0,03 a 0,01).
 
-## Comparação dos modelos
+![AUC e Brier de cada modelo em 2022](docs/modelos.png)
 
-![Brier e AUC de cada modelo em 2022](docs/modelos.png)
+## Limites
 
-## Métodos e ferramentas
+- **O total saiu baixo.** O modelo de 2018 previu 119 gols para 2022 e saíram 152. O da StatsBomb previu 138 e acertou melhor as probabilidades: Brier, o erro médio ao quadrado, de 0,076 contra 0,082. Essa diferença passa da margem de erro.
+- **Associação, não causa.** Tirar um defensor do caminho não garante o ganho estimado.
+- **Cabeceio.** A desvantagem em relação ao pé fica incerta quando o tipo de passe entra na conta (0,60, de 0,34 a 1,04).
+- **Fora do modelo.** Altura e efeito da bola, e quem chutou.
 
-Regressão logística, splines, gradient boosting e Random Forest; busca de hiperparâmetros com validação agrupada por partida; calibração e recalibração temporal; odds ratio com intervalo robusto. Python (pandas, statsmodels, scikit-learn) e JavaScript no mapa interativo.
+## Como foi feito
+
+- **Dados.** Posição do chute, dos defensores e do goleiro no instante da finalização. Nada do que acontece depois entra no modelo.
+- **Teste.** Uma Copa treina e a outra testa. No mapa, que usa as duas, cada chute é previsto por um modelo que não viu aquela partida.
+- **Margens.** Intervalos de 95% que reamostram partidas inteiras, porque chutes do mesmo jogo não são independentes.
+- **Modelos.** Regressão logística, com e sem curvas, gradient boosting e Random Forest. Os mais complexos não superaram o simples.
 
 ## Rodar
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements.txt pytest
 cd analise
-python 10_revisao_metodologica.py    # modelos, previsão entre Copas e regressão principal
+python 10_revisao_metodologica.py    # modelos, previsão entre Copas e regressão
 python 17_comparar_floresta.py       # Random Forest
-python 33_recalibracao_temporal.py   # recalibração com a fase de grupos
+python 33_recalibracao_temporal.py   # ajuste do total com a fase de grupos
 python 35_tipo_de_lance.py           # efeito por tipo de lance
-python 40_painel.py                  # dados do mapa interativo em docs/
+python 40_painel.py                  # dados do mapa
+python 50_figuras.py                 # figuras deste README
+cd .. && python -m pytest tests      # confere mapa e análise
 ```
 
-A tabela de chutes já vem pronta em `analise/dados/`. Para refazê-la a partir dos eventos originais, rode `01_extrair_features.py`, que baixa os arquivos da StatsBomb e confere cada um pelo hash.
+`01_extrair_features.py` refaz a tabela de chutes a partir dos eventos originais e confere cada arquivo pelo hash.
+
+Projeto da disciplina de Laboratório de Estatística Aplicada, UFSCar, 2026.
 
 <details>
 <summary>English summary</summary>
 
-Expected goals (xG) model built on the 3,068 non-penalty shots of the 2018 and 2022 World Cups. Trained on 2018 only, a logistic regression reaches an AUC of 0.80 on 2022, versus 0.81 for StatsBomb's commercial model; boosting and Random Forest did not beat it. Each extra defender in the ball's path cuts the odds of a goal by 32%. The 2018 model ranks shots well but underestimates the total: 119 expected goals versus 152 scored. [Interactive shot map](https://arthurgoon.github.io/chance-de-gol/) (in Portuguese).
+Do players who score more finish better, get better chances, or get lucky? Expected goals (xG) for the 3,068 non-penalty shots of the 2018 and 2022 World Cups.
+
+- **Most of the gap between goals and xG fits within luck.** Mbappé scored 10 from 4.9 xG, the only gap larger than chance usually gives the top of the list. Results in 2018 do not predict 2022 (correlation of −0.01, 114 players).
+- **Position and defenders matter.** Among similar shots, one more defender in the way comes with 32% lower odds of a goal.
+- **A simple model ranks shots almost as well as the commercial one.** Trained on 2018 only, logistic regression reaches an AUC of 0.80 on 2022, versus 0.81 for StatsBomb (difference within the margin of error). It underestimates the total: 119 expected goals versus 152 scored, and StatsBomb has better probabilities (Brier of 0.076 versus 0.082).
+
+[Interactive shot map](https://arthurgoon.github.io/chance-de-gol/) (in Portuguese).
 
 </details>
 
@@ -62,4 +71,4 @@ Expected goals (xG) model built on the 3,068 non-penalty shots of the 2018 and 2
 
 <img src="docs/statsbomb_logo.png" alt="StatsBomb" width="180">
 
-[StatsBomb Open Data](https://github.com/statsbomb/open-data), Copas masculinas de 2018 e 2022.
+[StatsBomb Open Data](https://github.com/statsbomb/open-data), Copas masculinas de 2018 e 2022, liberados para pesquisa e análise pública com crédito à fonte. As conclusões são deste projeto e não representam a StatsBomb.
