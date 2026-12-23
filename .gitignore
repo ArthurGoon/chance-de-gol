@@ -2,3 +2,4 @@ __pycache__/
 analise/dados/brutos/
 *.joblib
 analise/resultados/casos_simulador.json
+.pytest_cache/

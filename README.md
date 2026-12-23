@@ -1,5 +1,7 @@
 # Chance de gol nas Copas do Mundo: o que faz um chute virar gol?
 
+[![CI](https://github.com/ArthurGoon/chance-de-gol/actions/workflows/ci.yml/badge.svg)](https://github.com/ArthurGoon/chance-de-gol/actions/workflows/ci.yml)
+
 Modelo de gols esperados (xG) com os 3.068 chutes das Copas do Mundo de 2018 e 2022, sem contar pênaltis. Treinado em uma Copa e testado na outra.
 
 **[Abrir o mapa interativo](https://arthurgoon.github.io/chance-de-gol/)**: filtre os chutes por Copa, seleção e jogador e veja quem fez mais gols do que o esperado.
