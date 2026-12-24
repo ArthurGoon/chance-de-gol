@@ -2,17 +2,21 @@
 
 [![CI](https://github.com/ArthurGoon/chance-de-gol/actions/workflows/ci.yml/badge.svg)](https://github.com/ArthurGoon/chance-de-gol/actions/workflows/ci.yml)
 
-**Quem faz muitos gols finaliza melhor, recebe chances melhores ou teve sorte?**
+**Mbappé fez 10 gols em chutes que renderiam 4,9 a um finalizador médio. Foi qualidade ou sorte?**
 
-O placar mistura as três coisas. Gols esperados (xG) ajudam a separar: cada chute recebe a chance de virar gol, e a soma é o que um finalizador médio faria. Clubes usam essa conta para avaliar jogadores sem se enganar com poucos jogos. Este projeto calcula a chance dos 3.068 chutes das Copas de 2018 e 2022, sem pênaltis.
+[![Os chutes de Mbappé entram um a um no campo, e 1.000 repetições dos mesmos chutes mostram o que a sorte faria](docs/painel.gif)](https://arthurgoon.github.io/chance-de-gol/)
 
-**[Abrir o mapa interativo](https://arthurgoon.github.io/chance-de-gol/)**: filtre por Copa, seleção e jogador e compare os gols com o que era esperado.
+### **[Abrir a página](https://arthurgoon.github.io/chance-de-gol/)**
 
-[![Mapa dos chutes, gols esperados por jogador e faixa da sorte](docs/painel.png)](https://arthurgoon.github.io/chance-de-gol/)
+Escolha um jogador ou uma seleção, reveja cada chute das Copas de 2018 e 2022 e sorteie 1.000 vezes o que um finalizador médio faria com as mesmas chances.
+
+O placar mistura três coisas: finalizar bem, receber chances boas e ter sorte. Gols esperados (xG) ajudam a separar: cada chute recebe a chance de virar gol, e a soma é o que um finalizador médio faria. Clubes usam essa conta para avaliar jogadores sem se enganar com poucos jogos. Este projeto calcula a chance dos 3.068 chutes das duas Copas, sem pênaltis.
 
 ## O que os dados mostram
 
 **1. Quase todo saldo de gols cabe na sorte.** Mbappé fez 10 gols em chutes que renderiam 4,9. É o único saldo maior do que a sorte costuma dar ao primeiro da lista. Entre os 723 jogadores, 8 passaram da faixa esperada, e uns 5 passariam por acaso. O saldo de 2018 também não antecipa o de 2022 (correlação de −0,01 em 114 jogadores). São poucos chutes para dizer quem finaliza melhor.
+
+[![Mil repetições dos 37 chutes de Mbappé: um finalizador médio faria de 2 a 9 gols](docs/sorte.png)](https://arthurgoon.github.io/chance-de-gol/#sorte)
 
 **2. Posição e defesa pesam muito.** Até 10 unidades do gol (uns 9 metros), 24% dos chutes entram. Acima de 20, só 3%. Entre chutes parecidos, um defensor a mais no caminho vem com uma chance (em odds, gols para cada erro) 32% menor. Cada 10 graus a mais de abertura para o gol vêm com 36% a mais.
 
@@ -32,7 +36,7 @@ O placar mistura as três coisas. Gols esperados (xG) ajudam a separar: cada chu
 ## Como foi feito
 
 - **Dados.** Posição do chute, dos defensores e do goleiro no instante da finalização. Nada do que acontece depois entra no modelo.
-- **Teste.** Uma Copa treina e a outra testa. No mapa, que usa as duas, cada chute é previsto por um modelo que não viu aquela partida.
+- **Teste.** Uma Copa treina e a outra testa. Na página, que usa as duas, cada chute é previsto por um modelo que não viu aquela partida.
 - **Margens.** Intervalos de 95% que reamostram partidas inteiras, porque chutes do mesmo jogo não são independentes.
 - **Modelos.** Regressão logística, com e sem curvas, gradient boosting e Random Forest. Nenhum dos mais complexos reduziu o erro do simples além da margem.
 
@@ -45,12 +49,12 @@ python 10_revisao_metodologica.py    # modelos, previsão entre Copas e regress�
 python 17_comparar_floresta.py       # Random Forest
 python 33_recalibracao_temporal.py   # ajuste do total com a fase de grupos
 python 35_tipo_de_lance.py           # efeito por tipo de lance
-python 40_painel.py                  # dados do mapa
+python 40_painel.py                  # dados da página
 python 50_figuras.py                 # figuras deste README
-cd .. && python -m pytest tests      # confere mapa e análise
+cd .. && python -m pytest tests      # confere página e análise
 ```
 
-`01_extrair_features.py` refaz a tabela de chutes a partir dos eventos originais e confere cada arquivo pelo hash.
+`01_extrair_features.py` refaz a tabela de chutes a partir dos eventos originais e confere cada arquivo pelo hash. `05_destino_da_bola.py` guarda onde cada chute terminou. Isso só serve para desenhar os lances na página e não entra em nenhum modelo.
 
 Projeto da disciplina de Laboratório de Estatística Aplicada, UFSCar, 2026.
 
@@ -63,7 +67,7 @@ Do players who score more finish better, get better chances, or get lucky? Expec
 - **Position and defenders matter.** Among similar shots, one more defender in the way comes with 32% lower odds of a goal.
 - **A simple model ranks shots almost as well as the commercial one.** Trained on 2018 only, logistic regression reaches an AUC of 0.80 on 2022, versus 0.81 for StatsBomb (difference within the margin of error). It underestimates the total: 119 expected goals versus 152 scored, and StatsBomb has better probabilities (Brier of 0.076 versus 0.082).
 
-[Interactive shot map](https://arthurgoon.github.io/chance-de-gol/) (in Portuguese).
+[Interactive page: replay every shot and redraw the luck](https://arthurgoon.github.io/chance-de-gol/) (in Portuguese).
 
 </details>
 
