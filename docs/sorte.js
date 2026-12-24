@@ -77,6 +77,7 @@ export function criarSorteio({ curto, dica }) {
     b.textContent = `${extremo.toLocaleString("pt-BR")} de ${ja.toLocaleString("pt-BR")}`;
     const feito = g.saldo >= 0 ? `chegar a ${plural(g.gols, "gol", "gols")}${g.gols < g.n ? " ou mais" : ""}` : g.gols ? `ficar em ${plural(g.gols, "gol", "gols")} ou menos` : "não fazer nenhum gol";
     const real = g.tipo === "todos" ? `Saíram ${g.gols} gols.` : `${curto(g)} fez ${plural(g.gols, "gol", "gols")}.`;
+    $("sorte-frase").setAttribute("aria-live", ja < VEZES ? "off" : "polite"); // o leitor de tela só ouve o fim da conta
     if (!ja) $("sorte-frase").textContent = `${real} E só com a sorte, em quantas repetições isso acontece?`;
     else $("sorte-frase").replaceChildren(`${real} Só com a sorte, ${feito} aconteceu em `, b, ja < VEZES ? ` ${ja === 1 ? "repetição" : "repetições"}.` : ` repetições. Pela conta exata, a chance é de ${porcento(exata)}.`);
     tela.setAttribute("aria-label", `Mil repetições dos mesmos chutes, empilhadas pelo total de gols. Pelo menos 95% ficam ${alcance}. O resultado real foi ${plural(g.gols, "gol", "gols")}.`);

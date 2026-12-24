@@ -19,7 +19,7 @@ export function criarCopas({ jogadores, resumo, curto, dica, escolher }) {
   let P;
   let parar = () => {};
 
-  $("copas-texto").textContent = `${r.jogadores} jogadores chutaram nas duas Copas. As bolas cheias são os 10 maiores saldos de 2018. Em 2022, só ${r.dez_melhores_acima_em_2022} deles ficaram acima do esperado, Mbappé entre eles. São ${10 * r.dez_melhores_acima_em_2022}%, a mesma proporção que se vê em todos os ${r.jogadores} (${Math.round((100 * r.acima_em_2022) / r.jogadores)}%).`;
+  $("copas-texto").textContent = `${r.jogadores} jogadores chutaram nas duas Copas. As bolas cheias são os 10 maiores saldos de 2018. Em 2022, só ${r.dez_melhores_acima_em_2022} deles ficaram acima do esperado, Mbappé entre eles. São ${10 * r.dez_melhores_acima_em_2022}%, quase a mesma proporção que se vê em todos os ${r.jogadores} (${Math.round((100 * r.acima_em_2022) / r.jogadores)}%).`;
   $("copas-frase").textContent = `A correlação entre as duas Copas, que vai de −1 a 1, é ${String(r.correlacao).replace(".", ",").replace("-", "−")}. Isso não descarta o talento: uma Copa tem poucos chutes para medi-lo.`;
   tela.setAttribute("aria-label", `Saldo de ${r.jogadores} jogadores em 2018 e em 2022, sem relação entre os dois. Mbappé ficou bem acima nas duas.`);
 

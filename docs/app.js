@@ -69,6 +69,7 @@ function iniciar({ colunas, times, jogadores, resumo, modelos, chutes: linhas })
       const r = globalThis.resumir(cheio ? atual.chutes : atual.chutes.slice(0, ate));
       placar(r, !cheio);
       detalhar(cheio ? 0 : ate);
+      $("lance-texto").setAttribute("aria-live", cheio ? "polite" : "off"); // o leitor de tela não narra a entrada dos chutes
       const c = !cheio && ate ? atual.chutes[ate - 1] : null;
       if (c) falar(c); else if (cheio) convite();
     },
@@ -84,13 +85,16 @@ function iniciar({ colunas, times, jogadores, resumo, modelos, chutes: linhas })
   function detalhar(ate = 0) {
     document.querySelector("[data-detalhe]").textContent = ate ? `Até o chute ${ate} de ${atual.n}` : atual.tipo === "todos" ? "Copas de 2018 e 2022" : `${atual.detalhe}, ${plural(atual.n, "chute", "chutes")}`;
   }
+  // Só o placar do campo conta aos poucos. O da barra fixa acompanha cenas que já usam o total.
   function placar(r, pulsa) {
-    for (const b of document.querySelectorAll("[data-gols]")) {
+    document.querySelector("#fixo [data-gols]").textContent = atual.gols;
+    document.querySelector("#fixo [data-xg]").textContent = esperado(atual.xg);
+    for (const b of document.querySelectorAll("#placar [data-gols]")) {
       const novo = String(r.gols);
       if (b.textContent !== novo && pulsa && r.gols) { b.classList.remove("bateu"); void b.offsetWidth; b.classList.add("bateu"); }
       b.textContent = novo;
     }
-    for (const b of document.querySelectorAll("[data-xg]")) b.textContent = esperado(r.xg);
+    document.querySelector("#placar [data-xg]").textContent = esperado(r.xg);
   }
   function causa(c, acabou) {
     const m = globalThis.medidas(c);
