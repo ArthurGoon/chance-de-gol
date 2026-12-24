@@ -144,4 +144,5 @@ svg{fill:none;stroke:currentColor;stroke-width:2.4;width:20px;height:20px}
   .longo,.chave{display:none}.estatisticas{grid-template-columns:1fr 1fr;gap:18px 20px}.legenda{grid-column:1/-1}.legenda:not(:first-child){margin-top:26px}.quem{flex-direction:column;gap:2px}.quem b{order:2}
   .ficha{grid-template-columns:minmax(0,1fr)}
 }
+@media(max-width:379px){.lance{grid-template-columns:36px minmax(0,1fr) 36px auto}.lance p{font-size:14px;line-height:1.35;padding:7px 2px}.lance .acao{font-size:14.5px;padding:0 9px}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

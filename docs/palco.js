@@ -360,7 +360,7 @@ export function criarPalco({ fundo, frente, areaDoTexto, aoPontuar, aoLance }) {
   function fim(c, chute) {
     const [x, y] = camera.ver(...trajetoria(chute)(1));
     const texto = { defendido: "defendido aqui", bloqueado: "bloqueado aqui", trave: "bateu na trave", torto: "acabou aqui" }[chute.desfecho];
-    if (!texto) return;
+    if (!texto || x < 12 || x > W - 12) return; // a bola parou fora do quadro
     c.strokeStyle = COR.cal; c.lineWidth = 4; c.lineCap = "round";
     c.beginPath(); c.moveTo(x - 8, y - 8); c.lineTo(x + 8, y + 8); c.moveTo(x + 8, y - 8); c.lineTo(x - 8, y + 8); c.stroke();
     c.font = `${W < 760 ? 17 : 22}px Placar`;
