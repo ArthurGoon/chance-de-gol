@@ -6,7 +6,7 @@ import { criarLideres } from "./lideres.js";
 import { criarCopas } from "./copas.js";
 
 const DESTAQUES = ["Kylian Mbappé", "Neymar", "Lionel Messi", "Cristiano Ronaldo", "Harry Kane", "Denis Cheryshev", "Brasil", "Argentina", "Todos os chutes"];
-const CURTO = { "Kylian Mbappé": "Mbappé", "Lionel Messi": "Messi", "Harry Kane": "Kane", "Denis Cheryshev": "Cheryshev", "Todos os chutes": "Todos" };
+const CURTO = { "Kylian Mbappé": "Mbappé", "Lionel Messi": "Messi", "Harry Kane": "Kane", "Denis Cheryshev": "Cheryshev", "Cristiano Ronaldo": "Cristiano", "Romelu Lukaku": "Lukaku", "Todos os chutes": "Todos" };
 const DESFECHO = { gol: "Gol", defendido: "Defesa do goleiro", bloqueado: "Bloqueado", fora: "Para fora", trave: "Na trave" };
 const ANUNCIO = { gol: "Gol", defendido: "Defesa", bloqueado: "Bloqueado", fora: "Para fora", trave: "Na trave" };
 const POUCOS = 10;
@@ -91,12 +91,17 @@ function iniciar({ colunas, times, jogadores, resumo, modelos, chutes: linhas })
     }
     for (const b of document.querySelectorAll("[data-xg]")) b.textContent = esperado(r.xg);
   }
+  function causa(c) {
+    const m = globalThis.medidas(c);
+    const defesa = c.defensores === null ? "" : c.defensores ? ` e ${plural(c.defensores, "defensor", "defensores")} no caminho` : " e nenhum defensor no caminho";
+    return `de chance de gol. A uns ${plural(Math.round(m.metros), "metro", "metros")}, com ${plural(Math.round(m.graus), "grau", "graus")} de abertura entre as traves${defesa}.`;
+  }
   // No replay o título dá lugar ao lance: primeiro a chance, depois o que aconteceu.
   function anunciar(c, acabou) {
     if (!c) return;
     $("anuncio-grande").textContent = acabou ? ANUNCIO[c.desfecho] : chance(c.xg);
     $("anuncio-grande").classList.toggle("foi-gol", acabou && !!c.gol);
-    $("anuncio-linha").textContent = acabou ? `Era um chute com ${chance(c.xg)} de chance. Soma ${num(c.xg, 2)} aos gols esperados.` : "de chance de gol, pela posição do chute, dos defensores e do goleiro";
+    $("anuncio-linha").textContent = acabou ? `Era um chute com ${chance(c.xg)} de chance. Soma ${num(c.xg, 2)} aos gols esperados.` : causa(c);
   }
   function falar(c, suspense) {
     const b = el("b", "", suspense ? `${chance(c.xg)} de chance` : ANUNCIO[c.desfecho]);
@@ -201,7 +206,7 @@ function iniciar({ colunas, times, jogadores, resumo, modelos, chutes: linhas })
       const b = el("button");
       b.type = "button";
       const d = el("div");
-      d.append(el("strong", "", g.nome), el("small", "", `${g.detalhe}, ${plural(g.n, "chute", "chutes")}, saldo ${comSinal(g.saldo)}`));
+      d.append(el("strong", "", g.nome), el("small", "", `${g.detalhe}, saldo ${comSinal(g.saldo)}`));
       b.append(d, el("b", "g", g.gols), el("b", "", num(g.xg)));
       b.setAttribute("aria-label", `${g.nome}, ${g.detalhe}: ${plural(g.gols, "gol", "gols")}, ${num(g.xg)} esperados`);
       b.addEventListener("click", () => { janela.close(); escolher(g); });
@@ -236,12 +241,12 @@ function iniciar({ colunas, times, jogadores, resumo, modelos, chutes: linhas })
 
   /* ---------- modelo contra modelo: um telão em que cada ponto conta uma unidade ---------- */
   const quadros = [
-    { v: modelos.auc.map((v) => Math.round(v * 100)), total: 100, titulo: "duplas certas em 100", texto: "Cada ponto é uma dupla: um gol e um chute que não entrou. Aceso, o modelo deu mais chance ao gol. No cara ou coroa seriam 50." },
-    { v: modelos.esperados.map(Math.round), total: modelos.gols, falta: true, titulo: `gols previstos dos ${modelos.gols}`, texto: `Cada ponto é um dos ${modelos.gols} gols que saíram em 2022. Os acesos são quantos o modelo previu no total. Os amarelos, quantos faltaram.` },
+    { v: modelos.auc.map((v) => Math.round(v * 100)), total: 100, titulo: "Qual dos dois chutes foi gol?", texto: "Cem perguntas. Em cada uma, dois chutes de 2022: um entrou, o outro não. Ponto aceso, o modelo deu mais chance ao que entrou. No cara ou coroa, seriam 50." },
+    { v: modelos.esperados.map(Math.round), total: modelos.gols, falta: true, titulo: "Quantos gols sairiam?", texto: `Saíram ${modelos.gols} em 2022, um por ponto. Os acesos são quantos o modelo previu no total. Os amarelos, quantos faltaram.` },
   ];
   const NS = "http://www.w3.org/2000/svg";
-  function pontos(q, valor, espelhado) {
-    const filas = 4;
+  function pontos(q, valor) {
+    const filas = 5;
     const colunas = Math.ceil(q.total / filas);
     const s = document.createElementNS(NS, "svg");
     s.setAttribute("viewBox", `0 0 ${colunas * 10} ${filas * 10}`);
@@ -249,7 +254,7 @@ function iniciar({ colunas, times, jogadores, resumo, modelos, chutes: linhas })
     for (let i = 0; i < q.total; i++) {
       const c = document.createElementNS(NS, "circle");
       const coluna = Math.floor(i / filas);
-      c.setAttribute("cx", (espelhado ? colunas - 1 - coluna : coluna) * 10 + 5);
+      c.setAttribute("cx", coluna * 10 + 5);
       c.setAttribute("cy", (i % filas) * 10 + 5);
       c.setAttribute("r", 3.7);
       c.setAttribute("class", i < valor ? "aceso" : q.falta ? "faltou" : "apagado");
@@ -258,15 +263,16 @@ function iniciar({ colunas, times, jogadores, resumo, modelos, chutes: linhas })
     }
     return s;
   }
-  $("estatisticas").append(...quadros.map((q) => {
-    const l = el("div", "linha");
-    ["Este projeto", "StatsBomb"].forEach((nome, k) => {
+  $("estatisticas").append(...quadros.flatMap((q) => {
+    const legenda = el("div", "legenda");
+    legenda.append(el("h3", "", q.titulo), el("p", "", q.texto));
+    return [legenda, ...["Este projeto", "StatsBomb"].map((nome, k) => {
       const lado = el("div", "lado");
-      lado.append(el("span", "quem", nome), el("b", "", q.v[k]), el("span", "unidade", q.titulo), pontos(q, q.v[k], k === 0));
-      l.append(lado);
-    });
-    l.append(el("p", "", q.texto));
-    return l;
+      const topo = el("p", "quem");
+      topo.append(el("b", "", q.v[k]), `${nome}`);
+      lado.append(topo, pontos(q, q.v[k]));
+      return lado;
+    })];
   }));
   $("modelo-frase").textContent = `Na ordem dos chutes, a diferença cabe na margem de erro. No total de gols, a StatsBomb foi melhor. O resto desta página treina com as duas Copas, sempre sem a partida do chute, e aí o total fecha: ${num(todos.xg)} gols esperados, ${todos.gols} marcados.`;
   if (!parado) {

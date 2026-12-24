@@ -34,6 +34,7 @@ def test_mesmos_chutes_e_gols(chutes, base):
     assert len(chutes) == len(base) == 3068
     assert (chutes.gol == base.goal).all()
     assert np.allclose(chutes.x, base.x, atol=0.06) and np.allclose(chutes.y, base.y, atol=0.06)
+    assert np.allclose(chutes.defensores.astype(float), base.def_no_cone, equal_nan=True)
     assert not base.tipo_chute.eq("Penalty").any() and base.period.max() <= 4
 
 

@@ -115,11 +115,12 @@ def main():
 
     chutes = [
         [round(float(r.x), 1), round(float(r.y), 1), int(r.goal), float(p), times.index(t), times.index(a), jogadores.index(j),
-         int(r.year), minuto(r.period, r.minute), int(r.corpo_obs == "cabeca"), b.desfecho, b.fim_x, b.fim_y, b.fim_z]
+         int(r.year), minuto(r.period, r.minute), int(r.corpo_obs == "cabeca"), b.desfecho, b.fim_x, b.fim_y, b.fim_z,
+         None if np.isnan(r.def_no_cone) else int(r.def_no_cone)]
         for r, p, t, a, j, b in zip(d.itertuples(), xg, time, adversario, nome, destino.itertuples())
     ]
     saida = {
-        "colunas": ["x", "y", "gol", "xg", "time", "adversario", "jogador", "ano", "minuto", "cabeca", "desfecho", "fim_x", "fim_y", "fim_z"],
+        "colunas": ["x", "y", "gol", "xg", "time", "adversario", "jogador", "ano", "minuto", "cabeca", "desfecho", "fim_x", "fim_y", "fim_z", "defensores"],
         "times": times, "jogadores": jogadores, "resumo": resumo_da_sorte(d, xg), "modelos": comparacao_entre_modelos(), "chutes": chutes,
     }
     saida["resumo"]["selecoes"] = selecoes_fora_da_faixa(pd.DataFrame(chutes, columns=saida["colunas"]))

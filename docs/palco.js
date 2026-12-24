@@ -42,7 +42,7 @@ function cameraDoLance(W, H, chute) {
   const abertura = 40 - chute.y;
   const escala = Math.min(estreita ? 15 : 36, (W * (estreita ? 0.6 : 0.4)) / Math.max(4, Math.abs(abertura)));
   return montar({
-    horizonte: H * (estreita ? 0.2 : 0.13), gol: H * (estreita ? 0.43 : 0.42), escala, pertoTela: H * (estreita ? 0.7 : 0.82),
+    horizonte: H * (estreita ? 0.2 : 0.13), gol: H * (estreita ? 0.43 : 0.42), escala, pertoTela: H * (estreita ? 0.63 : 0.82),
     pertoX: 120 - longe, eixo: W * (estreita ? 0.5 : 0.68) - (abertura * escala) / 2, lado: chute.y,
   });
 }
@@ -234,8 +234,8 @@ export function criarPalco({ fundo, frente, aoPontuar, aoLance }) {
     c.fillStyle = poca;
     c.fillRect(0, 0, W, H);
     if (W >= 760 && !emLance) { // descanso para o texto que fica sobre o campo
-      const descanso = c.createRadialGradient(W * 0.13, H * 0.42, 0, W * 0.13, H * 0.42, W * 0.27);
-      descanso.addColorStop(0, "rgba(4,20,9,.78)"); descanso.addColorStop(0.6, "rgba(4,20,9,.6)"); descanso.addColorStop(1, "rgba(4,20,9,0)");
+      const descanso = c.createRadialGradient(W * 0.12, H * 0.44, 0, W * 0.12, H * 0.44, W * 0.27);
+      descanso.addColorStop(0, "rgba(4,20,9,.92)"); descanso.addColorStop(0.66, "rgba(4,20,9,.8)"); descanso.addColorStop(1, "rgba(4,20,9,0)");
       c.fillStyle = descanso;
       c.fillRect(0, 0, W * 0.42, H);
     }
@@ -297,7 +297,8 @@ export function criarPalco({ fundo, frente, aoPontuar, aoLance }) {
   function desenharFrente() {
     const c = preparar(frente, W, H);
     const muitos = marcas.length > 400;
-    const alfaGeral = emLance ? 0.16 : 1;
+    const alfaGeral = emLance ? 0.13 : 1;
+    if (emLance && foco) abertura(c, foco);
     if (clarao) {
       for (const l of clarao.luzes) {
         const brilho = 1 - Math.abs(clarao.p - l.hora - 0.15) / 0.15;
@@ -341,7 +342,33 @@ export function criarPalco({ fundo, frente, aoPontuar, aoLance }) {
     }
     c.globalAlpha = 1;
     if (foco && !voo) caminho(c, foco, 1, foco.gol ? COR.ouro : COR.cal, 3);
+    if (emLance && foco && !voo) fim(c, foco);
     if (voo) voando(c);
+  }
+
+  // Onde a bola parou, quando alguém a parou.
+  function fim(c, chute) {
+    const [x, y] = camera.ver(...trajetoria(chute)(1));
+    const texto = { defendido: "defendido aqui", bloqueado: "bloqueado aqui", trave: "bateu na trave" }[chute.desfecho];
+    if (!texto) return;
+    c.strokeStyle = COR.cal; c.lineWidth = 4; c.lineCap = "round";
+    c.beginPath(); c.moveTo(x - 8, y - 8); c.lineTo(x + 8, y + 8); c.moveTo(x + 8, y - 8); c.lineTo(x - 8, y + 8); c.stroke();
+    c.font = `${W < 760 ? 17 : 22}px Placar`;
+    const largura = c.measureText(texto).width + 18;
+    const esquerda = x + 18 + largura > W - 8 ? x - 18 - largura : x + 18;
+    c.fillStyle = "rgba(6,20,11,.9)"; c.fillRect(esquerda, y - 17, largura, 34);
+    c.fillStyle = COR.cal; c.textAlign = "left"; c.textBaseline = "middle"; c.fillText(texto, esquerda + 9, y + 1);
+  }
+
+  // O gol que o chutador enxerga: o triângulo entre a bola e as duas traves.
+  function abertura(c, chute) {
+    const p = [[chute.x, chute.y], [120, 36], [120, 44]].map(([x, y]) => camera.ver(x, y));
+    const cor = c.createLinearGradient(p[0][0], p[0][1], (p[1][0] + p[2][0]) / 2, p[1][1]);
+    cor.addColorStop(0, "rgba(244,247,234,.42)"); cor.addColorStop(1, "rgba(244,247,234,.12)");
+    c.fillStyle = cor;
+    c.beginPath(); p.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath(); c.fill();
+    c.strokeStyle = "rgba(244,247,234,.55)"; c.lineWidth = 1.4;
+    c.beginPath(); c.moveTo(p[1][0], p[1][1]); c.lineTo(p[0][0], p[0][1]); c.lineTo(p[2][0], p[2][1]); c.stroke();
   }
 
   function voando(c) {
@@ -395,11 +422,11 @@ export function criarPalco({ fundo, frente, aoPontuar, aoLance }) {
     caminhos = chutes.map(() => 0);
     marcas = chutes.map((c) => ({ x: c.x, y: c.y, xg: c.xg, ouro: 0, alfa: 0.28, chute: c }));
     aoPontuar(0);
-    const ritmo = preso(7200 / chutes.length, 60, 620);
+    const ritmo = preso(3900 / chutes.length, 40, 560);
     const lote = parar;
     for (let i = 0; i < chutes.length; i++) {
       const c = chutes[i];
-      const devagar = i < 2 ? 1.5 : 1;
+      const devagar = i < 2 ? 2 : 1;
       await chutar(c, Math.min(duracao(c), ritmo * 1.7) * devagar);
       if (lote !== parar) return;
       caminhos[i] = 1;
@@ -407,7 +434,7 @@ export function criarPalco({ fundo, frente, aoPontuar, aoLance }) {
       m.alfa = 1; m.ouro = c.gol;
       animar(320, (p) => { m.pulso = 1 + 0.7 * (1 - chega(p)); pedir(); });
       aoPontuar(i + 1);
-      await esperar(c.gol ? 260 : ritmo * 0.12);
+      await esperar(c.gol ? 130 : ritmo * 0.1);
       if (lote !== parar) return;
     }
     aoPontuar(chutes.length, true);
@@ -475,6 +502,8 @@ export function criarPalco({ fundo, frente, aoPontuar, aoLance }) {
     const para = cameraDoLance(W, H, chute);
     const lote = parar;
     await new Promise((pronto) => parar.push(animar(720, (p) => { camera = entreCameras(de, para, suave(p)); desenharFundo(p < 1); pedir(); }, pronto)));
+    if (lote !== parar) return;
+    if (!parado) await esperar(420); // tempo de ver a abertura antes de a bola sair
     if (lote !== parar) return;
     await chutar(chute, Math.max(650, duracao(chute) * 1.35));
     if (lote !== parar) return;

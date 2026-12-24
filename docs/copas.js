@@ -44,11 +44,12 @@ export function criarCopas({ jogadores, resumo, curto, dica, escolher }) {
     c.fillStyle = COR.cal; c.textBaseline = "alphabetic";
     const t = estreita ? 17 : 23;
     c.font = `${t}px Placar`;
-    const canto = (linhas, direita, embaixo, desce = 0) => {
+    const canto = (linhas, direita, embaixo) => {
       c.textAlign = direita ? "right" : "left";
-      linhas.forEach((l, i) => c.fillText(l, direita ? W - m - 14 : m + 14, embaixo ? H - m - 14 - (linhas.length - 1 - i) * t * 1.12 : m + 10 + t + desce + i * t * 1.12));
+      linhas.forEach((l, i) => c.fillText(l, direita ? W - m - 14 : m + 14, embaixo ? H - m - 14 - (linhas.length - 1 - i) * t * 1.12 : m + 10 + t + i * t * 1.12));
     };
-    canto(["Bem nas duas"], true, false, estreita ? 38 : 52); canto(["Bem só", "em 2022"], false, false);
+    c.textAlign = "left";
+    (estreita ? ["Bem nas", "duas"] : ["Bem nas duas"]).forEach((l, i) => c.fillText(l, x(0) + (estreita ? 26 : 34), m + 10 + t + (estreita ? 24 + i * t * 1.12 : 0))); canto(["Bem só", "em 2022"], false, false);
     canto(["Bem só", "em 2018"], true, true); canto(["Mal nas duas"], false, true);
 
     // eixos
@@ -78,16 +79,18 @@ export function criarCopas({ jogadores, resumo, curto, dica, escolher }) {
     c.shadowColor = "#06200e"; c.shadowBlur = 7;
     duas.forEach((p, i) => {
       const marcado = p.g === escolhido || p.g === sob;
-      if (!marcado && !NOMEADOS.includes(p.g.nome)) return;
+      if (!marcado && (subida < 1 || !NOMEADOS.includes(p.g.nome))) return;
       const [px, py] = onde(p, i);
       const raio = dez.has(p) ? grande : pequena;
       if (marcado) { c.strokeStyle = COR.cal; c.lineWidth = 3; c.beginPath(); c.arc(px, py, raio + 4, 0, 7); c.stroke(); }
       c.fillStyle = COR.cal;
       c.font = `${estreita ? 16 : 20}px Placar`;
       const nome = curto(p.g);
-      const cabe = !(px > W * 0.6 && py < m + 60) && px + raio + 10 + c.measureText(nome).width < W - m - 6;
+      const cabe = px + raio + 10 + c.measureText(nome).width < W - m - 6;
       c.textAlign = cabe ? "left" : "right";
-      c.fillText(nome, cabe ? px + raio + 8 : px - raio - 8, py + 7);
+      const lx = cabe ? px + raio + 8 : px - raio - 8;
+      c.strokeStyle = "#0f3f1e"; c.lineWidth = 6; c.lineJoin = "round"; c.strokeText(nome, lx, py + 7);
+      c.fillText(nome, lx, py + 7);
     });
     c.shadowBlur = 0;
   }

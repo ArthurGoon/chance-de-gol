@@ -46,7 +46,7 @@
       <button type="button" class="seta" id="proximo" aria-label="Próximo lance"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 3 7 7-7 7"/></svg></button>
       <button type="button" class="acao" id="replay">Rever em ordem</button>
     </div>
-    <p class="explica"><b>Gols esperados</b> são a soma da chance de cada chute. Dez chutes com 30% de chance valem 3 gols. Sem pênaltis.</p>
+    <p class="explica"><b>Gols esperados</b> são a soma da chance de cada chute. <span class="longo">Dez chutes com 30% de chance valem 3 gols. Sem pênaltis.</span></p>
   </div>
   <nav class="jogos" id="jogos" aria-label="Escolha um jogador ou uma seleção">
     <button type="button" class="buscar" data-buscar><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Buscar <span class="longo">entre 723 jogadores</span></span></button>
@@ -71,7 +71,7 @@
 <section class="cena sorte" id="sorte">
   <div class="cabeca">
     <h2 id="sorte-titulo">Com os mesmos 37 chutes, um finalizador médio faria de 2 a 9 gols</h2>
-    <p>Cada chute tem a sua chance de entrar. Aqui todos são repetidos 1.000 vezes, e cada bola é uma repetição, na faixa do total de gols que ela deu.</p>
+    <p>Cada chute tem a sua chance de entrar, e a soma delas são os gols esperados. Aqui todos são repetidos 1.000 vezes. Cada bola é uma repetição, na faixa do total de gols que ela deu.</p>
   </div>
   <div class="sorteio">
     <canvas id="sorteio" role="img" aria-label="Mil repetições dos mesmos chutes, empilhadas pelo total de gols"></canvas>
@@ -129,7 +129,7 @@
 <dialog class="escolha" id="escolha" aria-label="Escolher jogador ou seleção">
   <div class="escolha-topo">
     <label for="busca">Jogador ou seleção</label>
-    <input id="busca" type="search" autocomplete="off" spellcheck="false" placeholder="Messi, Brasil, Neymar...">
+    <input id="busca" type="search" autocomplete="off" spellcheck="false" placeholder="Digite um nome">
     <button type="button" class="fechar" id="fechar" aria-label="Fechar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg></button>
   </div>
   <div class="abas" id="abas" role="group" aria-label="Ordem da lista">

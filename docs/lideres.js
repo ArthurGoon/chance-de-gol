@@ -68,7 +68,8 @@ export function criarLideres({ jogadores, resumo, curto, dica, escolher }) {
     // marca do líder atravessa as duas fileiras
     const m = bolas.find((b) => b.g === lider.g);
     c.fillStyle = COR.ouro;
-    c.fillRect(m.x - 1.5, m.y, 3, H - 34 - m.y);
+    c.fillRect(m.x - 1.5, m.y, 3, eixo - 17 - m.y);
+    c.fillRect(m.x - 1.5, eixo + 19, 3, H - 53 - eixo);
     c.fillStyle = "rgba(255,212,0,.13)";
     c.fillRect(m.x, eixo + 22, W - m.x, H - 34 - eixo - 22);
 

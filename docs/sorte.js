@@ -60,21 +60,25 @@ export function criarSorteio({ curto, dica }) {
       const lugar = (vaga % 2 ? 1 : -1) * Math.ceil(vaga / 2) + (nestaFila % 2 ? 0 : 0.5);
       return { x: margem + (c + 0.5) * passo + lugar * d + (fila % 2 && porFila > 2 ? d * 0.25 : -d * 0.25), y: base - d / 2 - fila * d * 0.88, gols: r.length };
     });
-    const extremo = g.saldo >= 0 ? rodadas.filter((r) => r.length >= g.gols).length : rodadas.filter((r) => r.length <= g.gols).length;
-    return { W, H, estreita, n, menor, largo, margem, passo, coluna, meio, contagem, rodadas, bolas, d, base, de, ate, chances, extremo, topoEm: (x) => base - Math.ceil((contagem[Math.floor((x - margem) / passo)] || 0) / porFila) * d * 0.88 };
+    return { W, H, estreita, n, menor, largo, margem, passo, coluna, meio, contagem, rodadas, bolas, d, base, de, ate, chances, topoEm: (x) => base - Math.ceil((contagem[Math.floor((x - margem) / passo)] || 0) / porFila) * d * 0.88 };
   }
 
-  function escrever() {
-    const { de, ate, chances, extremo } = plano;
+  // Durante o sorteio a conta anda junto com as bolas. A chance exata só aparece no fim.
+  function escrever(ja = VEZES) {
+    const { de, ate, chances, rodadas } = plano;
+    const serve = g.saldo >= 0 ? (r) => r.length >= g.gols : (r) => r.length <= g.gols;
+    let extremo = 0;
+    for (let i = 0; i < ja; i++) extremo += serve(rodadas[i]);
     const varios = g.tipo !== "jogador";
     const alcance = de === ate ? plural(de, "gol", "gols") : `de ${de} a ${plural(ate, "gol", "gols")}`;
     $("sorte-titulo").textContent = `Com ${g.n === 1 ? "o mesmo chute" : `os mesmos ${g.n.toLocaleString("pt-BR")} chutes`}, ${varios ? "finalizadores médios fariam" : "um finalizador médio faria"} ${alcance}`;
     const exata = g.saldo >= 0 ? globalThis.peloMenos(chances, g.gols) : globalThis.noMaximo(chances, g.gols);
     const b = document.createElement("b");
-    b.textContent = `${extremo.toLocaleString("pt-BR")} de 1.000`;
+    b.textContent = `${extremo.toLocaleString("pt-BR")} de ${ja.toLocaleString("pt-BR")}`;
     const feito = g.saldo >= 0 ? `chegar a ${plural(g.gols, "gol", "gols")}${g.gols < g.n ? " ou mais" : ""}` : g.gols ? `ficar em ${plural(g.gols, "gol", "gols")} ou menos` : "não fazer nenhum gol";
     const real = g.tipo === "todos" ? `Saíram ${g.gols} gols.` : `${curto(g)} fez ${plural(g.gols, "gol", "gols")}.`;
-    $("sorte-frase").replaceChildren(`${real} Só com a sorte, ${feito} aconteceu em `, b, ` repetições. Pela conta exata, a chance é de ${porcento(exata)}.`);
+    if (!ja) $("sorte-frase").textContent = `${real} E só com a sorte, em quantas repetições isso acontece?`;
+    else $("sorte-frase").replaceChildren(`${real} Só com a sorte, ${feito} aconteceu em `, b, ja < VEZES ? ` ${ja === 1 ? "repetição" : "repetições"}.` : ` repetições. Pela conta exata, a chance é de ${porcento(exata)}.`);
     tela.setAttribute("aria-label", `Mil repetições dos mesmos chutes, empilhadas pelo total de gols. 95% ficam ${alcance}. O resultado real foi ${plural(g.gols, "gol", "gols")}.`);
   }
 
@@ -107,6 +111,8 @@ export function criarSorteio({ curto, dica }) {
       carimbar(c, mistura(P.W / 2 + (b.x - P.W / 2) * 0.82, b.x, chega(t * 1.5)), mistura(P.estreita ? 112 : 118, b.y, t * t * (0.6 + 0.4 * t)), P.d / 2 - 0.3, "cal");
     }
     c.drawImage(P.marca, 0, 0, P.W, P.H);
+    const caidas = P.paradas.reduce((a, b) => a + b, 0);
+    if (caidas !== P.contadas) { P.contadas = caidas; escrever(caidas); }
   }
 
   function cenario(c) {
@@ -219,9 +225,11 @@ export function criarSorteio({ curto, dica }) {
     c.fillStyle = COR.cal;
     c.font = `${P.estreita ? 17 : 23}px Placar`;
     c.textAlign = vira > 0 ? "left" : "right";
-    c.shadowColor = "#04140a"; c.shadowBlur = 8;
+    const fim = x + vira * (l + 4 * e);
+    const largo = alcance - l + 8;
+    c.fillStyle = "rgba(6,24,12,.86)"; c.fillRect(vira > 0 ? fim : fim - largo, topo + 1, largo, a);
+    c.fillStyle = COR.cal;
     [nome, "de verdade"].forEach((t, i) => c.fillText(t, x + vira * (l + 11 * e), topo + 24 * e + i * (P.estreita ? 19 : 26)));
-    c.shadowBlur = 0;
   }
 
   const pronto = () => 1;
