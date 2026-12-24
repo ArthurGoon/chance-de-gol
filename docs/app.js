@@ -150,7 +150,7 @@ function iniciar({ colunas, times, jogadores, resumo, modelos, chutes: linhas })
     const time = g.tipo === "time";
     const chutesIguais = g.n === 1 ? "com o mesmo chute" : "com os mesmos chutes";
     const medio = time ? `finalizadores médios fariam ${esperado(g.xg)}` : `um finalizador médio faria ${esperado(g.xg)}`;
-    if (g === lider) return [`A sorte explica mal os ${g.gols} gols de ${nome}.`, `Nas Copas de 2018 e 2022, ${medio} ${chutesIguais}. Entre 723 jogadores, só ele passa do que a sorte costuma dar ao primeiro da lista.`];
+    if (g === lider) return [`A sorte explica mal os ${g.gols} gols de ${nome}.`, `Nas Copas de 2018 e 2022, ${medio} ${chutesIguais}. Escolha outro jogador na barra de baixo.`];
     if (g.gols > ate || g.gols < de) {
       const resposta = `${nome} ${g.gols > ate ? "passou da" : "ficou abaixo da"} faixa da sorte.`;
       return [resposta, `Fez ${plural(g.gols, "gol", "gols")}. ${medio[0].toUpperCase()}${medio.slice(1)} ${chutesIguais}, e a faixa ${de === ate ? "é de" : "vai"} ${faixa}. ${time ? `Das ${resumo.selecoes.total} seleções, ${resumo.selecoes.fora_da_faixa} saíram da faixa, para cima ou para baixo. Por acaso, seria ${Math.round(resumo.selecoes.fora_por_acaso)}.` : "Mas, entre 723 jogadores, uns 5 passam dela só por acaso."}`];
