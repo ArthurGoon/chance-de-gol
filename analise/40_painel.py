@@ -4,7 +4,7 @@
 A chance de cada chute é a da validação cruzada do script 10: regressão logística ajustada nas duas
 Copas sem a partida do chute. Os nomes de jogadores vêm de dados/nomes.json, que usa o nome mais
 conhecido (escalações da StatsBomb, com ajustes para a grafia usual no Brasil). O destino da bola vem
-de dados/destinos.csv e serve só para desenhar o lance.
+de dados/brutos/destinos.csv e serve só para desenhar o lance.
 
 Uso:
     python 40_painel.py
@@ -101,9 +101,10 @@ def comparacao_entre_modelos():
     }
 
 
-def na_ordem_dos_jogos(destino):
+def na_ordem_dos_jogos(d):
     """Posição de cada chute na linha do tempo: por data da partida e, dentro dela, na ordem do jogo."""
-    return np.argsort(destino.data.to_numpy(dtype=str), kind="stable")
+    datas = pd.read_csv(revisao.ROOT / "dados" / "datas.csv", index_col="match_id").data
+    return np.argsort(datas.loc[d.match_id].to_numpy(dtype=str), kind="stable")
 
 
 def main():
@@ -115,7 +116,7 @@ def main():
     time, adversario = d.team.replace(PAISES), d.opponent.replace(PAISES)
     times, jogadores = sorted({*time, *adversario}), sorted(set(nome))
     assert len(jogadores) == d.player_id.nunique()
-    destino = pd.read_csv(revisao.ROOT / "dados" / "destinos.csv", index_col="event_id").loc[d.event_id].astype(object)
+    destino = pd.read_csv(revisao.ROOT / "dados" / "brutos" / "destinos.csv", index_col="event_id").loc[d.event_id].astype(object)
     destino = destino.where(destino.notna(), None)
 
     chutes = [
@@ -124,7 +125,7 @@ def main():
          None if np.isnan(r.def_no_cone) else int(r.def_no_cone)]
         for r, p, t, a, j, b in zip(d.itertuples(), xg, time, adversario, nome, destino.itertuples())
     ]
-    chutes = [chutes[i] for i in na_ordem_dos_jogos(destino)]
+    chutes = [chutes[i] for i in na_ordem_dos_jogos(d)]
     saida = {
         "colunas": ["x", "y", "gol", "xg", "time", "adversario", "jogador", "ano", "minuto", "cabeca", "desfecho", "fim_x", "fim_y", "fim_z", "defensores"],
         "times": times, "jogadores": jogadores, "resumo": resumo_da_sorte(d, xg), "modelos": comparacao_entre_modelos(), "chutes": chutes,

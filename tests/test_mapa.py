@@ -26,15 +26,10 @@ def chutes(dados):
 
 
 @pytest.fixture(scope="module")
-def destino():
-    return pd.read_csv(ROOT / "analise" / "dados" / "destinos.csv", index_col="event_id")
-
-
-@pytest.fixture(scope="module")
-def base(destino):
+def base():
     """Os chutes da análise, na ordem em que a página os mostra."""
     d = painel.revisao.carregar_revisado()
-    return d.iloc[painel.na_ordem_dos_jogos(destino.loc[d.event_id])].reset_index(drop=True)
+    return d.iloc[painel.na_ordem_dos_jogos(d)].reset_index(drop=True)
 
 
 def test_mesmos_chutes_e_gols(chutes, base):
@@ -82,11 +77,17 @@ def test_lances_na_ordem_dos_jogos(dados, chutes):
     assert [dados["times"][a] for a in de_2022] == ["Austrália", "Dinamarca", "Tunísia", "Polônia", "Inglaterra", "Marrocos", "Argentina"]
 
 
-def test_destino_da_bola(chutes, base, destino):
-    destino = destino.loc[base.event_id]
+def test_destino_da_bola_igual_ao_registro(chutes, base):
+    arquivo = ROOT / "analise" / "dados" / "brutos" / "destinos.csv"
+    if not arquivo.exists():
+        pytest.skip("os eventos da StatsBomb não ficam no repositório; rode o script 05")
+    destino = pd.read_csv(arquivo, index_col="event_id").loc[base.event_id]
     assert (chutes.desfecho == destino.desfecho.to_numpy()).all()
     assert np.allclose(chutes[["fim_x", "fim_y"]], destino[["fim_x", "fim_y"]])
     assert np.allclose(chutes.fim_z.astype(float), destino.fim_z, equal_nan=True)
+
+
+def test_destino_da_bola_faz_sentido(chutes):
     gols = chutes[chutes.desfecho == "gol"]
     assert (chutes.gol == (chutes.desfecho == "gol")).all()
     assert gols.fim_x.between(119, 120).all() and gols.fim_y.between(35.7, 44.3).all() and gols.fim_z.between(0, 2.67).all()
