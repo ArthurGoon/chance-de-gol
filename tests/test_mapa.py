@@ -68,5 +68,40 @@ def test_faixa_da_sorte_igual_no_navegador(chutes):
     assert json.loads(saida.stdout) == [list(painel.faixa(g)) for g in grupos]
 
 
+def test_destino_da_bola(chutes, base):
+    destino = pd.read_csv(ROOT / "analise" / "dados" / "destinos.csv", index_col="event_id").loc[base.event_id]
+    assert (chutes.desfecho == destino.desfecho.to_numpy()).all()
+    assert np.allclose(chutes[["fim_x", "fim_y"]], destino[["fim_x", "fim_y"]])
+    assert np.allclose(chutes.fim_z.astype(float), destino.fim_z, equal_nan=True)
+    gols = chutes[chutes.desfecho == "gol"]
+    assert (chutes.gol == (chutes.desfecho == "gol")).all()
+    assert gols.fim_x.between(119, 120).all() and gols.fim_y.between(35.7, 44.3).all() and gols.fim_z.between(0, 2.67).all()
+    assert not {"desfecho", "fim_x", "fim_y", "fim_z"} & {*painel.revisao.GEOM, *painel.revisao.DEF, *painel.revisao.FLAGS, *painel.revisao.CAT}
+
+
+def test_comparacoes_da_pagina(dados, chutes):
+    resumo, modelos = dados["resumo"], dados["modelos"]
+    assert modelos == painel.comparacao_entre_modelos()
+    lideres = np.array(resumo["lideres_por_acaso"])
+    assert len(lideres) == 100 and (np.diff(lideres) >= 0).all()
+    saldo = (chutes.gol - chutes.xg).groupby([chutes.jogador, chutes.ano]).sum().unstack()
+    assert abs((lideres >= round(saldo.sum(axis=1).max(), 2)).mean() - resumo["prob_maior_saldo_por_acaso"]) <= 0.01
+    duas = saldo.dropna()
+    assert (duas[2022] > 0).sum() == resumo["duas_copas"]["acima_em_2022"]
+    assert (duas.nlargest(10, 2018)[2022] > 0).sum() == resumo["duas_copas"]["dez_melhores_acima_em_2022"]
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="precisa do Node")
+def test_sorteio_da_pagina_segue_a_conta_exata(chutes, dados):
+    """As repetições sorteadas no navegador precisam reproduzir a distribuição calculada sem sorteio."""
+    mbappe = chutes.xg[chutes.jogador == dados["jogadores"].index("Kylian Mbappé")].tolist()
+    codigo = "const c=require('./docs/calculos.js');let t='';process.stdin.on('data',d=>t+=d).on('end',()=>{const x=JSON.parse(t);console.log(JSON.stringify([c.sortear(x,40000,2018).map(r=>r.length),c.distribuicao(x),c.peloMenos(x,10),c.noMaximo(x,3)]))})"
+    saida = subprocess.run(["node", "-e", codigo], input=json.dumps(mbappe), capture_output=True, text=True, cwd=ROOT, check=True)
+    gols, exata, pelo_menos, no_maximo = json.loads(saida.stdout)
+    p = painel.distribuicao(mbappe)
+    assert np.allclose(exata, p) and np.isclose(pelo_menos, p[10:].sum()) and np.isclose(no_maximo, p[:4].sum())
+    assert np.allclose(np.bincount(gols, minlength=len(p)) / len(gols), p, atol=0.01)
+
+
 def test_minuto_dos_acrescimos():
     assert [painel.minuto(1, 0), painel.minuto(1, 44), painel.minuto(1, 45), painel.minuto(2, 45), painel.minuto(4, 121)] == ["1", "45", "45+1", "46", "120+2"]
