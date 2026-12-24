@@ -82,6 +82,7 @@ def test_destino_da_bola(chutes, base):
 def test_comparacoes_da_pagina(dados, chutes):
     resumo, modelos = dados["resumo"], dados["modelos"]
     assert modelos == painel.comparacao_entre_modelos()
+    assert resumo["selecoes"] == painel.selecoes_fora_da_faixa(chutes)
     lideres = np.array(resumo["lideres_por_acaso"])
     assert len(lideres) == 100 and (np.diff(lideres) >= 0).all()
     saldo = (chutes.gol - chutes.xg).groupby([chutes.jogador, chutes.ano]).sum().unstack()

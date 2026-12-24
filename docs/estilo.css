@@ -26,6 +26,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2.4;width:20px;height:20px}
 .palco-texto,.palco-pe{position:absolute;left:var(--borda);pointer-events:none;transition:opacity .3s}
 .palco-texto{top:clamp(22px,4.6vh,48px)}
 .palco-texto p{max-width:37ch;text-wrap:pretty;margin-top:clamp(12px,2.2vh,22px);font-size:clamp(17px,1.45vw,21px);line-height:1.42;text-shadow:0 1px 10px #041008}
+.palco-texto strong{display:block;font:700 clamp(23px,2.2vw,33px)/1.1 Placar,sans-serif;letter-spacing:-.012em;margin-bottom:9px;text-wrap:balance}
 .palco-pe{bottom:104px;width:min(452px,calc(100% - 2*var(--borda)))}
 .palco-pe>*{pointer-events:auto}
 .anuncio,.em-lance .palco-texto{opacity:0}.em-lance .anuncio{opacity:1}
@@ -57,6 +58,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2.4;width:20px;height:20px}
 .jogos{position:absolute;inset:auto 0 0;display:flex;height:80px;background:var(--noite)}
 .buscar{flex:none;display:flex;align-items:center;gap:11px;padding:0 22px 0 var(--borda);font-weight:700;text-align:left;line-height:1.15;max-width:270px;transition:background .15s,color .15s}
 .buscar svg{flex:none;width:24px;height:24px}.buscar:hover{background:var(--cal);color:var(--tinta)}
+.chave{flex:none;align-self:center;padding-right:18px;font-size:15px;line-height:1.25;text-align:right}.chave i{font-style:normal;color:var(--ouro);font-weight:700}
 .jogos-lista{display:flex;overflow-x:auto;scrollbar-width:none;flex:1}.jogos-lista::-webkit-scrollbar{display:none}
 .jogos-lista button{flex:1 0 auto;display:grid;align-content:center;justify-items:start;gap:4px;padding:0 17px;border-left:1px solid rgba(244,247,234,.17);text-align:left;font-size:16px;line-height:1.1;white-space:nowrap;transition:background .15s,color .15s}
 .jogos-lista button b{font-size:25px;line-height:1;letter-spacing:-.01em}.jogos-lista i{font-style:normal;color:var(--ouro)}
@@ -124,7 +126,8 @@ svg{fill:none;stroke:currentColor;stroke-width:2.4;width:20px;height:20px}
 .dica b{display:block;font:700 20px/1.15 Placar,sans-serif}
 
 @media(max-width:1100px){.explica{max-width:44ch}.copas{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:1300px),(max-height:820px){.placar:not(.placar-mini) b{font-size:50px}.palco-pe{bottom:94px}}
+@media(max-width:1300px),(max-height:820px){.placar:not(.placar-mini) b{font-size:50px}.palco-texto strong{display:block;font:700 clamp(23px,2.2vw,33px)/1.1 Placar,sans-serif;letter-spacing:-.012em;margin-bottom:9px;text-wrap:balance}
+.palco-pe{bottom:94px}}
 @media(max-width:759px){
   body{font-size:17px}
   .palco{min-height:640px}
@@ -139,7 +142,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2.4;width:20px;height:20px}
   .fixo{padding:0;justify-content:stretch}.fixo .placar{flex:1;grid-template-columns:minmax(0,1fr) auto auto}.placar-mini .placar-nome{padding:0 12px}.placar-mini .placar-nome strong{font-size:18px;line-height:1.05}
   .placar-mini b{font-size:28px}.placar-mini .placar-gols,.placar-mini .placar-xg{padding:17px 9px 0;gap:4px}.placar-mini span{font-size:14px!important}.trocar{padding:0 13px}
   .cena{padding-top:88px}.cabeca{grid-template-columns:minmax(0,1fr)}.sorte-pe{flex-direction:column;align-items:stretch}
-  .longo{display:none}.linha{gap:10px 16px}.linha>p{grid-area:2/1/3/3;width:auto;text-align:left;padding:0}.lado .quem{font-size:19px}.lado,.lado+.lado{grid-template-columns:1fr}.lado b,.lado+.lado b{grid-column:1;margin-bottom:0}.lado .unidade,.lado+.lado .unidade{grid-row:3;padding:0 0 4px;font-size:15px}
+  .longo,.chave{display:none}.linha{gap:10px 16px}.linha>p{grid-area:2/1/3/3;width:auto;text-align:left;padding:0}.lado .quem{font-size:19px}.lado,.lado+.lado{grid-template-columns:1fr}.lado b,.lado+.lado b{grid-column:1;margin-bottom:0}.lado .unidade,.lado+.lado .unidade{grid-row:3;padding:0 0 4px;font-size:15px}
   .ficha{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

@@ -41,7 +41,10 @@ function iniciar({ colunas, times, jogadores, resumo, modelos, chutes: linhas })
   const catalogo = [...deJogador, ...deTime, todos];
   for (const g of catalogo) g.busca = semAcento(`${g.nome} ${g.tipo === "jogador" ? g.detalhe : ""}`);
   const achar = (nome) => catalogo.find((g) => g.nome === nome);
-  let atual = achar(DESTAQUES[0]);
+  const lider = deJogador.reduce((a, b) => (b.saldo > a.saldo ? b : a));
+  const esperado = (v) => num(v, v > 0 && v < 0.095 ? 2 : 1);
+  const curto = (g) => CURTO[g.nome] || g.nome;
+  let atual = lider;
 
   /* ---------- dica ---------- */
   const dica = {
@@ -64,6 +67,7 @@ function iniciar({ colunas, times, jogadores, resumo, modelos, chutes: linhas })
     aoPontuar(ate, cheio) {
       const r = globalThis.resumir(cheio ? atual.chutes : atual.chutes.slice(0, ate));
       placar(r, !cheio);
+      detalhar(cheio ? 0 : ate);
       const c = !cheio && ate ? atual.chutes[ate - 1] : null;
       if (c) falar(c); else if (cheio) convite();
     },
@@ -75,13 +79,17 @@ function iniciar({ colunas, times, jogadores, resumo, modelos, chutes: linhas })
     },
   });
 
+  // Enquanto os chutes entram, o placar é parcial e diz em que chute está.
+  function detalhar(ate = 0) {
+    document.querySelector("[data-detalhe]").textContent = ate ? `Até o chute ${ate} de ${atual.n}` : atual.tipo === "todos" ? "Copas de 2018 e 2022" : `${atual.detalhe}, ${plural(atual.n, "chute", "chutes")}`;
+  }
   function placar(r, pulsa) {
     for (const b of document.querySelectorAll("[data-gols]")) {
       const novo = String(r.gols);
       if (b.textContent !== novo && pulsa && r.gols) { b.classList.remove("bateu"); void b.offsetWidth; b.classList.add("bateu"); }
       b.textContent = novo;
     }
-    for (const b of document.querySelectorAll("[data-xg]")) b.textContent = num(r.xg);
+    for (const b of document.querySelectorAll("[data-xg]")) b.textContent = esperado(r.xg);
   }
   // No replay o título dá lugar ao lance: primeiro a chance, depois o que aconteceu.
   function anunciar(c, acabou) {
@@ -124,27 +132,33 @@ function iniciar({ colunas, times, jogadores, resumo, modelos, chutes: linhas })
   });
 
   /* ---------- a resposta em palavras ---------- */
+  // Devolve a resposta curta e a explicação.
   function responder(g) {
     const [de, ate] = globalThis.faixaDaSorte(g.chutes.map((c) => c.xg));
     const faixa = de === ate ? plural(de, "gol", "gols") : `de ${de} a ${plural(ate, "gol", "gols")}`;
-    if (g.tipo === "todos") return `Os ${g.n.toLocaleString("pt-BR")} chutes das duas Copas viraram ${g.gols} gols. A soma das chances dá ${num(g.xg)}. No total, a conta fecha. O que varia é jogador a jogador.`;
-    const medio = g.tipo === "time" ? "finalizadores médios" : "um finalizador médio";
-    const inicio = `${g.nome} fez ${plural(g.gols, "gol", "gols")} em ${g.n === 1 ? "um chute que renderia" : "chutes que renderiam"} ${num(g.xg)} a ${medio}.`;
-    if (g.nome === "Kylian Mbappé") return `${CURTO[g.nome]}${inicio.slice(g.nome.length)} Entre 723 jogadores, só o saldo dele passa do que a sorte costuma dar ao primeiro da lista.`;
+    if (g.tipo === "todos") return ["No total, a conta fecha.", `Os ${g.n.toLocaleString("pt-BR")} chutes das Copas de 2018 e 2022 viraram ${g.gols} gols. A soma das chances dá ${esperado(g.xg)}. O que varia é de jogador para jogador.`];
+    const nome = curto(g);
+    const time = g.tipo === "time";
+    const chutesIguais = g.n === 1 ? "com o mesmo chute" : "com os mesmos chutes";
+    const medio = time ? `finalizadores médios fariam ${esperado(g.xg)}` : `um finalizador médio faria ${esperado(g.xg)}`;
+    if (g === lider) return [`A sorte explica mal os ${g.gols} gols de ${nome}.`, `Nas Copas de 2018 e 2022, ${medio} ${chutesIguais}. Entre 723 jogadores, só ele passa do que a sorte costuma dar ao primeiro da lista.`];
     if (g.gols > ate || g.gols < de) {
-      const lado = g.gols > ate ? "Passou da" : "Ficou abaixo da";
-      return `${inicio} ${lado} faixa da sorte, ${faixa}.${g.tipo === "jogador" ? " Mas, entre 723 jogadores, uns 5 passam só por acaso." : " Entre 40 seleções, é normal alguma sair dela por acaso."}`;
+      const resposta = `${nome} ${g.gols > ate ? "passou da" : "ficou abaixo da"} faixa da sorte.`;
+      return [resposta, `Fez ${plural(g.gols, "gol", "gols")}. ${medio[0].toUpperCase()}${medio.slice(1)} ${chutesIguais}, e a faixa ${de === ate ? "é de" : "vai"} ${faixa}. ${time ? `Aconteceu com ${resumo.selecoes.fora_da_faixa} das ${resumo.selecoes.total} seleções. Por acaso, seria com ${Math.round(resumo.selecoes.fora_por_acaso)}.` : "Mas, entre 723 jogadores, uns 5 passam dela só por acaso."}`];
     }
-    return `${inicio} A sorte basta para explicar a diferença: ${g.tipo === "time" ? "eles fariam" : "ele faria"} ${faixa}.${g.n < POUCOS ? ` ${g.n === 1 ? "E é um chute só" : `E são só ${g.n} chutes`}, muito pouco para avaliar alguém.` : ""}`;
+    const feito = time ? `${nome}: a sorte basta para explicar ${g.gols === 1 ? "o único gol" : g.gols ? `os ${g.gols} gols` : "o zero"}.`
+      : g.gols ? `A sorte basta para explicar ${g.gols === 1 ? "o único gol" : `os ${g.gols} gols`} de ${nome}.` : `A sorte basta para explicar por que ${nome} não fez gol.`;
+    const cabe = de === ate || g.n === 1 ? "" : `, e qualquer total ${faixa} cabe na sorte`;
+    return [feito, `Nas Copas de 2018 e 2022, ${medio} ${chutesIguais}${cabe}.${g.n < POUCOS ? ` ${g.n === 1 ? "É um chute só" : `São só ${g.n} chutes`}, muito pouco para avaliar alguém.` : ""}`];
   }
 
   /* ---------- escolha ---------- */
-  const curto = (g) => CURTO[g.nome] || g.nome;
   const cenas = [];
   function identificar() {
     document.querySelectorAll("[data-nome]").forEach((e) => { e.textContent = e.closest(".placar-mini") ? curto(atual) : atual.nome; });
-    document.querySelector("[data-detalhe]").textContent = atual.tipo === "todos" ? "Copas de 2018 e 2022" : `${atual.detalhe}, ${plural(atual.n, "chute", "chutes")}`;
-    $("resposta").textContent = responder(atual);
+    detalhar();
+    const [resposta, porque] = responder(atual);
+    $("resposta").replaceChildren(el("strong", "", resposta), porque);
     document.querySelectorAll("#jogos-lista button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.quem === atual.nome));
   }
   function escolher(g) {

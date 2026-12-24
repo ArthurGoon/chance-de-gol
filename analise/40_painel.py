@@ -79,6 +79,17 @@ def resumo_da_sorte(d, xg, simulacoes=20000):
     }
 
 
+def selecoes_fora_da_faixa(chutes):
+    """Quantas seleções saem da faixa da sorte e quantas sairiam se todas finalizassem igual."""
+    fora = por_acaso = 0
+    grupos = chutes.groupby("time")
+    for _, g in grupos:
+        (de, ate), p = faixa(g.xg), distribuicao(g.xg)
+        fora += int(not de <= g.gol.sum() <= ate)
+        por_acaso += p[:de].sum() + p[ate + 1:].sum()
+    return {"total": len(grupos), "fora_da_faixa": fora, "fora_por_acaso": round(float(por_acaso), 1)}
+
+
 def comparacao_entre_modelos():
     """O modelo treinado só com 2018 contra o da StatsBomb, nos chutes de 2022."""
     m = pd.read_csv(revisao.OUT / "metricas.csv")
@@ -111,6 +122,7 @@ def main():
         "colunas": ["x", "y", "gol", "xg", "time", "adversario", "jogador", "ano", "minuto", "cabeca", "desfecho", "fim_x", "fim_y", "fim_z"],
         "times": times, "jogadores": jogadores, "resumo": resumo_da_sorte(d, xg), "modelos": comparacao_entre_modelos(), "chutes": chutes,
     }
+    saida["resumo"]["selecoes"] = selecoes_fora_da_faixa(pd.DataFrame(chutes, columns=saida["colunas"]))
     arquivo = revisao.ROOT.parent / "docs" / "dados.json"
     arquivo.write_text(json.dumps(saida, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"{len(chutes)} chutes, {int(d.goal.sum())} gols, {xg.sum():.1f} esperados")

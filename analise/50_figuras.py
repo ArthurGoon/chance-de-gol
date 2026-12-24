@@ -15,10 +15,10 @@ import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parent
 OUT, DOCS = ROOT / "resultados" / "revisao", ROOT.parent / "docs"
-ACIMA, ABAIXO, TINTA, LEVE = "#d9622b", "#0f8f84", "#1d2420", "#5b655f"
-plt.rcParams.update({"font.size": 13, "text.color": TINTA, "axes.labelcolor": LEVE, "xtick.color": LEVE, "ytick.color": TINTA,
-                     "axes.spines.top": False, "axes.spines.right": False, "axes.spines.left": False, "axes.edgecolor": "#b5beb7",
-                     "font.family": ["DejaVu Sans"]})
+ACIMA, ABAIXO, TINTA, LEVE, FUNDO, FIO = "#ffd400", "#f4f7ea", "#f4f7ea", "#9fbba4", "#0d3219", "#2c5a3b"
+plt.rcParams.update({"text.color": TINTA, "axes.labelcolor": LEVE, "xtick.color": LEVE, "ytick.color": TINTA,
+                     "axes.spines.top": False, "axes.spines.right": False, "axes.spines.left": False, "axes.edgecolor": FIO, "figure.facecolor": FUNDO, "axes.facecolor": FUNDO, "savefig.facecolor": FUNDO,
+                     "font.family": ["Ubuntu Sans", "DejaVu Sans"], "font.size": 14})
 virgula = lambda v, casas=2: f"{v:.{casas}f}".replace(".", ",")
 
 CABECA, OUTRO = ("C(corpo_obs, Treatment('pe'))[T.%s]" % c for c in ("cabeca", "outro"))
@@ -37,16 +37,16 @@ def razoes_de_chance():
     for k, (nome, r) in enumerate(t.iterrows()):
         cor = LEVE if r.IC_inf < 1 < r.IC_sup else ACIMA if r.OR > 1 else ABAIXO
         ax.plot([r.IC_inf, r.IC_sup], [k, k], color=cor, lw=3, solid_capstyle="round")
-        ax.plot(r.OR, k, "o", color=cor, ms=9, mec="white")
+        ax.plot(r.OR, k, "o", color=cor, ms=10, mec=FUNDO)
         ax.text(13.5, k, virgula(r.OR), va="center", ha="right", weight="bold")
-    ax.axvline(1, color="#9aa39c", lw=1)
+    ax.axvline(1, color=LEVE, lw=1)
     ax.set_xscale("log")
     ax.set_xlim(0.06, 14)
     ax.set_xticks([0.1, 0.25, 0.5, 1, 2, 4], ["0,1", "0,25", "0,5", "1", "2", "4"])
     ax.minorticks_off()
     ax.set_yticks(range(len(t)), [ROTULOS[n] for n in t.index])
     ax.tick_params(axis="y", length=0)
-    fig.supxlabel("Razão de chances com o resto do lance igual. Abaixo de 1, menos gols. Acima de 1, mais gols.\nCinza: a margem de erro inclui 1, então pode não haver diferença.", fontsize=12, color=LEVE)
+    fig.supxlabel("Razão de chances com o resto do lance igual. Abaixo de 1, menos gols. Acima de 1, mais gols.\nApagado: a margem de erro inclui 1, então pode não haver diferença.", fontsize=12, color=LEVE)
     fig.tight_layout()
     fig.savefig(DOCS / "or.png", dpi=160)
 
@@ -63,10 +63,10 @@ def modelos():
             cor = ACIMA if nome == "logistica" else ABAIXO if nome == "statsbomb" else LEVE
             ax.plot(v, k, "o", color=cor, ms=11)
             ax.annotate(virgula(v, 3), (v, k), xytext=(11, 0), textcoords="offset points", va="center", weight="bold" if nome == "logistica" else "normal",
-                        bbox={"fc": "white", "ec": "none", "pad": 2})
+                        bbox={"fc": FUNDO, "ec": "none", "pad": 2})
         ax.set_xlim(a, b)
         ax.set_title(titulo, loc="left", fontsize=13)
-        ax.grid(axis="y", color="#e6e9e4")
+        ax.grid(axis="y", color=FIO)
         ax.set_axisbelow(True)
         ax.tick_params(axis="y", length=0)
         ax.set_xticks([0.76, 0.78, 0.80, 0.82] if col == "auc" else [0.076, 0.080, 0.084, 0.088])
