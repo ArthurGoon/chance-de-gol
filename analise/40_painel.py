@@ -3,7 +3,8 @@
 
 A chance de cada chute é a da validação cruzada do script 10: regressão logística ajustada nas duas
 Copas sem a partida do chute. Os nomes de jogadores vêm de dados/nomes.json, que usa o nome mais
-conhecido (escalações da StatsBomb, com ajustes para a grafia usual no Brasil).
+conhecido (escalações da StatsBomb, com ajustes para a grafia usual no Brasil). O destino da bola vem
+de dados/destinos.csv e serve só para desenhar o lance.
 
 Uso:
     python 40_painel.py
@@ -65,13 +66,27 @@ def resumo_da_sorte(d, xg, simulacoes=20000):
     saldo = pd.Series(d.goal.to_numpy() - xg).groupby([d.player_id.to_numpy(), d.year.to_numpy()]).sum().unstack().dropna()
     r = saldo.corr().iloc[0, 1]
     margem = 1.96 / np.sqrt(len(saldo) - 3)
+    melhores_de_2018 = saldo.nlargest(10, 2018)
     return {
         "jogadores": int(n), "acima_da_faixa": acima, "acima_por_acaso": round(float(esperado_acima), 1),
         "maior_saldo": round(float((gols - esperados).max()), 1),
         "maior_saldo_por_acaso": [round(float(q), 1) for q in np.quantile(maiores, [0.05, 0.5, 0.95])],
+        "lideres_por_acaso": [round(float(q), 2) for q in np.quantile(maiores, (np.arange(100) + 0.5) / 100)],
         "prob_maior_saldo_por_acaso": round(float((maiores >= (gols - esperados).max()).mean()), 3),
         "duas_copas": {"jogadores": len(saldo), "correlacao": round(float(r), 2),
+                       "acima_em_2022": int((saldo[2022] > 0).sum()), "dez_melhores_acima_em_2022": int((melhores_de_2018[2022] > 0).sum()),
                        "ic95": [round(float(np.tanh(np.arctanh(r) + s * margem)), 2) for s in (-1, 1)]},
+    }
+
+
+def comparacao_entre_modelos():
+    """O modelo treinado só com 2018 contra o da StatsBomb, nos chutes de 2022."""
+    m = pd.read_csv(revisao.OUT / "metricas.csv")
+    m = m[m.desenho == "A_2018_2022"].set_index("modelo").loc[["logistica", "statsbomb"]]
+    diferenca = json.loads((revisao.OUT / "auditoria.json").read_text(encoding="utf-8"))["A_2018_2022"]["comparacao_statsbomb"]["auc_diferenca"]
+    return {
+        "auc": m.auc.round(4).tolist(), "auc_diferenca_ic95": [round(v, 2) for v in diferenca["ic95"]],
+        "gols": int(m.gols.iloc[0]), "esperados": m.esperados.round(2).tolist(),
     }
 
 
@@ -84,20 +99,24 @@ def main():
     time, adversario = d.team.replace(PAISES), d.opponent.replace(PAISES)
     times, jogadores = sorted({*time, *adversario}), sorted(set(nome))
     assert len(jogadores) == d.player_id.nunique()
+    destino = pd.read_csv(revisao.ROOT / "dados" / "destinos.csv", index_col="event_id").loc[d.event_id].astype(object)
+    destino = destino.where(destino.notna(), None)
 
     chutes = [
         [round(float(r.x), 1), round(float(r.y), 1), int(r.goal), float(p), times.index(t), times.index(a), jogadores.index(j),
-         int(r.year), minuto(r.period, r.minute), int(r.corpo_obs == "cabeca")]
-        for r, p, t, a, j in zip(d.itertuples(), xg, time, adversario, nome)
+         int(r.year), minuto(r.period, r.minute), int(r.corpo_obs == "cabeca"), b.desfecho, b.fim_x, b.fim_y, b.fim_z]
+        for r, p, t, a, j, b in zip(d.itertuples(), xg, time, adversario, nome, destino.itertuples())
     ]
     saida = {
-        "colunas": ["x", "y", "gol", "xg", "time", "adversario", "jogador", "ano", "minuto", "cabeca"],
-        "times": times, "jogadores": jogadores, "resumo": resumo_da_sorte(d, xg), "chutes": chutes,
+        "colunas": ["x", "y", "gol", "xg", "time", "adversario", "jogador", "ano", "minuto", "cabeca", "desfecho", "fim_x", "fim_y", "fim_z"],
+        "times": times, "jogadores": jogadores, "resumo": resumo_da_sorte(d, xg), "modelos": comparacao_entre_modelos(), "chutes": chutes,
     }
-    destino = revisao.ROOT.parent / "docs" / "dados.json"
-    destino.write_text(json.dumps(saida, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    arquivo = revisao.ROOT.parent / "docs" / "dados.json"
+    arquivo.write_text(json.dumps(saida, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"{len(chutes)} chutes, {int(d.goal.sum())} gols, {xg.sum():.1f} esperados")
     conferencia = {"modelo_do_projeto": saida["resumo"], "xg_da_statsbomb": resumo_da_sorte(d, d.statsbomb_xg.to_numpy())}
+    for resumo in conferencia.values():
+        resumo.pop("lideres_por_acaso")  # só para o desenho
     (revisao.OUT / "saldo_por_jogador.json").write_text(json.dumps(conferencia, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(conferencia, ensure_ascii=False, indent=1))
 

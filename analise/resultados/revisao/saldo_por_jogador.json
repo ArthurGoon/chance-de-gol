@@ -13,6 +13,8 @@
     "duas_copas": {
       "jogadores": 114,
       "correlacao": -0.01,
+      "acima_em_2022": 33,
+      "dez_melhores_acima_em_2022": 3,
       "ic95": [
         -0.19,
         0.17
@@ -33,6 +35,8 @@
     "duas_copas": {
       "jogadores": 114,
       "correlacao": 0.05,
+      "acima_em_2022": 33,
+      "dez_melhores_acima_em_2022": 4,
       "ic95": [
         -0.14,
         0.23

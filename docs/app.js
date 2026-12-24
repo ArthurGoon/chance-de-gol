@@ -1,0 +1,272 @@
+// Liga os dados às cenas. dados.json é gerado por analise/40_painel.py.
+import { $, num, comSinal, chance, plural, grama, aoEntrar, parado } from "./gramado.js";
+import { criarPalco } from "./palco.js";
+import { criarSorteio } from "./sorte.js";
+import { criarLideres } from "./lideres.js";
+import { criarCopas } from "./copas.js";
+
+const DESTAQUES = ["Kylian Mbappé", "Neymar", "Lionel Messi", "Cristiano Ronaldo", "Harry Kane", "Denis Cheryshev", "Brasil", "Argentina", "Todos os chutes"];
+const CURTO = { "Kylian Mbappé": "Mbappé", "Lionel Messi": "Messi", "Harry Kane": "Kane", "Denis Cheryshev": "Cheryshev", "Todos os chutes": "Todos" };
+const DESFECHO = { gol: "Gol", defendido: "Defesa do goleiro", bloqueado: "Bloqueado", fora: "Para fora", trave: "Na trave" };
+const ANUNCIO = { gol: "Gol", defendido: "Defesa", bloqueado: "Bloqueado", fora: "Para fora", trave: "Na trave" };
+const POUCOS = 10;
+
+const semAcento = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[øØ]/g, "o").replace(/[łŁ]/g, "l").replace(/[ðÐ]/g, "d").toLowerCase();
+const el = (tag, classe, texto) => {
+  const e = document.createElement(tag);
+  if (classe) e.className = classe;
+  if (texto !== undefined) e.textContent = texto;
+  return e;
+};
+
+const fios = grama(256);
+document.documentElement.style.setProperty("--fios", `url(${fios.toDataURL()})`);
+
+Promise.all([
+  fetch("dados.json").then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status)))),
+  document.fonts.load("20px Placar"), document.fonts.load("20px Texto"),
+]).then(([dados]) => iniciar(dados)).catch((erro) => { $("conteudo").hidden = true; $("falha").hidden = false; console.error(erro); });
+
+function iniciar({ colunas, times, jogadores, resumo, modelos, chutes: linhas }) {
+  const chutes = linhas.map((linha) => Object.fromEntries(colunas.map((c, i) => [c, linha[i]])));
+  const grupo = (tipo, nome, lista, detalhe) => ({ tipo, nome, detalhe, chutes: lista, ...globalThis.resumir(lista) });
+  const separar = (campo) => {
+    const g = new Map();
+    for (const c of chutes) (g.get(c[campo]) || g.set(c[campo], []).get(c[campo])).push(c);
+    return g;
+  };
+  const deJogador = [...separar("jogador")].map(([j, lista]) => grupo("jogador", jogadores[j], lista, times[lista[0].time]));
+  const deTime = [...separar("time")].map(([t, lista]) => grupo("time", times[t], lista, "Seleção"));
+  const todos = grupo("todos", "Todos os chutes", chutes, "723 jogadores");
+  const catalogo = [...deJogador, ...deTime, todos];
+  for (const g of catalogo) g.busca = semAcento(`${g.nome} ${g.tipo === "jogador" ? g.detalhe : ""}`);
+  const achar = (nome) => catalogo.find((g) => g.nome === nome);
+  let atual = achar(DESTAQUES[0]);
+
+  /* ---------- dica ---------- */
+  const dica = {
+    mostrar(x, y, titulo, linhasDaDica) {
+      const d = $("dica");
+      d.replaceChildren(el("b", "", titulo), ...linhasDaDica.map((l) => el("div", "", l)));
+      const { width, height } = d.getBoundingClientRect();
+      d.style.transform = `translate(${Math.max(8, Math.min(x + 18, innerWidth - width - 8))}px,${y - height - 16 < 8 ? y + 22 : y - height - 16}px)`;
+      d.style.opacity = 1;
+    },
+    esconder() { $("dica").style.opacity = 0; },
+  };
+  addEventListener("scroll", dica.esconder, { passive: true });
+
+  /* ---------- palco ---------- */
+  const jogo = (c) => `${times[c.time]} contra ${times[c.adversario]}, ${c.ano}, ${c.minuto} min`;
+  const resultado = (c) => `${DESFECHO[c.desfecho]}${c.cabeca && c.gol ? " de cabeça" : ""}`;
+  const palco = criarPalco({
+    fundo: $("palco-fundo"), frente: $("palco-frente"),
+    aoPontuar(ate, cheio) {
+      const r = globalThis.resumir(cheio ? atual.chutes : atual.chutes.slice(0, ate));
+      placar(r, !cheio);
+      const c = !cheio && ate ? atual.chutes[ate - 1] : null;
+      if (c) falar(c); else if (cheio) convite();
+    },
+    aoLance(c, acabou) {
+      $("palco").classList.toggle("em-lance", !!c);
+      anunciar(c, acabou);
+      $("replay").textContent = c ? "Voltar ao campo" : "Rever em ordem";
+      if (!c) convite(); else falar(c, !acabou);
+    },
+  });
+
+  function placar(r, pulsa) {
+    for (const b of document.querySelectorAll("[data-gols]")) {
+      const novo = String(r.gols);
+      if (b.textContent !== novo && pulsa && r.gols) { b.classList.remove("bateu"); void b.offsetWidth; b.classList.add("bateu"); }
+      b.textContent = novo;
+    }
+    for (const b of document.querySelectorAll("[data-xg]")) b.textContent = num(r.xg);
+  }
+  // No replay o título dá lugar ao lance: primeiro a chance, depois o que aconteceu.
+  function anunciar(c, acabou) {
+    if (!c) return;
+    $("anuncio-grande").textContent = acabou ? ANUNCIO[c.desfecho] : chance(c.xg);
+    $("anuncio-grande").classList.toggle("foi-gol", acabou && !!c.gol);
+    $("anuncio-linha").textContent = acabou ? `Era um chute com ${chance(c.xg)} de chance. Soma ${num(c.xg, 2)} aos gols esperados.` : "de chance de gol, pela posição do chute, dos defensores e do goleiro";
+  }
+  function falar(c, suspense) {
+    const b = el("b", "", suspense ? `${chance(c.xg)} de chance` : ANUNCIO[c.desfecho]);
+    const quem = atual.tipo === "jogador" ? "" : `${jogadores[c.jogador]}. `;
+    $("lance-texto").replaceChildren(b, suspense ? "" : `, ${chance(c.xg)} de chance`, el("br"), `${quem}${jogo(c)}`);
+  }
+  const convite = () => { $("lance-texto").textContent = atual.n > 1 ? "Toque em um chute no campo para rever o lance." : "Toque no chute para rever o lance."; };
+
+  let vez = -1;
+  const reverLance = (c) => { vez = atual.chutes.indexOf(c); dica.esconder(); palco.replay(c); };
+  const passar = (d) => { vez = (vez + d + atual.n) % atual.n; palco.replay(atual.chutes[vez]); };
+  $("anterior").addEventListener("click", () => passar(vez < 0 ? 0 : -1));
+  $("proximo").addEventListener("click", () => passar(1));
+  $("replay").addEventListener("click", () => { if (palco.emLance) palco.sair(); else palco.emOrdem(); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && palco.emLance && !$("escolha").open) palco.sair(); });
+
+  const frente = $("palco-frente");
+  const sob = (e) => { const r = frente.getBoundingClientRect(); return palco.perto(e.clientX - r.left, e.clientY - r.top, e.pointerType === "touch" ? 26 : 12); };
+  frente.addEventListener("pointermove", (e) => {
+    if (e.pointerType === "touch" || palco.emLance || palco.andando) return;
+    const c = sob(e);
+    frente.classList.toggle("tocavel", !!c);
+    palco.realcar(c);
+    if (c) dica.mostrar(e.clientX, e.clientY, jogadores[c.jogador], [jogo(c), `${resultado(c)}. Chance de ${chance(c.xg)}`]);
+    else dica.esconder();
+  });
+  frente.addEventListener("pointerleave", () => { dica.esconder(); palco.realcar(null); });
+  frente.addEventListener("click", (e) => {
+    if (palco.emLance) { palco.sair(); return; }
+    if (palco.andando) palco.pular();
+    const c = sob(e);
+    if (c) reverLance(c);
+  });
+
+  /* ---------- a resposta em palavras ---------- */
+  function responder(g) {
+    const [de, ate] = globalThis.faixaDaSorte(g.chutes.map((c) => c.xg));
+    const faixa = de === ate ? plural(de, "gol", "gols") : `de ${de} a ${plural(ate, "gol", "gols")}`;
+    if (g.tipo === "todos") return `Os ${g.n.toLocaleString("pt-BR")} chutes das duas Copas viraram ${g.gols} gols. A soma das chances dá ${num(g.xg)}. No total, a conta fecha. O que varia é jogador a jogador.`;
+    const medio = g.tipo === "time" ? "finalizadores médios" : "um finalizador médio";
+    const inicio = `${g.nome} fez ${plural(g.gols, "gol", "gols")} em ${g.n === 1 ? "um chute que renderia" : "chutes que renderiam"} ${num(g.xg)} a ${medio}.`;
+    if (g.nome === "Kylian Mbappé") return `${CURTO[g.nome]}${inicio.slice(g.nome.length)} Entre 723 jogadores, só o saldo dele passa do que a sorte costuma dar ao primeiro da lista.`;
+    if (g.gols > ate || g.gols < de) {
+      const lado = g.gols > ate ? "Passou da" : "Ficou abaixo da";
+      return `${inicio} ${lado} faixa da sorte, ${faixa}.${g.tipo === "jogador" ? " Mas, entre 723 jogadores, uns 5 passam só por acaso." : " Entre 40 seleções, é normal alguma sair dela por acaso."}`;
+    }
+    return `${inicio} A sorte basta para explicar a diferença: ${g.tipo === "time" ? "eles fariam" : "ele faria"} ${faixa}.${g.n < POUCOS ? ` ${g.n === 1 ? "E é um chute só" : `E são só ${g.n} chutes`}, muito pouco para avaliar alguém.` : ""}`;
+  }
+
+  /* ---------- escolha ---------- */
+  const curto = (g) => CURTO[g.nome] || g.nome;
+  const cenas = [];
+  function identificar() {
+    document.querySelectorAll("[data-nome]").forEach((e) => { e.textContent = e.closest(".placar-mini") ? curto(atual) : atual.nome; });
+    document.querySelector("[data-detalhe]").textContent = atual.tipo === "todos" ? "Copas de 2018 e 2022" : `${atual.detalhe}, ${plural(atual.n, "chute", "chutes")}`;
+    $("resposta").textContent = responder(atual);
+    document.querySelectorAll("#jogos-lista button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.quem === atual.nome));
+  }
+  function escolher(g) {
+    dica.esconder();
+    if (g !== atual) {
+      atual = g; vez = -1;
+      identificar();
+      palco.trocar(g.chutes);
+      cenas.forEach((c) => c.mostrar(g));
+    }
+  }
+
+  $("jogos-lista").replaceChildren(...DESTAQUES.map(achar).map((g) => {
+    const b = el("button");
+    b.type = "button"; b.dataset.quem = g.nome;
+    const n = el("b");
+    n.append(el("i", "", g.gols), ` × ${num(g.xg)}`);
+    b.append(curto(g), n);
+    b.setAttribute("aria-label", `${g.nome}: ${plural(g.gols, "gol", "gols")}, ${num(g.xg)} esperados`);
+    b.addEventListener("click", () => { if (g === atual) palco.emOrdem(); else escolher(g); });
+    return b;
+  }));
+
+  const janela = $("escolha");
+  let aba = "acima";
+  const LISTAS = {
+    acima: () => deJogador.filter((g) => g.saldo > 0).sort((a, b) => b.saldo - a.saldo).slice(0, 40),
+    abaixo: () => deJogador.filter((g) => g.saldo < 0).sort((a, b) => a.saldo - b.saldo).slice(0, 40),
+    times: () => [...deTime].sort((a, b) => b.saldo - a.saldo),
+  };
+  function listar() {
+    const termo = semAcento($("busca").value.trim());
+    const lista = termo
+      ? catalogo.filter((g) => termo.split(/\s+/).every((p) => g.busca.includes(p))).sort((a, b) => (b.tipo !== "jogador") - (a.tipo !== "jogador") || b.n - a.n).slice(0, 60)
+      : LISTAS[aba]();
+    $("abas").hidden = !!termo;
+    $("sem-opcao").hidden = lista.length > 0;
+    $("opcoes").replaceChildren(...lista.map((g) => {
+      const li = el("li");
+      const b = el("button");
+      b.type = "button";
+      const d = el("div");
+      d.append(el("strong", "", g.nome), el("small", "", `${g.detalhe}, ${plural(g.n, "chute", "chutes")}, saldo ${comSinal(g.saldo)}`));
+      b.append(d, el("b", "g", g.gols), el("b", "", num(g.xg)));
+      b.setAttribute("aria-label", `${g.nome}, ${g.detalhe}: ${plural(g.gols, "gol", "gols")}, ${num(g.xg)} esperados`);
+      b.addEventListener("click", () => { janela.close(); escolher(g); });
+      li.append(b);
+      return li;
+    }));
+    $("opcoes").scrollTop = 0;
+  }
+  document.querySelectorAll("[data-buscar]").forEach((b) => b.addEventListener("click", () => { $("busca").value = ""; listar(); janela.showModal(); $("busca").focus(); }));
+  $("busca").addEventListener("input", listar);
+  $("busca").addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === "ArrowDown") { e.preventDefault(); const b = $("opcoes").querySelector("button"); if (e.key === "Enter") b?.click(); else b?.focus(); }
+  });
+  $("opcoes").addEventListener("keydown", (e) => {
+    const d = { ArrowDown: "nextElementSibling", ArrowUp: "previousElementSibling" }[e.key];
+    if (!d) return;
+    e.preventDefault();
+    const alvo = document.activeElement.closest("li")?.[d]?.firstElementChild;
+    if (alvo) alvo.focus(); else if (e.key === "ArrowUp") $("busca").focus();
+  });
+  $("fechar").addEventListener("click", () => janela.close());
+  janela.addEventListener("click", (e) => { if (e.target === janela) janela.close(); });
+  $("abas").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    aba = b.dataset.lista;
+    $("abas").querySelectorAll("button").forEach((o) => o.setAttribute("aria-pressed", o === b));
+    listar();
+  });
+
+  new IntersectionObserver(([e]) => { $("fixo").classList.toggle("visivel", !e.isIntersecting); }, { rootMargin: "-25% 0px 0px" }).observe($("palco"));
+
+  /* ---------- modelo contra modelo: um telão em que cada ponto conta uma unidade ---------- */
+  const quadros = [
+    { v: modelos.auc.map((v) => Math.round(v * 100)), total: 100, titulo: "duplas certas em 100", texto: "Cada ponto é uma dupla: um gol e um chute que não entrou. Aceso, o modelo deu mais chance ao gol. No cara ou coroa seriam 50." },
+    { v: modelos.esperados.map(Math.round), total: modelos.gols, falta: true, titulo: `gols previstos dos ${modelos.gols}`, texto: `Cada ponto é um dos ${modelos.gols} gols que saíram em 2022. Os acesos são quantos o modelo previu no total. Os amarelos, quantos faltaram.` },
+  ];
+  const NS = "http://www.w3.org/2000/svg";
+  function pontos(q, valor, espelhado) {
+    const filas = 4;
+    const colunas = Math.ceil(q.total / filas);
+    const s = document.createElementNS(NS, "svg");
+    s.setAttribute("viewBox", `0 0 ${colunas * 10} ${filas * 10}`);
+    s.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < q.total; i++) {
+      const c = document.createElementNS(NS, "circle");
+      const coluna = Math.floor(i / filas);
+      c.setAttribute("cx", (espelhado ? colunas - 1 - coluna : coluna) * 10 + 5);
+      c.setAttribute("cy", (i % filas) * 10 + 5);
+      c.setAttribute("r", 3.7);
+      c.setAttribute("class", i < valor ? "aceso" : q.falta ? "faltou" : "apagado");
+      c.style.transitionDelay = `${(coluna / colunas) * 700}ms`;
+      s.append(c);
+    }
+    return s;
+  }
+  $("estatisticas").append(...quadros.map((q) => {
+    const l = el("div", "linha");
+    ["Este projeto", "StatsBomb"].forEach((nome, k) => {
+      const lado = el("div", "lado");
+      lado.append(el("span", "quem", nome), el("b", "", q.v[k]), el("span", "unidade", q.titulo), pontos(q, q.v[k], k === 0));
+      l.append(lado);
+    });
+    l.append(el("p", "", q.texto));
+    return l;
+  }));
+  $("modelo-frase").textContent = `Na ordem dos chutes, a diferença cabe na margem de erro. No total de gols, a StatsBomb foi melhor. O resto desta página treina com as duas Copas, sempre sem a partida do chute, e aí o total fecha: ${num(todos.xg)} gols esperados, ${todos.gols} marcados.`;
+  if (!parado) {
+    $("estatisticas").classList.add("espera");
+    aoEntrar($("estatisticas"), () => $("estatisticas").classList.remove("espera"));
+  }
+
+  /* ---------- começo ---------- */
+  identificar();
+  cenas.push(
+    criarSorteio({ curto, dica }),
+    criarLideres({ jogadores: deJogador, resumo, curto, dica, escolher }),
+    criarCopas({ jogadores: deJogador, resumo, curto, dica, escolher }),
+  );
+  cenas.forEach((c) => c.mostrar(atual, true));
+  palco.comecar(atual.chutes);
+}

@@ -3,96 +3,142 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chance de gol nas Copas de 2018 e 2022</title>
-<meta name="description" content="Mapa com os 3.068 chutes das Copas de 2018 e 2022: quem fez mais gols do que o esperado e quanto disso pode ser sorte.">
-<link rel="icon" href="data:,">
-<style>
-:root{--painel:#f3f5f2;--linha:#dde1da;--tinta:#1d2420;--leve:#5b655f;--gramado:#eaf1ea;--traco:#a9bcac;--gol:#d9622b;--bola:#0f8f84;--erro:#7d8a81;--faixa:#b9dcd7}
-*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--tinta);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:1160px;margin:0 auto;padding:40px 24px 64px}
-h1{font-size:clamp(26px,4vw,38px);line-height:1.15;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
-h2{font-size:21px;line-height:1.3;margin:0 0 4px}p{margin:0}.intro{font-size:18px;max-width:68ch}.nota{color:var(--leve);font-size:15px}a{color:#0a6b63}
-.bloco{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:36px;margin-top:34px;align-items:start}
-.campo{touch-action:pan-y;display:block;width:100%;height:auto;background:var(--gramado);border-radius:10px;margin-top:12px}
-select,button{font:inherit;color:var(--tinta);background:#fff;border:1px solid #b5beb7;border-radius:7px;padding:8px 10px;min-height:44px;max-width:100%}button{cursor:pointer}
-:focus-visible{outline:3px solid var(--bola);outline-offset:2px}
-.filtros{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:end;margin-top:28px}.filtros label{display:grid;gap:4px;color:var(--leve);font-size:14px}
-.legenda{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;margin-top:10px}.legenda i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
-.placar{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--linha);margin:12px 0 18px}.placar div{padding:10px 0}.placar b{display:block;font-size:30px;line-height:1.2}.placar span{color:var(--leve);font-size:15px}
-.abas{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}.abas button[aria-pressed=true]{background:var(--tinta);color:#fff;border-color:var(--tinta)}
-.veredito{font-size:17px}.aviso{margin-top:24px;padding:16px;border:1px solid var(--gol);border-radius:10px}
-.exemplos{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--linha)}.exemplos li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 0;border-bottom:1px solid var(--linha)}.exemplos span,.exemplos strong{display:block}.exemplos b{font-size:24px;white-space:nowrap}
-.faixa{width:34%;min-width:84px;padding-left:10px}.faixa svg{display:block;width:100%;height:26px}.ativo td{background:var(--painel)}td .nota{font-size:14px;display:block;line-height:1.3}
-#copas{display:block;width:100%;margin-top:12px;overflow:visible;touch-action:pan-y}#copas text{font-size:14px;fill:var(--leve)}#copas .nome{fill:var(--tinta);paint-order:stroke;stroke:#fff;stroke-width:4px}
-section{min-width:0}[hidden]{display:none!important}
-table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px 0;border-bottom:1px solid var(--linha);text-align:left}th{font-weight:500;color:var(--leve)}.n{text-align:right;font-variant-numeric:tabular-nums;padding-left:12px;white-space:nowrap}
-td button{all:unset;display:block;padding:3px 0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--linha);text-underline-offset:3px}td button:hover{text-decoration-color:var(--tinta)}td button:focus-visible{outline:3px solid var(--bola)}
-.dica{position:fixed;pointer-events:none;background:#fff;border:1px solid #a7b1a9;border-radius:8px;padding:9px 12px;font-size:14px;line-height:1.4;box-shadow:0 6px 20px #0002;max-width:270px;opacity:0;z-index:5}.dica b{display:block;font-size:15px}
-.fim{border-top:1px solid var(--linha);margin-top:48px;padding-top:22px;display:grid;gap:10px;max-width:78ch}.fim img{width:150px;height:auto}
-@media(max-width:820px){.bloco{grid-template-columns:minmax(0,1fr);gap:28px}.intro{font-size:17px}main{padding:28px 16px 48px}.filtros label{flex:1 1 45%}.filtros select{width:100%}}
-</style>
+<title>Qualidade ou sorte? Gols e gols esperados nas Copas de 2018 e 2022</title>
+<meta name="description" content="Mbappé fez 10 gols em chutes que renderiam 4,9 a um finalizador médio. Veja os 3.068 chutes de 723 jogadores e quanto de cada placar cabe na sorte.">
+<meta name="theme-color" content="#06140b">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://arthurgoon.github.io/chance-de-gol/">
+<meta property="og:title" content="Qualidade ou sorte? Os gols das Copas contra o que se esperava deles">
+<meta property="og:description" content="Mbappé fez 10 gols em chutes que renderiam 4,9 a um finalizador médio. Quanto disso cabe na sorte?">
+<meta property="og:image" content="https://arthurgoon.github.io/chance-de-gol/capa.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314522a'/%3E%3Crect x='9' y='5' width='14' height='22' fill='%23ffd400'/%3E%3C/svg%3E">
+<link rel="preload" href="fontes/placar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/texto.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="dados.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<script src="calculos.js" defer></script>
+<script src="app.js" type="module"></script>
 </head>
 <body>
-<main>
-<h1>Quem fez mais gols do que o esperado nas Copas?</h1>
-<p class="intro">Mbappé: 10 gols, em chutes que renderiam 4,9 a um finalizador médio. É o único saldo maior do que a sorte costuma dar ao primeiro da lista. Nos outros jogadores, são poucos chutes para dizer quem finaliza melhor.</p>
-<p class="nota" style="margin-top:10px;max-width:76ch">Gols esperados (xG) são a soma das chances de cada chute. Dez chutes com 30% de chance valem 3 gols esperados. Aqui estão os 3.068 chutes das Copas de 2018 e 2022, sem pênaltis.</p>
-<noscript><p class="aviso">Este mapa precisa de JavaScript. Os resultados também estão no <a href="https://github.com/ArthurGoon/chance-de-gol">repositório do projeto</a>.</p></noscript>
+<a class="pular" href="#sorte">Ir para a análise</a>
+
+<header class="palco" id="palco">
+  <canvas id="palco-fundo" aria-hidden="true"></canvas>
+  <canvas id="palco-frente" role="img" aria-label="Campo visto de trás da área, com os chutes escolhidos. Gols em amarelo, outros chutes em branco."></canvas>
+  <div class="palco-texto">
+    <h1>Qualidade<br>ou sorte?</h1>
+    <p id="resposta" aria-live="polite">Mbappé fez 10 gols em chutes que renderiam 4,9 a um finalizador médio. Entre 723 jogadores, só o saldo dele passa do que a sorte costuma dar ao primeiro da lista.</p>
+  </div>
+  <div class="palco-texto anuncio" aria-hidden="true"><p class="anuncio-grande" id="anuncio-grande"></p><p id="anuncio-linha"></p></div>
+  <div class="palco-pe">
+    <div class="placar" id="placar" role="group" aria-label="Placar">
+      <div class="placar-nome"><strong data-nome>Kylian Mbappé</strong><span data-detalhe>França, 37 chutes</span></div>
+      <div class="placar-gols"><b data-gols>10</b><span>gols</span></div>
+      <div class="placar-xg"><b data-xg>4,9</b><span>esperados</span></div>
+    </div>
+    <div class="lance" id="lance">
+      <button type="button" class="seta" id="anterior" aria-label="Lance anterior"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3 6 10l7 7"/></svg></button>
+      <p id="lance-texto" aria-live="polite">Toque em um chute para rever o lance.</p>
+      <button type="button" class="seta" id="proximo" aria-label="Próximo lance"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 3 7 7-7 7"/></svg></button>
+      <button type="button" class="acao" id="replay">Rever em ordem</button>
+    </div>
+    <p class="explica"><b>Gols esperados</b> são a soma da chance de cada chute. Dez chutes com 30% de chance valem 3 gols. Sem pênaltis.</p>
+  </div>
+  <nav class="jogos" id="jogos" aria-label="Escolha um jogador ou uma seleção">
+    <button type="button" class="buscar" data-buscar><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Buscar <span class="longo">entre 723 jogadores</span></span></button>
+    <div class="jogos-lista" id="jogos-lista" data-rola></div>
+  </nav>
+</header>
+
+<noscript><p class="aviso">Esta página precisa de JavaScript. Os resultados também estão no <a href="https://github.com/ArthurGoon/chance-de-gol">repositório do projeto</a>.</p></noscript>
 <p class="aviso" id="falha" hidden>Não foi possível carregar os dados. Recarregue a página ou veja os resultados no <a href="https://github.com/ArthurGoon/chance-de-gol">repositório do projeto</a>.</p>
 
-<div id="painel" hidden>
-<div class="filtros" role="group" aria-label="Filtros">
-  <label>Copa<select id="ano"><option value="">2018 e 2022</option><option>2018</option><option>2022</option></select></label>
-  <label>Seleção<select id="time"></select></label>
-  <label>Jogador<select id="jogador"></select></label>
-  <button type="button" id="limpar">Limpar filtros</button>
+<main id="conteudo">
+<div class="fixo" id="fixo">
+  <div class="placar placar-mini" role="group" aria-label="Placar do escolhido">
+    <div class="placar-nome"><strong data-nome>Kylian Mbappé</strong></div>
+    <div class="placar-gols"><b data-gols>10</b><span>gols</span></div>
+    <div class="placar-xg"><b data-xg>4,9</b><span>esperados</span></div>
+  </div>
+  <button type="button" class="trocar" data-buscar>Trocar</button>
 </div>
 
-<div class="bloco" style="margin-top:20px">
-  <section>
-    <div class="legenda"><span><i style="background:var(--gol)"></i>Gol</span><span><i style="border:1.5px solid var(--erro)"></i>Não foi gol</span><span>Quanto maior o círculo, maior a chance</span></div>
-    <svg id="mapa" class="campo" role="img" aria-label="Mapa dos chutes do filtro, com o gol no alto"></svg>
-    <p class="nota" id="longe" style="margin-top:8px"></p>
-  </section>
-  <section>
-    <div class="placar" aria-live="polite"><div><b id="t-chutes"></b><span id="t-chutes-nome">chutes</span></div><div><b id="t-gols"></b><span id="t-gols-nome">gols</span></div><div><b id="t-xg"></b><span>gols esperados</span></div></div>
-    <p class="veredito" id="veredito" aria-live="polite"></p>
-    <p class="nota" id="poucos" style="margin-top:8px"></p>
-    <ul class="exemplos" id="exemplos"></ul>
-  </section>
-</div>
+<section class="cena sorte" id="sorte">
+  <div class="cabeca">
+    <h2 id="sorte-titulo">Com os mesmos 37 chutes, um finalizador médio faria de 2 a 9 gols</h2>
+    <p>Cada chute tem a sua chance de entrar. Aqui todos são repetidos 1.000 vezes, e cada bola é uma repetição, na faixa do total de gols que ela deu.</p>
+  </div>
+  <div class="sorteio">
+    <canvas id="sorteio" role="img" aria-label="Mil repetições dos mesmos chutes, empilhadas pelo total de gols"></canvas>
+  </div>
+  <div class="sorte-pe">
+    <p class="frase" id="sorte-frase" aria-live="polite"></p>
+    <button type="button" class="acao grande" id="sortear">Sortear de novo</button>
+  </div>
+</section>
 
-<div class="bloco" style="margin-top:52px">
-  <section>
-    <h2>Quem ficou mais longe do esperado</h2>
-    <p class="nota">Clique em um nome para ver os chutes no mapa. A faixa verde é o que um finalizador médio faria com os mesmos chutes.</p>
-    <div class="abas"><button type="button" data-ordem="1" aria-pressed="true">Mais gols</button><button type="button" data-ordem="-1" aria-pressed="false">Menos gols</button></div>
-    <div class="legenda"><span><i style="background:var(--gol)"></i>Gols</span><span><i style="background:var(--bola);width:3px;height:14px;border-radius:0"></i>Esperados</span><span><i style="background:var(--faixa);width:26px;border-radius:6px"></i>Faixa da sorte (95%)</span></div>
-    <table><thead><tr><th>Jogador</th><th class="faixa">Faixa</th><th class="n">Gols</th><th class="n">Esperados</th><th class="n">Saldo</th></tr></thead><tbody id="ranking"></tbody></table>
-    <p class="nota" id="ranking-vazio" hidden style="margin-top:12px">Nenhum jogador neste filtro.</p>
-    <p class="nota" id="t-acima" style="margin-top:12px"></p>
-  </section>
-  <section>
-    <h2>O saldo de uma Copa se repete na outra?</h2>
-    <p class="nota" id="t-duas"></p>
-    <svg id="copas" role="img" aria-label="Saldo de cada jogador em 2018 e em 2022"></svg>
-    <p class="nota" style="margin-top:8px">Isso não quer dizer que todos finalizem igual. Uma Copa tem poucos chutes para medir a diferença.</p>
-  </section>
-</div>
-</div>
+<section class="cena lideres" id="lideres">
+  <div class="cabeca">
+    <h2>Entre 723 jogadores, alguém sempre parece craque. Mbappé passou até dessa conta</h2>
+    <p id="lideres-texto"></p>
+  </div>
+  <div class="quadro"><canvas id="saldos" role="img" aria-label=""></canvas></div>
+  <p class="frase" id="lideres-frase"></p>
+</section>
 
-<div class="fim">
-  <h2>Como a chance é calculada</h2>
-  <p>Um modelo estatístico (regressão logística) aprendeu com chutes de outras partidas quanto cada situação vira gol. Ele usa o que se sabe no instante do chute: distância, abertura para o gol, defensores no caminho, posição do goleiro, tipo de passe e parte do corpo. Não usa para onde a bola foi nem quem chutou.</p>
-  <p>Cada chute recebe a chance dada por um modelo que não viu aquela partida. A faixa da sorte reúne 95% dos resultados de um finalizador médio com essas chances. Ela não inclui o erro do próprio modelo.</p>
-  <p>O modelo não conhece a altura nem o efeito da bola. Pênaltis, disputas de pênaltis e gols contra ficam fora. Por isso Mbappé aparece com 10 gols e não com 12.</p>
-  <p><a href="https://github.com/ArthurGoon/chance-de-gol">Código, método e resultados completos</a></p>
-  <p class="nota">Dados: <a href="https://github.com/statsbomb/open-data">StatsBomb Open Data</a>. As análises são deste projeto e não representam a StatsBomb.</p>
-  <img src="statsbomb_logo.png" alt="StatsBomb">
-</div>
+<section class="cena copas" id="copas">
+  <div class="cabeca">
+    <h2>No grupo, ir bem em 2018 não antecipou ir bem em 2022</h2>
+    <p id="copas-texto"></p>
+    <p id="copas-frase"></p>
+  </div>
+  <div class="quadro"><canvas id="duas" role="img" aria-label=""></canvas><button type="button" class="acao" id="copas-rever">Rever de 2018 para 2022</button></div>
+</section>
+
+<section class="cena telao" id="modelo">
+  <div class="cabeca">
+    <h2>O modelo ordena os chutes quase como o da StatsBomb, mas erra mais o total</h2>
+    <p>Dá para confiar na conta? No teste, o modelo aprendeu só com a Copa de 2018 e previu os chutes de 2022. A StatsBomb, que vende dados de futebol, publica a chance dela para os mesmos chutes.</p>
+  </div>
+  <div class="estatisticas" id="estatisticas"></div>
+  <p class="frase" id="modelo-frase"></p>
+</section>
+
+<footer class="ficha">
+  <div>
+    <h2>Como a chance é calculada</h2>
+    <p>Uma regressão logística aprendeu com chutes de outras partidas quanto cada situação vira gol. Ela usa o que se sabe no instante do chute: distância, abertura para o gol, defensores no caminho, posição do goleiro, tipo de passe e parte do corpo. Não usa quem chutou nem para onde a bola foi. A chance de cada chute vem de um modelo que não viu aquela partida.</p>
+  </div>
+  <div>
+    <h2>O que ela não vê</h2>
+    <p>A altura e o efeito da bola. Pênaltis e gols contra ficam fora, por isso Mbappé aparece com 10 gols e não com 12. A faixa da sorte não inclui o erro do próprio modelo. No campo, o começo e o fim de cada chute são os registrados. A altura no meio do caminho é desenho.</p>
+  </div>
+  <div class="credito">
+    <a class="logo" href="https://github.com/statsbomb/open-data"><img src="statsbomb_logo.png" width="180" height="25" alt="StatsBomb"></a>
+    <p>Dados: <a href="https://github.com/statsbomb/open-data">StatsBomb Open Data</a>, Copas masculinas de 2018 e 2022. As análises são deste projeto e não representam a StatsBomb.</p>
+    <p><a href="https://github.com/ArthurGoon/chance-de-gol">Código, método e resultados completos</a><br>Arthur Gon</p>
+  </div>
+</footer>
 </main>
+
+<dialog class="escolha" id="escolha" aria-label="Escolher jogador ou seleção">
+  <div class="escolha-topo">
+    <label for="busca">Jogador ou seleção</label>
+    <input id="busca" type="search" autocomplete="off" spellcheck="false" placeholder="Messi, Brasil, Neymar...">
+    <button type="button" class="fechar" id="fechar" aria-label="Fechar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg></button>
+  </div>
+  <div class="abas" id="abas" role="group" aria-label="Ordem da lista">
+    <button type="button" data-lista="acima" aria-pressed="true">Acima do esperado</button>
+    <button type="button" data-lista="abaixo" aria-pressed="false">Abaixo</button>
+    <button type="button" data-lista="times" aria-pressed="false">Seleções</button>
+  </div>
+  <ul id="opcoes"></ul>
+  <p id="sem-opcao" hidden>Ninguém com esse nome chutou a gol nas duas Copas.</p>
+</dialog>
 <div class="dica" id="dica" role="status"></div>
-<script src="calculos.js"></script>
-<script src="mapa.js"></script>
 </body>
 </html>

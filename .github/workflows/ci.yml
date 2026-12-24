@@ -15,4 +15,4 @@ jobs:
       - run: pip install -r requirements.txt pytest ruff==0.17.8
       - run: ruff check .
       - run: python -m pytest -q tests
-      - run: node --check docs/mapa.js && node --check docs/calculos.js
+      - run: for f in docs/*.js; do node --check "$f"; done
