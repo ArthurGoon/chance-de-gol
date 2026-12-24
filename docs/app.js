@@ -7,8 +7,8 @@ import { criarCopas } from "./copas.js";
 
 const DESTAQUES = ["Kylian Mbappé", "Neymar", "Lionel Messi", "Cristiano Ronaldo", "Harry Kane", "Denis Cheryshev", "Brasil", "Argentina", "Todos os chutes"];
 const CURTO = { "Kylian Mbappé": "Mbappé", "Lionel Messi": "Messi", "Harry Kane": "Kane", "Denis Cheryshev": "Cheryshev", "Cristiano Ronaldo": "Cristiano", "Romelu Lukaku": "Lukaku", "Todos os chutes": "Todos" };
-const DESFECHO = { gol: "Gol", defendido: "Defesa do goleiro", bloqueado: "Bloqueado", fora: "Para fora", trave: "Na trave" };
-const ANUNCIO = { gol: "Gol", defendido: "Defesa", bloqueado: "Bloqueado", fora: "Para fora", trave: "Na trave" };
+const DESFECHO = { gol: "Gol", defendido: "Defesa do goleiro", bloqueado: "Bloqueado", fora: "Para fora", torto: "Errou o alvo", trave: "Na trave" };
+const ANUNCIO = { gol: "Gol", defendido: "Defesa", bloqueado: "Bloqueado", fora: "Para fora", torto: "Errou", trave: "Na trave" };
 const POUCOS = 10;
 
 const semAcento = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[øØ]/g, "o").replace(/[łŁ]/g, "l").replace(/[ðÐ]/g, "d").toLowerCase();
@@ -95,7 +95,9 @@ function iniciar({ colunas, times, jogadores, resumo, modelos, chutes: linhas })
   function causa(c, acabou) {
     const m = globalThis.medidas(c);
     const defesa = c.defensores === null ? "" : c.defensores ? ` e ${plural(c.defensores, "defensor", "defensores")} no caminho` : " e nenhum defensor no caminho";
-    const onde = `a uns ${plural(Math.round(m.metros), "metro", "metros")}, com ${plural(Math.round(m.graus), "grau", "graus")} de abertura entre as traves${defesa}.`;
+    const metros = Math.max(1, Math.round(m.metros));
+    const graus = Math.round(m.graus);
+    const onde = `a ${metros === 1 ? "cerca de 1 metro" : `uns ${metros} metros`}, com ${graus ? plural(graus, "grau", "graus") : "menos de 1 grau"} de abertura entre as traves${defesa}.`;
     return acabou ? `Era um chute com ${chance(c.xg)} de chance, ${onde}` : `de chance de gol, ${onde}`;
   }
   // No replay o título dá lugar ao lance: primeiro a chance, depois o que aconteceu.
@@ -107,8 +109,8 @@ function iniciar({ colunas, times, jogadores, resumo, modelos, chutes: linhas })
   }
   function falar(c, suspense) {
     const b = el("b", "", suspense ? `${chance(c.xg)} de chance` : ANUNCIO[c.desfecho]);
-    const quem = atual.tipo === "jogador" ? "" : `${jogadores[c.jogador]}. `;
-    $("lance-texto").replaceChildren(b, suspense ? "" : `, ${chance(c.xg)} de chance`, el("br"), `${quem}${jogo(c)}`);
+    const quem = atual.tipo === "jogador" ? "Contra" : `${jogadores[c.jogador]} contra`; // o time já está no placar
+    $("lance-texto").replaceChildren(b, suspense ? "" : `, ${chance(c.xg)}${c.xg < 0.01 ? "" : " de chance"}`, el("br"), `${quem} ${times[c.adversario]}, ${c.ano}, ${c.minuto} min`);
   }
   const convite = () => { $("lance-texto").textContent = atual.n > 1 ? "Toque em um chute no campo para rever o lance." : "Toque no chute para rever o lance."; };
 
@@ -151,7 +153,7 @@ function iniciar({ colunas, times, jogadores, resumo, modelos, chutes: linhas })
     if (g === lider) return [`A sorte explica mal os ${g.gols} gols de ${nome}.`, `Nas Copas de 2018 e 2022, ${medio} ${chutesIguais}. Entre 723 jogadores, só ele passa do que a sorte costuma dar ao primeiro da lista.`];
     if (g.gols > ate || g.gols < de) {
       const resposta = `${nome} ${g.gols > ate ? "passou da" : "ficou abaixo da"} faixa da sorte.`;
-      return [resposta, `Fez ${plural(g.gols, "gol", "gols")}. ${medio[0].toUpperCase()}${medio.slice(1)} ${chutesIguais}, e a faixa ${de === ate ? "é de" : "vai"} ${faixa}. ${time ? `Aconteceu com ${resumo.selecoes.fora_da_faixa} das ${resumo.selecoes.total} seleções. Por acaso, seria com ${Math.round(resumo.selecoes.fora_por_acaso)}.` : "Mas, entre 723 jogadores, uns 5 passam dela só por acaso."}`];
+      return [resposta, `Fez ${plural(g.gols, "gol", "gols")}. ${medio[0].toUpperCase()}${medio.slice(1)} ${chutesIguais}, e a faixa ${de === ate ? "é de" : "vai"} ${faixa}. ${time ? `Das ${resumo.selecoes.total} seleções, ${resumo.selecoes.fora_da_faixa} saíram da faixa, para cima ou para baixo. Por acaso, seria ${Math.round(resumo.selecoes.fora_por_acaso)}.` : "Mas, entre 723 jogadores, uns 5 passam dela só por acaso."}`];
     }
     const feito = time ? `${nome}: a sorte basta para explicar ${g.gols === 1 ? "o único gol" : g.gols ? `os ${g.gols} gols` : "o zero"}.`
       : g.gols ? `A sorte basta para explicar ${g.gols === 1 ? "o único gol" : `os ${g.gols} gols`} de ${nome}.` : `A sorte basta para explicar por que ${nome} não fez gol.`;
@@ -209,7 +211,7 @@ function iniciar({ colunas, times, jogadores, resumo, modelos, chutes: linhas })
       b.type = "button";
       const d = el("div");
       d.append(el("strong", "", g.nome), el("small", "", `${g.detalhe}, saldo ${comSinal(g.saldo)}`));
-      b.append(d, el("b", "g", g.gols), el("b", "", num(g.xg)));
+      b.append(d, el("b", "g", g.gols), el("b", "", esperado(g.xg)));
       b.setAttribute("aria-label", `${g.nome}, ${g.detalhe}: ${plural(g.gols, "gol", "gols")}, ${num(g.xg)} esperados`);
       b.addEventListener("click", () => { janela.close(); escolher(g); });
       li.append(b);
@@ -281,7 +283,7 @@ function iniciar({ colunas, times, jogadores, resumo, modelos, chutes: linhas })
       return lado;
     })];
   }));
-  $("modelo-frase").textContent = `Na ordem dos chutes, a diferença cabe na margem de erro. No total de gols, a StatsBomb foi melhor. O resto desta página treina com as duas Copas, sempre sem a partida do chute, e aí o total fecha: ${num(todos.xg)} gols esperados, ${todos.gols} marcados.`;
+  $("modelo-frase").textContent = `Na ordem dos chutes, a diferença cabe na margem de erro. No total de gols, a StatsBomb foi melhor. O resto desta página treina com as duas Copas, sempre sem a partida do chute. Assim o total fica perto do real, como era de esperar: ${num(todos.xg)} gols esperados, ${todos.gols} marcados.`;
   if (!parado) {
     $("estatisticas").classList.add("espera");
     aoEntrar($("estatisticas"), () => $("estatisticas").classList.remove("espera"));

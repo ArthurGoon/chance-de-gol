@@ -86,10 +86,12 @@ export function criarCopas({ jogadores, resumo, curto, dica, escolher }) {
       c.fillStyle = COR.cal;
       c.font = `${estreita ? 16 : 20}px Placar`;
       const nome = curto(p.g);
-      const cabe = px + raio + 10 + c.measureText(nome).width < W - m - 6;
+      const largo = c.measureText(nome).width;
+      const cobertas = (de, ate) => duas.filter((o) => o !== p && x(o.a.saldo) > de && x(o.a.saldo) < ate && Math.abs(y(o.b.saldo) - py) < 14).length;
+      const cabe = px + raio + 10 + largo < W - m - 6 && (estreita || cobertas(px, px + raio + 14 + largo) <= cobertas(px - raio - 14 - largo, px));
       const emCima = estreita && Math.abs(py - y(0)) < 16; // na tela pequena o nome ao lado cobriria o eixo
       c.textAlign = emCima ? "center" : cabe ? "left" : "right";
-      const lx = emCima ? px : cabe ? px + raio + 8 : px - raio - 8;
+      const lx = emCima ? px + 9 : cabe ? px + raio + 8 : px - raio - 8;
       const ly = emCima ? py - raio - 6 : py + 7;
       c.strokeStyle = "#0f3f1e"; c.lineWidth = 6; c.lineJoin = "round"; c.strokeText(nome, lx, ly);
       c.fillText(nome, lx, ly);

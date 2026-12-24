@@ -17,9 +17,9 @@ export function criarLideres({ jogadores, resumo, curto, dica, escolher }) {
   let parar = () => {};
   let tempo = 1;
 
-  $("lideres-texto").textContent = `Em cima, o saldo de cada um: gols menos gols esperados. Embaixo, o saldo do primeiro da lista em 100 repetições nas quais todos finalizam igual. Em ${igualam} delas a sorte sozinha chegou ao saldo de ${curto(lider.g)}.`;
-  $("lideres-frase").textContent = `${resumo.acima_da_faixa} jogadores, as bolas grandes à direita, passaram da própria faixa da sorte. Se todos finalizassem igual, uns ${Math.round(resumo.acima_por_acaso)} passariam por acaso. Isso não prova talento de ${curto(lider.g)}, mas é o único caso em que a sorte fica apertada.`;
-  tela.setAttribute("aria-label", `Saldo de ${resumo.jogadores} jogadores, de ${comSinal(Math.min(...lista.map((l) => l.saldo)))} a ${comSinal(lider.saldo)}. Quase todos perto de zero. O primeiro colocado de 100 repetições por acaso fica quase sempre entre ${comSinal(resumo.maior_saldo_por_acaso[0])} e ${comSinal(resumo.maior_saldo_por_acaso[2])}.`);
+  $("lideres-texto").textContent = `Em cima, o saldo de cada um: gols menos gols esperados. Embaixo, 100 bolas resumem 20.000 repetições em que todos finalizam igual: cada uma é o saldo do primeiro da lista. Em ${igualam} de cada 100, a sorte sozinha chega ao saldo de ${curto(lider.g)}.`;
+  $("lideres-frase").textContent = `${resumo.acima_da_faixa} jogadores, as bolas grandes à direita, passaram da própria faixa da sorte. Se todos finalizassem igual, uns ${Math.round(resumo.acima_por_acaso)} passariam por acaso. Isso não prova talento de ${curto(lider.g)}, mas o saldo é o único maior do que a sorte costuma dar ao primeiro da lista.`;
+  tela.setAttribute("aria-label", `Saldo de ${resumo.jogadores} jogadores, de ${comSinal(Math.min(...lista.map((l) => l.saldo)))} a ${comSinal(lider.saldo)}. Quase todos perto de zero. Quando todos finalizam igual, o primeiro da lista fica quase sempre entre ${comSinal(resumo.maior_saldo_por_acaso[0])} e ${comSinal(resumo.maior_saldo_por_acaso[2])}.`);
 
   // Empilha bolas em colunas estreitas sobre uma base. As maiores entram primeiro e as outras desviam.
   // Com âncora, as colunas começam nela e nenhuma bola troca de lado.
@@ -44,7 +44,8 @@ export function criarLideres({ jogadores, resumo, curto, dica, escolher }) {
     const W = tela.parentElement.getBoundingClientRect().width;
     const estreita = W < 700;
     const eixo = estreita ? 330 : Math.round(preso(innerHeight * 0.36, 264, 372));
-    const H = eixo + (estreita ? 176 : 180);
+    const H = eixo + (estreita ? 176 : 164);
+    const chao = H - (estreita ? 34 : 18);
     const x = (v) => 6 + ((v - EIXO[0]) / (EIXO[1] - EIXO[0])) * (W - 12);
     const raio = (l) => (l === lider || l.g === lider.g ? (estreita ? 9 : 14) : l.fora ? (estreita ? 5.5 : 8.5) : NOMEADOS.includes(l.g.nome) || l.g === escolhido ? (estreita ? 5.5 : 8.5) : pequeno);
     let pequeno = estreita ? 2.2 : 4;
@@ -52,12 +53,12 @@ export function criarLideres({ jogadores, resumo, curto, dica, escolher }) {
     do { bolas = empilhar(lista, x, raio, eixo - 20); pequeno -= 0.2; } while (Math.min(...bolas.map((b) => b.y - b.r)) < 40 && pequeno > 0.9);
     let daSorte = estreita ? 4 : 7.2;
     let sorte;
-    do { daSorte -= 0.2; sorte = empilhar(resumo.lideres_por_acaso.map((saldo) => ({ saldo })), x, () => daSorte, H - 34, x(+lider.saldo.toFixed(2))); } while (Math.min(...sorte.map((b) => b.y - b.r)) < eixo + 24);
-    P = { W, H, estreita, x, eixo, bolas, sorte };
+    do { daSorte -= 0.2; sorte = empilhar(resumo.lideres_por_acaso.map((saldo) => ({ saldo })), x, () => daSorte, chao, x(+lider.saldo.toFixed(2))); } while (Math.min(...sorte.map((b) => b.y - b.r)) < eixo + 24);
+    P = { W, H, chao, estreita, x, eixo, bolas, sorte };
   }
 
   function desenhar() {
-    const { W, H, x, eixo, bolas, sorte, estreita } = P;
+    const { W, H, chao, x, eixo, bolas, sorte, estreita } = P;
     tela.style.height = `${H}px`;
     const c = preparar(tela, W, H);
     // eixo: a linha de cal no meio, com os números pintados
@@ -71,9 +72,9 @@ export function criarLideres({ jogadores, resumo, curto, dica, escolher }) {
     const m = bolas.find((b) => b.g === lider.g);
     c.fillStyle = COR.ouro;
     c.fillRect(m.x - 1.5, m.y, 3, eixo - 17 - m.y);
-    c.fillRect(m.x - 1.5, eixo + 19, 3, H - 53 - eixo);
+    c.fillRect(m.x - 1.5, eixo + 19, 3, chao - 19 - eixo);
     c.fillStyle = "rgba(255,212,0,.13)";
-    c.fillRect(m.x, eixo + 22, W - m.x, H - 34 - eixo - 22);
+    c.fillRect(m.x, eixo + 22, W - m.x, chao - eixo - 22);
 
     bolas.forEach((b, i) => {
       const t = preso(tempo * 2.1 - (i / bolas.length) * 0.8);
@@ -93,7 +94,7 @@ export function criarLideres({ jogadores, resumo, curto, dica, escolher }) {
     c.font = `${estreita ? 18 : 25}px Placar`;
     const titulo = (texto, y) => texto.split("|").forEach((l, i) => c.fillText(l, estreita ? 0 : 6, y + i * (estreita ? 20 : 28)));
     titulo(estreita ? "Os 723|de verdade" : "Os 723 jogadores,|de verdade", 26);
-    titulo(estreita ? "O líder de|100 repetições|só com a sorte" : "O primeiro da lista em 100 repetições|só com a sorte", eixo + (estreita ? 50 : 58));
+    titulo(estreita ? "O primeiro|da lista, só|com a sorte" : "O primeiro da lista|quando só há sorte", eixo + (estreita ? 50 : 58));
 
     if (!estreita) {
       const px = x(0.35);
@@ -142,7 +143,7 @@ export function criarLideres({ jogadores, resumo, curto, dica, escolher }) {
     if (sob !== (b?.g || null)) { sob = b?.g || null; if (tempo === 1) desenhar(); }
     if (!b) dica.esconder();
     else if (b.g) dica.mostrar(e.clientX, e.clientY, b.g.nome, [`${b.g.detalhe}, ${plural(b.g.n, "chute", "chutes")}`, `${plural(b.g.gols, "gol", "gols")}, ${num(b.g.xg)} esperados, saldo ${comSinal(b.saldo)}`]);
-    else dica.mostrar(e.clientX, e.clientY, `Líder com ${comSinal(b.saldo)}`, ["Em uma das 100 repetições em que todos finalizam igual"]);
+    else dica.mostrar(e.clientX, e.clientY, `Líder com ${comSinal(b.saldo)}`, ["Quando todos finalizam igual"]);
   });
   tela.addEventListener("pointerleave", () => { dica.esconder(); if (sob) { sob = null; desenhar(); } });
   tela.addEventListener("click", (e) => { const b = achar(e); if (b?.g) escolher(b.g); });

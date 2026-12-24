@@ -101,6 +101,11 @@ def comparacao_entre_modelos():
     }
 
 
+def na_ordem_dos_jogos(destino):
+    """Posição de cada chute na linha do tempo: por data da partida e, dentro dela, na ordem do jogo."""
+    return np.argsort(destino.data.to_numpy(dtype=str), kind="stable")
+
+
 def main():
     d = revisao.carregar_revisado()
     previsao = pd.read_csv(revisao.OUT / "predicoes_C_cv_partida.csv").set_index("event_id")
@@ -119,6 +124,7 @@ def main():
          None if np.isnan(r.def_no_cone) else int(r.def_no_cone)]
         for r, p, t, a, j, b in zip(d.itertuples(), xg, time, adversario, nome, destino.itertuples())
     ]
+    chutes = [chutes[i] for i in na_ordem_dos_jogos(destino)]
     saida = {
         "colunas": ["x", "y", "gol", "xg", "time", "adversario", "jogador", "ano", "minuto", "cabeca", "desfecho", "fim_x", "fim_y", "fim_z", "defensores"],
         "times": times, "jogadores": jogadores, "resumo": resumo_da_sorte(d, xg), "modelos": comparacao_entre_modelos(), "chutes": chutes,

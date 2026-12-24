@@ -49,10 +49,10 @@ function sortear(chances, repeticoes, semente) {
 }
 
 // Distância até o meio do gol e abertura entre as traves, em graus. São duas das medidas que o modelo usa.
-// O campo da StatsBomb tem 120 x 80. Em um campo de Copa, cada unidade vale uns 0,87 m.
+// No campo da StatsBomb (120 x 80), a unidade perto do gol é a jarda: gol de 8, pênalti a 12.
 function medidas({ x, y }) {
   const [a, b] = [Math.atan2(36 - y, 120 - x), Math.atan2(44 - y, 120 - x)];
-  return { metros: Math.hypot(120 - x, 40 - y) * 0.87, graus: (Math.abs(b - a) * 180) / Math.PI };
+  return { metros: Math.hypot(120 - x, 40 - y) * 0.9144, graus: (Math.abs(b - a) * 180) / Math.PI };
 }
 
 function resumir(chutes) {

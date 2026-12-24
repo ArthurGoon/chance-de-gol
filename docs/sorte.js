@@ -79,7 +79,7 @@ export function criarSorteio({ curto, dica }) {
     const real = g.tipo === "todos" ? `Saíram ${g.gols} gols.` : `${curto(g)} fez ${plural(g.gols, "gol", "gols")}.`;
     if (!ja) $("sorte-frase").textContent = `${real} E só com a sorte, em quantas repetições isso acontece?`;
     else $("sorte-frase").replaceChildren(`${real} Só com a sorte, ${feito} aconteceu em `, b, ja < VEZES ? ` ${ja === 1 ? "repetição" : "repetições"}.` : ` repetições. Pela conta exata, a chance é de ${porcento(exata)}.`);
-    tela.setAttribute("aria-label", `Mil repetições dos mesmos chutes, empilhadas pelo total de gols. 95% ficam ${alcance}. O resultado real foi ${plural(g.gols, "gol", "gols")}.`);
+    tela.setAttribute("aria-label", `Mil repetições dos mesmos chutes, empilhadas pelo total de gols. Pelo menos 95% ficam ${alcance}. O resultado real foi ${plural(g.gols, "gol", "gols")}.`);
   }
 
   // Desenha uma vez e guarda. Durante o sorteio só mudam as bolas no ar e a fila de chutes.
@@ -156,7 +156,7 @@ export function criarSorteio({ curto, dica }) {
     c.beginPath(); c.moveTo(x1, yb - 10); c.lineTo(x1, yb); c.lineTo(x2, yb); c.lineTo(x2, yb - 10); c.stroke();
     c.font = `600 ${estreita ? 16 : 19}px Texto`;
     c.fillStyle = COR.cal;
-    const frase = P.de === P.ate ? `Faixa da sorte: ${plural(P.de, "gol", "gols")}, em pelo menos 95% das vezes` : `Faixa da sorte: de ${P.de} a ${plural(P.ate, "gol", "gols")}, 95% das vezes`;
+    const frase = P.de === P.ate ? `Faixa da sorte: ${plural(P.de, "gol", "gols")}, em pelo menos 95% das vezes` : `Faixa da sorte: de ${P.de} a ${plural(P.ate, "gol", "gols")}, ${P.estreita ? "95%" : "pelo menos 95%"} das vezes`;
     const meiaFrase = c.measureText(frase).width / 2 + 10;
     c.fillText(frase, preso((x1 + x2) / 2, meiaFrase, P.W - meiaFrase), yb + (estreita ? 24 : 29));
   }

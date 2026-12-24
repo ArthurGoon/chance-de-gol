@@ -186,7 +186,7 @@ export function criarPalco({ fundo, frente, areaDoTexto, aoPontuar, aoLance }) {
     for (let i = 0, x = x0; x < W; i++, x += largura) {
       if (x + largura < 0) continue;
       const clara = i % 2 === 0;
-      c.fillStyle = clara ? "#dfe8d3" : "#0c3b1d";
+      c.fillStyle = !clara ? "#0c3b1d" : legivel ? "#dfe8d3" : "#7f9c82";
       c.fillRect(x, y0 - alto, largura - 1.5, alto);
       c.fillStyle = clara ? "#0c3b1d" : "#e9f0dd";
       if (legivel && (x > golD || x + largura < golE)) c.fillText(textos[i % 4], x + largura / 2, y0 - alto * 0.46, largura * 0.92);
@@ -359,7 +359,7 @@ export function criarPalco({ fundo, frente, areaDoTexto, aoPontuar, aoLance }) {
   // Onde a bola parou, quando alguém a parou.
   function fim(c, chute) {
     const [x, y] = camera.ver(...trajetoria(chute)(1));
-    const texto = { defendido: "defendido aqui", bloqueado: "bloqueado aqui", trave: "bateu na trave" }[chute.desfecho];
+    const texto = { defendido: "defendido aqui", bloqueado: "bloqueado aqui", trave: "bateu na trave", torto: "acabou aqui" }[chute.desfecho];
     if (!texto) return;
     c.strokeStyle = COR.cal; c.lineWidth = 4; c.lineCap = "round";
     c.beginPath(); c.moveTo(x - 8, y - 8); c.lineTo(x + 8, y + 8); c.moveTo(x + 8, y - 8); c.lineTo(x - 8, y + 8); c.stroke();

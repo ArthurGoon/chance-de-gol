@@ -23,7 +23,7 @@ virgula = lambda v, casas=2: f"{v:.{casas}f}".replace(".", ",")
 
 CABECA, OUTRO = ("C(corpo_obs, Treatment('pe'))[T.%s]" % c for c in ("cabeca", "outro"))
 ROTULOS = {
-    "dist5": "5 unidades mais longe do gol (uns 4 metros)", "ang10": "10 graus a mais de abertura para o gol",
+    "dist5": "5 unidades mais longe do gol (uns 4,5 metros)", "ang10": "10 graus a mais de abertura para o gol",
     "def_no_cone": "1 defensor a mais no caminho", "def_dist_min_sb": "Defensor mais próximo 1 unidade mais longe",
     "gk_dist_gol_sb": "Goleiro 1 unidade mais longe do gol", "gk_fora_linha_sb": "Goleiro 1 unidade fora da linha do chute",
     CABECA: "De cabeça, em vez de pé", OUTRO: "Outra parte do corpo, em vez de pé", "sob_pressao": "Sob pressão",

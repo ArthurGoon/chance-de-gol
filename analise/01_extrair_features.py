@@ -8,8 +8,8 @@ Desfecho e xG da StatsBomb ficam na tabela só como resposta e como comparação
 usa os dois como entrada. Campos preenchidos depois do chute (trajetória, desvio, defesa)
 não são extraídos.
 
-Distâncias em unidades do campo da StatsBomb, que tem sempre 120 x 80. Em um campo de Copa
-(105 x 68 m), uma unidade vale cerca de 0,87 m.
+Distâncias em unidades do campo da StatsBomb, que tem sempre 120 x 80. Perto do gol a unidade é a
+jarda (0,91 m): o gol mede 8, a grande área 18 e a marca do pênalti fica a 12.
 
 Os arquivos vêm da revisão fixada em dados/manifesto.json e são conferidos pelo SHA256.
 Saída: dados/chutes_features.csv

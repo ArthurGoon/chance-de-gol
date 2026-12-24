@@ -26,8 +26,15 @@ def chutes(dados):
 
 
 @pytest.fixture(scope="module")
-def base():
-    return painel.revisao.carregar_revisado()
+def destino():
+    return pd.read_csv(ROOT / "analise" / "dados" / "destinos.csv", index_col="event_id")
+
+
+@pytest.fixture(scope="module")
+def base(destino):
+    """Os chutes da análise, na ordem em que a página os mostra."""
+    d = painel.revisao.carregar_revisado()
+    return d.iloc[painel.na_ordem_dos_jogos(destino.loc[d.event_id])].reset_index(drop=True)
 
 
 def test_mesmos_chutes_e_gols(chutes, base):
@@ -69,8 +76,14 @@ def test_faixa_da_sorte_igual_no_navegador(chutes):
     assert json.loads(saida.stdout) == [list(painel.faixa(g)) for g in grupos]
 
 
-def test_destino_da_bola(chutes, base):
-    destino = pd.read_csv(ROOT / "analise" / "dados" / "destinos.csv", index_col="event_id").loc[base.event_id]
+def test_lances_na_ordem_dos_jogos(dados, chutes):
+    mbappe = chutes[chutes.jogador == dados["jogadores"].index("Kylian Mbappé")]
+    de_2022 = mbappe[mbappe.ano == 2022].adversario.drop_duplicates()
+    assert [dados["times"][a] for a in de_2022] == ["Austrália", "Dinamarca", "Tunísia", "Polônia", "Inglaterra", "Marrocos", "Argentina"]
+
+
+def test_destino_da_bola(chutes, base, destino):
+    destino = destino.loc[base.event_id]
     assert (chutes.desfecho == destino.desfecho.to_numpy()).all()
     assert np.allclose(chutes[["fim_x", "fim_y"]], destino[["fim_x", "fim_y"]])
     assert np.allclose(chutes.fim_z.astype(float), destino.fim_z, equal_nan=True)
