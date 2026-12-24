@@ -56,8 +56,6 @@ cd .. && python -m pytest tests      # confere página e análise
 
 `01_extrair_features.py` refaz a tabela de chutes a partir dos eventos originais e confere cada arquivo pelo hash. `05_destino_da_bola.py` guarda onde cada chute terminou. Isso só serve para desenhar os lances na página e não entra em nenhum modelo.
 
-Projeto da disciplina de Laboratório de Estatística Aplicada, UFSCar, 2026.
-
 <details>
 <summary>English summary</summary>
 
