@@ -27,7 +27,7 @@ export function criarCopas({ jogadores, resumo, curto, dica, escolher }) {
     const W = tela.parentElement.getBoundingClientRect().width;
     const estreita = W < 560;
     const H = Math.round(preso(W * 0.86, 360, Math.max(480, Math.min(innerHeight - 150, 680))));
-    const m = 10;
+    const m = 2;
     P = { W, H, estreita, m, x: (v) => m + ((v + LIMITE) / (2 * LIMITE)) * (W - 2 * m), y: (v) => H - m - ((v + LIMITE) / (2 * LIMITE)) * (H - 2 * m) };
   }
 
@@ -59,8 +59,8 @@ export function criarCopas({ jogadores, resumo, curto, dica, escolher }) {
       c.textAlign = "center"; c.fillText(comSinal(v, 0), x(v), y(0) + 20);
       c.textAlign = "right"; c.fillText(comSinal(v, 0), x(0) - 9, y(v) + 5);
     }
-    if (estreita) { c.textAlign = "left"; c.fillText("saldo em 2018", m + 10, y(0) - 9); c.textAlign = "right"; } else { c.textAlign = "right"; c.fillText("saldo em 2018", W - m - 12, y(0) + 20); }
-    c.save(); c.translate(x(0) + 18, m + 12); c.rotate(-Math.PI / 2); c.fillText("saldo em 2022", 0, 0); c.restore();
+    c.textAlign = "right"; c.fillText(estreita ? "saldo 2018" : "saldo em 2018", W - m - (estreita ? 7 : 12), y(0) + (estreita ? 18 : 20));
+    c.save(); c.translate(x(0) + 18, m + 12); c.rotate(-Math.PI / 2); c.fillText(estreita ? "saldo 2022" : "saldo em 2022", 0, 0); c.restore();
 
     const onde = (p, i) => {
       const q = suave(preso(subida * 1.5 - (i / duas.length) * 0.5));
@@ -73,7 +73,7 @@ export function criarCopas({ jogadores, resumo, curto, dica, escolher }) {
       const [px, py] = onde(p, i);
       const forte = dez.has(p);
       if (forte) { c.strokeStyle = "rgba(255,212,0,.5)"; c.lineWidth = 2; c.beginPath(); c.moveTo(px, y(0)); c.lineTo(px, py); c.stroke(); }
-            carimbar(c, px, py, forte ? grande : pequena, "ouro");
+      carimbar(c, px, py, forte ? grande : pequena, "ouro");
     });
 
     c.shadowColor = "#06200e"; c.shadowBlur = 7;
@@ -87,10 +87,12 @@ export function criarCopas({ jogadores, resumo, curto, dica, escolher }) {
       c.font = `${estreita ? 16 : 20}px Placar`;
       const nome = curto(p.g);
       const cabe = px + raio + 10 + c.measureText(nome).width < W - m - 6;
-      c.textAlign = cabe ? "left" : "right";
-      const lx = cabe ? px + raio + 8 : px - raio - 8;
-      c.strokeStyle = "#0f3f1e"; c.lineWidth = 6; c.lineJoin = "round"; c.strokeText(nome, lx, py + 7);
-      c.fillText(nome, lx, py + 7);
+      const emCima = estreita && Math.abs(py - y(0)) < 16; // na tela pequena o nome ao lado cobriria o eixo
+      c.textAlign = emCima ? "center" : cabe ? "left" : "right";
+      const lx = emCima ? px : cabe ? px + raio + 8 : px - raio - 8;
+      const ly = emCima ? py - raio - 6 : py + 7;
+      c.strokeStyle = "#0f3f1e"; c.lineWidth = 6; c.lineJoin = "round"; c.strokeText(nome, lx, ly);
+      c.fillText(nome, lx, ly);
     });
     c.shadowBlur = 0;
   }
@@ -112,6 +114,7 @@ export function criarCopas({ jogadores, resumo, curto, dica, escolher }) {
   tela.addEventListener("pointerleave", () => { dica.esconder(); if (sob) { sob = null; desenhar(); } });
   tela.addEventListener("click", (e) => { const p = achar(e); if (p) escolher(p.g); });
 
+  let visto = false;
   function subir() {
     parar();
     if (parado) { subida = 1; desenhar(); return; }
@@ -121,8 +124,8 @@ export function criarCopas({ jogadores, resumo, curto, dica, escolher }) {
   }
   $("copas-rever").addEventListener("click", subir);
   aoMudarLargura(() => { planejar(); desenhar(); });
-  aoEntrar(tela, subir);
+  aoEntrar(tela, () => { visto = true; subir(); });
   return {
-    mostrar(g) { parar(); subida = 1; escolhido = g; planejar(); desenhar(); },
+    mostrar(g) { parar(); subida = visto || parado ? 1 : 0; escolhido = g; planejar(); desenhar(); },
   };
 }

@@ -2,7 +2,7 @@
 // Medidas da StatsBomb: campo de 120 x 80, gol em x = 120 entre y = 36 e 44, altura z na mesma unidade.
 import { COR, parado, preso, mistura, suave, chega, animar, preparar, novaTela, grama, carimbar } from "./gramado.js";
 
-const PX = 10; // pixels por unidade nas texturas de grama e de arquibancada
+const PX = 8; // pixels por unidade nas texturas de grama e de arquibancada
 const LADO = 60; // quanto a textura passa de cada lateral
 const FUNDO = 126; // onde começa a arquibancada
 const RAMPA = 0.62;
@@ -31,7 +31,7 @@ const entreCameras = (a, b, t) => {
 };
 
 function cameraGeral(W, H) {
-  if (W < 760) return montar({ horizonte: -H * 0.62, gol: H * 0.4, escala: W / 55, pertoTela: H * 0.735, pertoX: 84, eixo: W / 2, lado: 40 });
+  if (W < 760) return montar({ horizonte: -H * 0.62, gol: Math.max(H * 0.4, 292), escala: W / 55, pertoTela: Math.max(H * 0.735, 480), pertoX: 84, eixo: W / 2, lado: 40 });
   return montar({ horizonte: -H * 0.18, gol: H * 0.435, escala: Math.min(W / 74, H / 44), pertoTela: H * 0.89, pertoX: 86, eixo: W * 0.63, lado: 40 });
 }
 
@@ -79,7 +79,7 @@ function texturaDaTorcida() {
     const y = t.height - fila * PX - 8;
     c.fillStyle = "rgba(0,0,0,.35)";
     c.fillRect(0, y + 5, t.width, 3);
-    for (let x = (fila % 2) * 4; x < t.width; x += 8) {
+    for (let x = (fila % 2) * 4; x < t.width; x += 0.8 * PX) {
       if (acaso() < 0.1 || Math.abs((x % 400) - 200) < 7) continue; // cadeiras vazias e corredores
       const dx = x + acaso() * 3;
       c.globalAlpha = 0.35 + acaso() * 0.5;
@@ -106,7 +106,7 @@ function trajetoria(chute) {
 const duracao = (chute) => 300 + Math.hypot(chute.fim_x - chute.x, chute.fim_y - chute.y) * 14;
 const raioDa = (xg, W) => (W < 760 ? 3.4 + Math.sqrt(xg) * 12 : 5 + Math.sqrt(xg) * 21);
 
-export function criarPalco({ fundo, frente, aoPontuar, aoLance }) {
+export function criarPalco({ fundo, frente, areaDoTexto, aoPontuar, aoLance }) {
   const campo = texturaDoCampo();
   const torcida = texturaDaTorcida();
   let W = 0;
@@ -150,11 +150,18 @@ export function criarPalco({ fundo, frente, aoPontuar, aoLance }) {
     const dFundo = recuo + FUNDO - 120;
     const base = 1.6;
     const topo = Math.floor(horizonte + (altura - base) * (f / dFundo));
+    let fim = 0; // onde a última fila da arquibancada encontra o escuro
     for (let sy = topo; sy > -passo; sy -= passo) {
       const d = (f * (altura - base + RAMPA * dFundo)) / (sy - horizonte + f * RAMPA);
       const fila = d - dFundo;
-      if (fila > 33 || d < 0) break;
+      if (fila > 33 || d < 0) { fim = sy; break; }
       tira(torcida, sy, d, torcida.height - fila * PX, 6);
+    }
+    if (fim > 0) {
+      const some = c.createLinearGradient(0, fim, 0, fim + (topo - fim) * 0.6);
+      some.addColorStop(0, COR.noite); some.addColorStop(1, "rgba(6,20,11,0)");
+      c.fillStyle = some;
+      c.fillRect(0, fim - 2, W, topo - fim);
     }
     const sombra = c.createLinearGradient(0, 0, 0, topo);
     sombra.addColorStop(0, "rgba(4,16,8,.93)"); sombra.addColorStop(0.55, "rgba(4,16,8,.72)"); sombra.addColorStop(1, "rgba(4,16,8,.3)");
@@ -172,6 +179,7 @@ export function criarPalco({ fundo, frente, aoPontuar, aoLance }) {
     const largura = 14.5 * k;
     const [golE] = camera.ver(125, 35);
     const [golD] = camera.ver(125, 45);
+    const legivel = alto * 0.74 >= 12;
     c.font = `${alto * 0.74}px Placar`;
     c.textAlign = "center";
     c.textBaseline = "middle";
@@ -181,13 +189,13 @@ export function criarPalco({ fundo, frente, aoPontuar, aoLance }) {
       c.fillStyle = clara ? "#dfe8d3" : "#0c3b1d";
       c.fillRect(x, y0 - alto, largura - 1.5, alto);
       c.fillStyle = clara ? "#0c3b1d" : "#e9f0dd";
-      if (x > golD || x + largura < golE) c.fillText(textos[i % 4], x + largura / 2, y0 - alto * 0.46, largura * 0.92);
+      if (legivel && (x > golD || x + largura < golE)) c.fillText(textos[i % 4], x + largura / 2, y0 - alto * 0.46, largura * 0.92);
     }
     const chao = c.createLinearGradient(0, y0, 0, y0 + alto * 1.4);
     chao.addColorStop(0, "rgba(0,20,6,.6)"); chao.addColorStop(1, "rgba(0,20,6,0)");
     c.fillStyle = chao;
     c.fillRect(0, y0, W, alto * 1.4);
-    if (W >= 760 && !emLance) { // o texto da página fica sobre este canto
+    if (W >= 760 && W > H && !emLance) { // o texto da página fica sobre este canto
       const canto = c.createLinearGradient(W * 0.28, 0, W * 0.47, 0);
       canto.addColorStop(0, "rgba(5,20,10,.96)"); canto.addColorStop(1, "rgba(5,20,10,0)");
       c.fillStyle = canto;
@@ -233,7 +241,7 @@ export function criarPalco({ fundo, frente, aoPontuar, aoLance }) {
     poca.addColorStop(0.75, "rgba(2,18,7,.42)"); poca.addColorStop(1, "rgba(2,14,6,.82)");
     c.fillStyle = poca;
     c.fillRect(0, 0, W, H);
-    if (W >= 760 && !emLance) { // descanso para o texto que fica sobre o campo
+    if (W >= 760 && W > H && !emLance) { // descanso para o texto que fica sobre o campo
       const descanso = c.createRadialGradient(W * 0.12, H * 0.44, 0, W * 0.12, H * 0.44, W * 0.27);
       descanso.addColorStop(0, "rgba(4,20,9,.92)"); descanso.addColorStop(0.66, "rgba(4,20,9,.8)"); descanso.addColorStop(1, "rgba(4,20,9,0)");
       c.fillStyle = descanso;
@@ -297,6 +305,7 @@ export function criarPalco({ fundo, frente, aoPontuar, aoLance }) {
   function desenharFrente() {
     const c = preparar(frente, W, H);
     const muitos = marcas.length > 400;
+    const texto = areaDoTexto();
     const alfaGeral = emLance ? 0.13 : 1;
     if (emLance && foco) abertura(c, foco);
     if (clarao) {
@@ -323,7 +332,8 @@ export function criarPalco({ fundo, frente, aoPontuar, aoLance }) {
       const [x, y, , achata] = camera.ver(m.x, m.y);
       const r = raioDa(m.xg, W) * (muitos ? 0.62 : 1) * (m.pulso || 1);
       const alto = r * preso(achata * 1.2, 0.5, 0.92);
-      c.globalAlpha = m.alfa * (m.chute === foco ? 1 : alfaGeral);
+      const sobTexto = !emLance && x < texto.direita && y < texto.baixo;
+      c.globalAlpha = m.alfa * (m.chute === foco ? 1 : sobTexto ? 0.25 : alfaGeral);
       c.beginPath(); c.ellipse(x, y, r, alto, 0, 0, 7);
       if (m.ouro > 0.5) {
         c.fillStyle = muitos ? "rgba(255,212,0,.85)" : "rgba(255,212,0,.93)";

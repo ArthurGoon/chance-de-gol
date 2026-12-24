@@ -66,13 +66,18 @@ export function aoMudarLargura(fazer) {
 // Fios de grama: ruído claro e escuro, usado como mosaico nas cenas e no campo em perspectiva.
 export function grama(lado = 256, semente = 7) {
   const t = novaTela(lado, lado);
-  const c = t.getContext("2d");
+  const c = t.getContext("2d", { willReadFrequently: true });
+  const imagem = c.createImageData(lado, lado); // pixel a pixel: bem mais rápido que milhares de retângulos
+  const pixels = new Uint32Array(imagem.data.buffer);
   const acaso = globalThis.gerador(semente);
   for (let i = 0; i < lado * lado * 0.16; i++) {
     const claro = acaso() > 0.5;
-    c.fillStyle = claro ? `rgba(190,235,120,${0.03 + acaso() * 0.08})` : `rgba(0,22,6,${0.05 + acaso() * 0.13})`;
-    c.fillRect(Math.floor(acaso() * lado), Math.floor(acaso() * lado), 1, 1 + Math.floor(acaso() * 4));
+    const cor = claro ? (Math.round((0.03 + acaso() * 0.08) * 255) << 24) | 0x78ebbe : (Math.round((0.05 + acaso() * 0.13) * 255) << 24) | 0x061600;
+    const x = Math.floor(acaso() * lado);
+    const y = Math.floor(acaso() * lado);
+    for (let k = Math.floor(acaso() * 4); k >= 0; k--) pixels[((y + k) % lado) * lado + x] = cor;
   }
+  c.putImageData(imagem, 0, 0);
   return t;
 }
 

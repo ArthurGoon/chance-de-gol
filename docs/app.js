@@ -19,13 +19,13 @@ const el = (tag, classe, texto) => {
   return e;
 };
 
-const fios = grama(256);
-document.documentElement.style.setProperty("--fios", `url(${fios.toDataURL()})`);
-
 Promise.all([
   fetch("dados.json").then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status)))),
   document.fonts.load("20px Placar"), document.fonts.load("20px Texto"),
-]).then(([dados]) => iniciar(dados)).catch((erro) => { $("conteudo").hidden = true; $("falha").hidden = false; console.error(erro); });
+]).then(async ([dados]) => {
+  await new Promise((pronto) => { requestAnimationFrame(() => setTimeout(pronto)); setTimeout(pronto, 100); }); // o título aparece antes do campo
+  iniciar(dados);
+}).catch((erro) => { $("conteudo").hidden = true; $("falha").hidden = false; console.error(erro); });
 
 function iniciar({ colunas, times, jogadores, resumo, modelos, chutes: linhas }) {
   const chutes = linhas.map((linha) => Object.fromEntries(colunas.map((c, i) => [c, linha[i]])));
@@ -64,6 +64,7 @@ function iniciar({ colunas, times, jogadores, resumo, modelos, chutes: linhas })
   const resultado = (c) => `${DESFECHO[c.desfecho]}${c.cabeca && c.gol ? " de cabeça" : ""}`;
   const palco = criarPalco({
     fundo: $("palco-fundo"), frente: $("palco-frente"),
+    areaDoTexto() { const r = $("resposta"); const t = r.parentElement; return { direita: t.offsetLeft + r.offsetWidth, baixo: t.offsetTop + r.offsetTop + r.offsetHeight }; },
     aoPontuar(ate, cheio) {
       const r = globalThis.resumir(cheio ? atual.chutes : atual.chutes.slice(0, ate));
       placar(r, !cheio);
@@ -91,17 +92,18 @@ function iniciar({ colunas, times, jogadores, resumo, modelos, chutes: linhas })
     }
     for (const b of document.querySelectorAll("[data-xg]")) b.textContent = esperado(r.xg);
   }
-  function causa(c) {
+  function causa(c, acabou) {
     const m = globalThis.medidas(c);
     const defesa = c.defensores === null ? "" : c.defensores ? ` e ${plural(c.defensores, "defensor", "defensores")} no caminho` : " e nenhum defensor no caminho";
-    return `de chance de gol. A uns ${plural(Math.round(m.metros), "metro", "metros")}, com ${plural(Math.round(m.graus), "grau", "graus")} de abertura entre as traves${defesa}.`;
+    const onde = `a uns ${plural(Math.round(m.metros), "metro", "metros")}, com ${plural(Math.round(m.graus), "grau", "graus")} de abertura entre as traves${defesa}.`;
+    return acabou ? `Era um chute com ${chance(c.xg)} de chance, ${onde}` : `de chance de gol, ${onde}`;
   }
   // No replay o título dá lugar ao lance: primeiro a chance, depois o que aconteceu.
   function anunciar(c, acabou) {
     if (!c) return;
     $("anuncio-grande").textContent = acabou ? ANUNCIO[c.desfecho] : chance(c.xg);
     $("anuncio-grande").classList.toggle("foi-gol", acabou && !!c.gol);
-    $("anuncio-linha").textContent = acabou ? `Era um chute com ${chance(c.xg)} de chance. Soma ${num(c.xg, 2)} aos gols esperados.` : causa(c);
+    $("anuncio-linha").textContent = causa(c, acabou);
   }
   function falar(c, suspense) {
     const b = el("b", "", suspense ? `${chance(c.xg)} de chance` : ANUNCIO[c.desfecho]);
@@ -237,7 +239,12 @@ function iniciar({ colunas, times, jogadores, resumo, modelos, chutes: linhas })
     listar();
   });
 
-  new IntersectionObserver(([e]) => { $("fixo").classList.toggle("visivel", !e.isIntersecting); }, { rootMargin: "-25% 0px 0px" }).observe($("palco"));
+  // A barra do escolhido acompanha só as cenas que mudam com a escolha.
+  let depoisDoPalco = false;
+  let noModelo = false;
+  const barra = () => $("fixo").classList.toggle("visivel", depoisDoPalco && !noModelo);
+  new IntersectionObserver(([e]) => { depoisDoPalco = !e.isIntersecting; barra(); }, { rootMargin: "-25% 0px 0px" }).observe($("palco"));
+  new IntersectionObserver(([e]) => { noModelo = e.isIntersecting || e.boundingClientRect.top < 0; barra(); }, { rootMargin: "0px 0px -80%" }).observe($("modelo"));
 
   /* ---------- modelo contra modelo: um telão em que cada ponto conta uma unidade ---------- */
   const quadros = [
@@ -282,11 +289,15 @@ function iniciar({ colunas, times, jogadores, resumo, modelos, chutes: linhas })
 
   /* ---------- começo ---------- */
   identificar();
-  cenas.push(
-    criarSorteio({ curto, dica }),
-    criarLideres({ jogadores: deJogador, resumo, curto, dica, escolher }),
-    criarCopas({ jogadores: deJogador, resumo, curto, dica, escolher }),
-  );
-  cenas.forEach((c) => c.mostrar(atual, true));
   palco.comecar(atual.chutes);
+  // O campo aparece primeiro. As cenas de baixo são montadas logo depois.
+  setTimeout(() => {
+    document.documentElement.style.setProperty("--fios", `url(${grama(256).toDataURL()})`);
+    cenas.push(
+      criarSorteio({ curto, dica }),
+      criarLideres({ jogadores: deJogador, resumo, curto, dica, escolher }),
+      criarCopas({ jogadores: deJogador, resumo, curto, dica, escolher }),
+    );
+    cenas.forEach((c) => c.mostrar(atual));
+  }, 120);
 }

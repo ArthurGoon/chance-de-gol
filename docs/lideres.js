@@ -6,6 +6,7 @@ const NOMEADOS = ["Kylian Mbappé", "Neymar", "Denis Cheryshev"];
 
 export function criarLideres({ jogadores, resumo, curto, dica, escolher }) {
   const tela = $("saldos");
+  let visto = false;
   const lista = jogadores.map((g) => ({ g, saldo: g.saldo, fora: g.gols > globalThis.faixaDaSorte(g.chutes.map((c) => c.xg))[1] }));
   const lider = lista.reduce((a, b) => (b.saldo > a.saldo ? b : a));
   const igualam = resumo.lideres_por_acaso.filter((v) => v >= +lider.saldo.toFixed(2)).length;
@@ -17,16 +18,17 @@ export function criarLideres({ jogadores, resumo, curto, dica, escolher }) {
   let tempo = 1;
 
   $("lideres-texto").textContent = `Em cima, o saldo de cada um: gols menos gols esperados. Embaixo, o saldo do primeiro da lista em 100 repetições nas quais todos finalizam igual. Em ${igualam} delas a sorte sozinha chegou ao saldo de ${curto(lider.g)}.`;
-  $("lideres-frase").textContent = `${resumo.acima_da_faixa} jogadores passaram da própria faixa da sorte. Se todos finalizassem igual, uns ${Math.round(resumo.acima_por_acaso)} passariam por acaso. Isso não prova talento de ${curto(lider.g)}, mas é o único caso em que a sorte fica apertada.`;
+  $("lideres-frase").textContent = `${resumo.acima_da_faixa} jogadores, as bolas grandes à direita, passaram da própria faixa da sorte. Se todos finalizassem igual, uns ${Math.round(resumo.acima_por_acaso)} passariam por acaso. Isso não prova talento de ${curto(lider.g)}, mas é o único caso em que a sorte fica apertada.`;
   tela.setAttribute("aria-label", `Saldo de ${resumo.jogadores} jogadores, de ${comSinal(Math.min(...lista.map((l) => l.saldo)))} a ${comSinal(lider.saldo)}. Quase todos perto de zero. O primeiro colocado de 100 repetições por acaso fica quase sempre entre ${comSinal(resumo.maior_saldo_por_acaso[0])} e ${comSinal(resumo.maior_saldo_por_acaso[2])}.`);
 
   // Empilha bolas em colunas estreitas sobre uma base. As maiores entram primeiro e as outras desviam.
-  function empilhar(itens, x, raio, base) {
+  // Com âncora, as colunas começam nela e nenhuma bola troca de lado.
+  function empilhar(itens, x, raio, base, ancora) {
     const postas = [];
     for (const it of [...itens].sort((a, b) => raio(b) - raio(a) || Math.abs(a.saldo) - Math.abs(b.saldo))) {
       const r = raio(it);
       const passo = 2 * r;
-      const cx = r < 5 ? Math.round(x(it.saldo) / passo) * passo : x(it.saldo);
+      const cx = ancora !== undefined ? ancora + (Math.floor((x(it.saldo) - ancora) / passo + 1e-6) + 0.5) * passo : r < 5 ? Math.round(x(it.saldo) / passo) * passo : x(it.saldo);
       const perto = postas.filter((b) => Math.abs(b.x - cx) < b.r + r - 0.05).sort((a, b) => b.y - a.y);
       let y = base - r;
       for (const b of perto) {
@@ -50,7 +52,7 @@ export function criarLideres({ jogadores, resumo, curto, dica, escolher }) {
     do { bolas = empilhar(lista, x, raio, eixo - 20); pequeno -= 0.2; } while (Math.min(...bolas.map((b) => b.y - b.r)) < 40 && pequeno > 0.9);
     let daSorte = estreita ? 4 : 7.2;
     let sorte;
-    do { daSorte -= 0.2; sorte = empilhar(resumo.lideres_por_acaso.map((saldo) => ({ saldo })), x, () => daSorte, H - 34); } while (Math.min(...sorte.map((b) => b.y - b.r)) < eixo + 24);
+    do { daSorte -= 0.2; sorte = empilhar(resumo.lideres_por_acaso.map((saldo) => ({ saldo })), x, () => daSorte, H - 34, x(+lider.saldo.toFixed(2))); } while (Math.min(...sorte.map((b) => b.y - b.r)) < eixo + 24);
     P = { W, H, estreita, x, eixo, bolas, sorte };
   }
 
@@ -146,8 +148,8 @@ export function criarLideres({ jogadores, resumo, curto, dica, escolher }) {
   tela.addEventListener("click", (e) => { const b = achar(e); if (b?.g) escolher(b.g); });
 
   aoMudarLargura(() => { planejar(); desenhar(); });
-  aoEntrar(tela, () => { if (!parado) parar = animar(1900, (p) => { tempo = p; desenhar(); }); });
+  aoEntrar(tela, () => { visto = true; if (!parado) parar = animar(1900, (p) => { tempo = p; desenhar(); }); });
   return {
-    mostrar(g) { escolhido = g.tipo === "jogador" ? g : lider.g; parar(); tempo = 1; planejar(); desenhar(); },
+    mostrar(g) { escolhido = g.tipo === "jogador" ? g : lider.g; parar(); tempo = visto || parado ? 1 : 0; planejar(); desenhar(); },
   };
 }

@@ -97,7 +97,6 @@ export function criarSorteio({ curto, dica }) {
     P.cenario ||= guardar(cenario);
     P.marca ||= guardar(bandeira);
     c.drawImage(P.cenario, 0, 0, P.W, P.H);
-    chutesEmFila(c, tempo);
     if (!P.assentadas) { P.assentadas = guardar(() => {}); P.paradas = new Uint8Array(VEZES); }
     const chao = P.assentadas.getContext("2d");
     const noAr = [];
@@ -112,6 +111,7 @@ export function criarSorteio({ curto, dica }) {
     }
     c.drawImage(P.marca, 0, 0, P.W, P.H);
     const caidas = P.paradas.reduce((a, b) => a + b, 0);
+    chutesEmFila(c, tempo, caidas);
     if (caidas !== P.contadas) { P.contadas = caidas; escrever(caidas); }
   }
 
@@ -162,10 +162,10 @@ export function criarSorteio({ curto, dica }) {
   }
 
   // Os chutes em fila, do tamanho da chance. Na repetição da vez, os que entraram acendem.
-  function chutesEmFila(c, tempo) {
+  function chutesEmFila(c, tempo, caidas) {
     const P = plano;
-    let vez = VEZES - 1;
-    while (vez > 0 && tempo(vez) <= -1) vez--;
+    let vez = caidas - 1;
+    if (caidas <= LENTAS) for (vez = LENTAS - 1; vez > 0 && tempo(vez) <= -1;) vez--;
     const entraram = new Set(P.rodadas[vez]);
     const y = P.estreita ? 62 : 58;
     c.textBaseline = "alphabetic"; c.textAlign = "center";
@@ -205,7 +205,7 @@ export function criarSorteio({ curto, dica }) {
     const alcance = l + 11 * e + Math.max(c.measureText(nome).width, c.measureText("de verdade").width);
     // a bandeira sobe até passar das pilhas que o texto dela cobriria
     let pilhas = P.base - 58 * e;
-    for (let q = 0; q <= alcance; q += P.passo / 2) pilhas = Math.min(pilhas, P.topoEm(x + vira * q));
+    for (let q = 0; q < alcance + P.passo / 2; q += P.passo / 2) pilhas = Math.min(pilhas, P.topoEm(x + vira * Math.min(q, alcance + 6)));
     const topo = Math.max(P.estreita ? 112 : 122, pilhas - 92 * e);
     c.fillStyle = "rgba(0,20,6,.4)";
     c.beginPath(); c.ellipse(x + 9, P.base + 1, 15, 4, 0, 0, 7); c.fill();
@@ -232,13 +232,14 @@ export function criarSorteio({ curto, dica }) {
     [nome, "de verdade"].forEach((t, i) => c.fillText(t, x + vira * (l + 11 * e), topo + 24 * e + i * (P.estreita ? 19 : 26)));
   }
 
+  const LENTAS = 4;
   const pronto = () => 1;
+  const aindaNao = () => -1; // antes de a cena entrar na tela
   function rodar() {
     parar();
     plano.assentadas = null;
     if (parado) { desenhar(pronto); return; }
     // As quatro primeiras repetições saem devagar. Depois o ritmo acelera até 1.000.
-    const LENTAS = 4;
     const ms = 6200;
     const saida = (i) => (i < LENTAS ? 150 + i * 560 : 150 + LENTAS * 560 + 2900 * ((i - LENTAS) / (VEZES - LENTAS)) ** 0.62);
     parar = animar(ms, (p) => {
@@ -248,13 +249,13 @@ export function criarSorteio({ curto, dica }) {
   }
 
   // Trocar de jogador: as bolas viajam da pilha antiga para a nova.
-  function mostrar(novo, primeira) {
+  function mostrar(novo) {
     parar();
     const antes = plano;
     g = novo;
     plano = planejar();
     escrever();
-    if (primeira || !visto || parado) { desenhar(pronto); return; }
+    if (!visto || parado) { desenhar(visto || parado ? pronto : aindaNao); return; }
     const destino = plano.bolas;
     parar = animar(900, (p) => {
       plano.assentadas = null;
@@ -275,7 +276,7 @@ export function criarSorteio({ curto, dica }) {
     dica.mostrar(e.clientX, e.clientY, titulo, [`${plural(plano.contagem[k], "repetição", "repetições")} em 1.000`]);
   });
   tela.addEventListener("pointerleave", dica.esconder);
-  aoMudarLargura(() => { parar(); plano = planejar(); desenhar(pronto); });
+  aoMudarLargura(() => { parar(); plano = planejar(); desenhar(visto || parado ? pronto : aindaNao); });
   aoEntrar(tela, () => { visto = true; rodar(); });
   return { mostrar };
 }
