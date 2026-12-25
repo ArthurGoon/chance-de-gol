@@ -3,6 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+// rede ruim: se o estilo ou um programa não chegar, recarrega a página, no máximo três vezes
+let recarregando = false;
+addEventListener("error", (e) => {
+  const chave = "recargas " + location.pathname, vez = +(sessionStorage[chave] || 0) + 1;
+  if (recarregando || vez > 3 || !/^(LINK|SCRIPT)$/.test(e.target.tagName)) return;
+  recarregando = true;
+  sessionStorage[chave] = vez;
+  setTimeout(() => location.reload(), vez * 300);
+}, true);
+</script>
 <title>Qualidade ou sorte? Gols e gols esperados nas Copas de 2018 e 2022</title>
 <meta name="description" content="Mbappé fez 10 gols em chutes que renderiam 4,9 a um finalizador médio. Veja os 3.068 chutes de 723 jogadores e quanto de cada placar cabe na sorte.">
 <meta name="theme-color" content="#06140b">

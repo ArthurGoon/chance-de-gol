@@ -4,6 +4,7 @@ import { criarPalco } from "./palco.js";
 import { criarSorteio } from "./sorte.js";
 import { criarLideres } from "./lideres.js";
 import { criarCopas } from "./copas.js";
+import { baixar } from "./baixar.js";
 
 const DESTAQUES = ["Kylian Mbappé", "Neymar", "Lionel Messi", "Cristiano Ronaldo", "Harry Kane", "Denis Cheryshev", "Brasil", "Argentina", "Todos os chutes"];
 const CURTO = { "Kylian Mbappé": "Mbappé", "Lionel Messi": "Messi", "Harry Kane": "Kane", "Denis Cheryshev": "Cheryshev", "Cristiano Ronaldo": "Cristiano", "Romelu Lukaku": "Lukaku", "Todos os chutes": "Todos" };
@@ -20,8 +21,8 @@ const el = (tag, classe, texto) => {
 };
 
 Promise.all([
-  fetch("dados.json").then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status)))),
-  document.fonts.load("20px Placar"), document.fonts.load("20px Texto"),
+  baixar("dados.json"),
+  document.fonts.load("20px Placar").catch(() => {}), document.fonts.load("20px Texto").catch(() => {}),
 ]).then(async ([dados]) => {
   await new Promise((pronto) => { requestAnimationFrame(() => setTimeout(pronto)); setTimeout(pronto, 100); }); // o título aparece antes do campo
   iniciar(dados);
